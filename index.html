@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-clearance="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>体面收尾指南</title>
+  <style>
+/* ==========================================================================
+   SY-04 档案查询程序 · 单文件移动适配版样式
+   双态色板（纸感米白 ↔ 暗房黑曜）、纸张/胶片噪点、门禁、印章、涂黑条、图表
+   零外链：全部字体为系统回退栈，噪点为内联 SVG feTurbulence。
+   ========================================================================== */
+
+:root {
+  --f-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --f-sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --ease-damp: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --ease-scrape: cubic-bezier(.7, 0, .2, 1);
+  --t-theme: .8s;
+
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root,
+[data-clearance="1"] {
+  --bg: #F4F0E6;
+  --card: #FAF8F2;
+  --ink: #1E2022;
+  --ink-2: #666158;
+  --line: #D2CBBF;
+  --accent: #A23B32;
+  --brass: #9A7638;
+  --stamp-g: #A23B32;
+  --stamp-d: #9A7638;
+  --stamp-r: #B5352B;
+  --redact-a: #23252a;
+  --redact-b: #34363b;
+  --redact-ink: rgba(232, 227, 216, .58);
+  --noise-op: .035;
+  --noise-blend: multiply;
+  --shadow: rgba(30, 32, 34, .06);
+  --dim-memes: #3F5870;
+  --dim-smoking: #8A6A3A;
+  --dim-stamina: #5D6B4F;
+  --dim-acg: #6D5070;
+  --dim-secrets: #A23B32;
+  --grid-line: rgba(30, 32, 34, .05);
+}
+
+[data-clearance="2"],
+[data-clearance="3"] {
+  --bg: #0F1114;
+  --card: #16191F;
+  --ink: #E8E3D8;
+  --ink-2: #8C867A;
+  --line: #2B303A;
+  --accent: #BA3B32;
+  --brass: #C29B56;
+  --stamp-g: #B5493F;
+  --stamp-d: #C29B56;
+  --stamp-r: #BA3B32;
+  --redact-a: #050607;
+  --redact-b: #1c1f25;
+  --redact-ink: rgba(194, 155, 86, .62);
+  --noise-op: .04;
+  --noise-blend: screen;
+  --shadow: rgba(0, 0, 0, .35);
+  --dim-memes: #8299B0;
+  --dim-smoking: #C29B56;
+  --dim-stamina: #91A285;
+  --dim-acg: #A98BB0;
+  --dim-secrets: #BA3B32;
+  --grid-line: rgba(232, 227, 216, .045);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: .01em;
+  transition: background-color var(--t-theme) ease, color var(--t-theme) ease;
+  -webkit-tap-highlight-color: rgba(162, 59, 50, .14);
+}
+body.at-gate, body.modal-open { overflow: hidden; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background-image: var(--noise);
+  opacity: var(--noise-op);
+  mix-blend-mode: var(--noise-blend);
+}
+
+button { font: inherit; color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; }
+
+.mono, .kicker, .brand-code, .gate-corner, .gate-hint, .gate-verify { font-family: var(--f-mono); }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* 登录页 · 4F 消防门 */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px 0;
+  background: #0b0c0f;
+  color: #E8E3D8;
+  transition: opacity .55s ease;
+}
+.gate.is-leaving { opacity: 0; pointer-events: none; }
+
+.gate-door {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.018), rgba(0,0,0,.18)),
+    #14161a;
+  transition: transform .9s cubic-bezier(.6, .05, .3, 1);
+}
+.gate-door--left { left: 0; border-right: 1px solid #050608; }
+.gate-door--right { right: 0; border-left: 1px solid #1f2228; }
+.door-panel {
+  position: absolute;
+  inset: 8% 14%;
+  border: 1px solid rgba(232, 227, 216, .035);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .35);
+}
+.door-bar {
+  position: absolute;
+  top: 56%;
+  height: 10px;
+  width: 46%;
+  border: 1px solid rgba(232, 227, 216, .06);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.2));
+}
+.gate-door--left .door-bar { right: 6%; }
+.gate-door--right .door-bar { left: 6%; }
+
+.gate-seam {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 150, 80, .03) 45%, rgba(255, 140, 60, .14) 84%, transparent 100%);
+  filter: blur(.6px);
+}
+
+.gate.is-opening .gate-door--left { transform: translateX(-7%); }
+.gate.is-opening .gate-door--right { transform: translateX(7%); }
+
+.gate-ember {
+  position: fixed;
+  left: calc(50% + 3px);
+  bottom: 5.5vh;
+  z-index: 3;
+  width: 60px;
+  height: 190px;
+  pointer-events: none;
+}
+.ember-dot {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #ffb070;
+  box-shadow: 0 0 7px 2px rgba(255, 128, 48, .55);
+  opacity: .55;
+  animation: ember-breathe 5.6s ease-in-out infinite;
+}
+.ember-glow {
+  position: absolute;
+  left: -22px; bottom: -22px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 130, 50, .2), rgba(255, 130, 50, 0) 70%);
+  animation: ember-breathe 5.6s ease-in-out infinite;
+}
+.ember-smoke {
+  position: absolute;
+  left: -28px; bottom: 4px;
+  width: 60px; height: 220px;
+  overflow: visible;
+}
+.ember-smoke path {
+  fill: none;
+  stroke: rgba(220, 214, 204, .085);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: blur(3px);
+}
+.smoke-a { animation: smoke-drift 13s ease-in-out infinite; }
+.smoke-b { animation: smoke-drift 17s ease-in-out infinite -6s; }
+
+@keyframes ember-breathe {
+  0%, 100% { opacity: .26; transform: scale(.88); }
+  50% { opacity: .88; transform: scale(1.12); }
+}
+@keyframes smoke-drift {
+  0% { transform: translate(0, 12px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(6px, -46px); opacity: 0; }
+}
+
+.gate-corner {
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: #6f6a61;
+  pointer-events: none;
+}
+.gate-corner--tl { top: 20px; left: 24px; }
+.gate-corner--tr { top: 20px; right: 24px; text-align: right; }
+.gate-corner--bl { bottom: 20px; left: 24px; }
+.gate-corner--br { bottom: 20px; right: 24px; text-align: right; }
+
+.gate-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 88vw);
+  margin: 0 auto 24px;
+  padding: 50px 44px 36px;
+  background: rgba(14, 16, 19, .68);
+  border: 1px solid rgba(232, 227, 216, .07);
+  -webkit-backdrop-filter: blur(14px) saturate(.8);
+  backdrop-filter: blur(14px) saturate(.8);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  transition: opacity .5s ease .15s, transform .5s ease .15s;
+}
+.gate.is-opening .gate-card { opacity: 0; transform: scale(.985); }
+.gate.is-stamping .gate-card { animation: card-thud .32s ease .18s; }
+
+.gate-title {
+  font-family: var(--f-serif);
+  font-size: clamp(23px, 4.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.35;
+  color: #EDE8DC;
+}
+.gate-sub {
+  margin-top: 14px;
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  color: #8C867A;
+}
+.gate-struck {
+  margin-right: .8em;
+  color: #6f6a61;
+  text-decoration: none;
+  background-image: linear-gradient(#BA3B32, #BA3B32);
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 100% 1.5px;
+}
+.gate[data-variant="lv3"] .gate-sub-text { color: #C29B56; }
+.gate[data-variant="lv3"] .gate-title { color: #E8E3D8; }
+.gate[data-variant="lv3"] .ember-dot { background: #ff8a5c; }
+
+.gate-notice {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 227, 216, .08);
+}
+.gate-notice li {
+  position: relative;
+  padding-left: 16px;
+  margin: 6px 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #a39d90;
+}
+.gate-notice li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .9em;
+  width: 6px; height: 1px;
+  background: #5a564f;
+}
+
+.gate-action { position: relative; margin-top: 28px; }
+.gate-btn {
+  padding: 12px 34px;
+  background: transparent;
+  border: 1px solid rgba(232, 227, 216, .34);
+  border-radius: 1px;
+  color: #E8E3D8;
+  font-family: var(--f-serif);
+  font-size: 14px;
+  letter-spacing: .32em;
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, background-color .3s ease;
+}
+.gate-btn:hover, .gate-btn:focus-visible { border-color: #C29B56; color: #C29B56; background: rgba(194, 155, 86, .05); }
+.gate-btn:disabled { cursor: default; opacity: .5; }
+.gate-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: #7c776d;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.gate-btn:hover + .gate-hint, .gate-btn:focus-visible + .gate-hint { opacity: 1; }
+
+.gate-verify {
+  min-height: 62px;
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #8C867A;
+}
+.verify-line { animation: verify-flash .32s steps(4) both; }
+.verify-line.is-final { color: #C29B56; }
+@keyframes verify-flash {
+  0% { opacity: 0; }
+  40% { opacity: .9; }
+  60% { opacity: .2; }
+  100% { opacity: 1; }
+}
+
+.gate-stamp {
+  position: absolute;
+  top: 24px; right: 26px;
+  opacity: 0;
+}
+.gate.is-stamping .gate-stamp { opacity: 1; }
+@keyframes card-thud {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(2px); }
+  70% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+/* 顶栏 · 双层标题翻面 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 40px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--t-theme) ease, border-color var(--t-theme) ease;
+}
+.brand { min-width: 0; }
+
+.title-flip {
+  position: relative;
+  display: grid;
+  font-family: var(--f-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.3;
+}
+.t-lv1, .t-lv3 {
+  grid-area: 1 / 1;
+  justify-self: start;
+  position: relative;
+}
+.t-lv1::before, .t-lv3::before { content: "《"; }
+.t-lv1::after, .t-lv3::after { content: "》"; }
+.t-strike {
+  position: absolute;
+  left: 0; right: 0;
+  top: 54%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform .4s var(--ease-out) .4s;
+}
+.t-lv1 { opacity: 1; transition: opacity .25s ease .15s; }
+.t-lv3 { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+
+.title-flip.is-flipped .t-strike { transform: scaleX(1); transform-origin: left center; transition: transform .45s var(--ease-out) 0s; }
+.title-flip.is-flipped .t-lv1 { opacity: 0; transition: opacity .22s ease .62s; }
+.title-flip.is-flipped .t-lv3 { opacity: 1; visibility: visible; transition: opacity .4s ease .72s, visibility 0s linear .72s; }
+.title-flip.is-glitch { animation: title-glitch .3s steps(3) 1; }
+@keyframes title-glitch {
+  0% { transform: translate(0, 0); text-shadow: none; }
+  33% { transform: translate(-2px, 1px); text-shadow: 2px 0 rgba(186, 59, 50, .55); }
+  66% { transform: translate(2px, -1px); text-shadow: -2px 0 rgba(194, 155, 86, .45); }
+  100% { transform: translate(0, 0); text-shadow: none; }
+}
+
+.brand-code {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--ink-2);
+}
+
+.top-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.clearance { display: inline-flex; flex-wrap: nowrap; border: 1px solid var(--line); transition: border-color var(--t-theme) ease; }
+.lv-btn {
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .3s ease, background-color .3s ease, border-color var(--t-theme) ease;
+}
+.lv-btn:last-child { border-right: 0; }
+.lv-btn:hover { color: var(--ink); }
+.lv-btn[aria-pressed="true"] { color: var(--ink); background: var(--card); box-shadow: inset 0 -2px 0 var(--accent); }
+
+.btn-quiet {
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .3s ease, border-color .3s ease;
+}
+.btn-quiet:hover, .btn-quiet:focus-visible { color: var(--ink); border-color: var(--line); }
+
+.switch-hint {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 25;
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  text-align: center;
+  padding: 8px 18px;
+  transform: translate(-50%, -6px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.switch-hint.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 主布局与面板 */
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 40px 0;
+  align-items: start;
+}
+.side-col { display: grid; gap: 28px; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 28px;
+  box-shadow: 0 1px 0 var(--shadow);
+  transition: background-color var(--t-theme) ease, border-color var(--t-theme) ease, box-shadow var(--t-theme) ease;
+}
+.panel.wide { max-width: 1200px; margin: 28px auto 0; width: calc(100% - 80px); }
+
+.kicker {
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+.panel-title {
+  margin-top: 4px;
+  font-family: var(--f-serif);
+  font-size: 20px;
+  letter-spacing: .08em;
+}
+.panel-sub { margin-top: 6px; color: var(--ink-2); font-size: 13px; }
+.sec-title {
+  font-family: var(--f-serif);
+  font-size: 15px;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+/* 名册 */
+.search { position: relative; margin-top: 18px; }
+.search-input {
+  width: 100%;
+  padding: 9px 56px 9px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-input::placeholder { color: var(--ink-2); opacity: .75; }
+.search-input:focus { border-bottom-color: var(--accent); }
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 6px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+.search-clear:hover { color: var(--accent); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
+.tab {
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color .3s ease, border-color .3s ease;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.external-note { margin-top: 12px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+
+.roster-list { margin-top: 16px; border-top: 1px solid var(--line); }
+.roster-item {
+  display: block;
+  width: 100%;
+  padding: 13px 4px 13px 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.roster-item:hover { background: rgba(127, 120, 108, .06); }
+.roster-item.is-active { border-left-color: var(--accent); background: rgba(127, 120, 108, .08); }
+.ri-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ri-name { font-family: var(--f-serif); font-size: 16px; letter-spacing: .06em; }
+.ri-id { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-2); letter-spacing: .08em; }
+.ri-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+.roster-item.is-ext .ri-name { font-style: italic; }
+
+.empty-state { margin-top: 22px; padding: 22px 4px; border-top: 1px dashed var(--line); }
+.empty-title { font-family: var(--f-serif); font-size: 15px; letter-spacing: .06em; }
+.empty-body { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
+.btn-line {
+  margin-top: 14px;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, opacity .3s ease;
+}
+.btn-line:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn-line:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 部门概况 */
+.dept-dl { margin: 14px 0 0; }
+.dept-dl dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--ink-2); margin-top: 12px; }
+.dept-dl dd { margin: 2px 0 0; font-size: 12.5px; line-height: 1.7; }
+.dept-struck {
+  display: block;
+  color: var(--ink-2);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 1px;
+}
+.tier-list li { margin-top: 8px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+.tier-code {
+  display: inline-block;
+  min-width: 20px;
+  margin-right: 6px;
+  font-family: var(--f-mono);
+  color: var(--ink);
+}
+.tier-name { color: var(--ink); margin-right: 6px; }
+
+/* 单人档案 */
+.dossier { padding: 34px 38px 38px; scroll-margin-top: 90px; min-width: 0; }
+
+.d-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.d-kicker { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .2em; color: var(--ink-2); }
+.d-name {
+  margin-top: 6px;
+  font-family: var(--f-serif);
+  font-size: 34px;
+  letter-spacing: .1em;
+  line-height: 1.25;
+}
+.tag-tentative {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--ink-2);
+  vertical-align: middle;
+  line-height: 1.6;
+}
+.d-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+.d-meta dt, .def-dl dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--ink-2); padding-top: 3px; }
+.d-meta dd, .def-dl dd { margin: 0; }
+
+.d-stamp { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 120px; }
+.d-stamp-label { font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; color: var(--ink-2); }
+
+.d-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.d-bulk .btn-line { margin-top: 0; }
+.bulk-note {
+  flex: 1 0 100%;
+  max-height: 0;
+  overflow: hidden;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  color: var(--brass);
+  opacity: 0;
+  transform: translateY(-2px);
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, max-height .35s ease;
+}
+.bulk-note.is-on {
+  max-height: 5em;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 36px;
+  margin-top: 26px;
+}
+.d-col { min-width: 0; }
+.d-block + .d-block { margin-top: 26px; }
+
+.def-dl {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chip {
+  padding: 1px 9px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  transition: border-color var(--t-theme) ease;
+}
+.quote-list li {
+  position: relative;
+  padding-left: 14px;
+  margin: 4px 0;
+  font-family: var(--f-serif);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.quote-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .35em; bottom: .35em;
+  width: 1px;
+  background: var(--accent);
+  opacity: .6;
+}
+
+.tier-sec { margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tier-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .22em;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+.tier-title::after { content: ""; flex: 1; height: 1px; background: var(--line); opacity: .7; }
+.tier-sec--2 .tier-title { color: var(--brass); }
+.tier-sec--3 .tier-title { color: var(--accent); }
+
+.summary p { margin: 0 0 8px; font-size: 14px; line-height: 1.9; }
+.memo {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px dashed var(--line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.memo-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; margin-bottom: 4px; color: var(--ink-2); }
+.memo li { position: relative; padding-left: 14px; }
+.memo li::before { content: ""; position: absolute; left: 0; top: .85em; width: 6px; height: 1px; background: var(--ink-2); }
+
+.field + .field { margin-top: 16px; }
+.field-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--ink-2); margin-bottom: 4px; }
+
+.locked-hint, .unfiled, .ext-note {
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: .04em;
+}
+.ext-note { margin-top: 16px; border-top: 0; padding-top: 0; }
+.unfiled { margin-top: 0; border-top: 0; padding-top: 0; font-family: var(--f-mono); }
+
+/* 涂黑条 */
+.redact {
+  position: relative;
+  display: block;
+  margin: 6px 0;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  cursor: pointer;
+  border-left: 1px solid var(--line);
+  outline-offset: 2px;
+}
+.redact-text {
+  position: relative;
+  color: transparent;
+  transition: color .3s ease .22s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.redact.is-open .redact-text { color: var(--ink); -webkit-user-select: text; user-select: text; }
+.redact-bar {
+  position: absolute;
+  inset: 3px 0 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: repeating-linear-gradient(-45deg, var(--redact-a) 0 6px, var(--redact-b) 6px 12px);
+  transform-origin: right center;
+  transition: transform .55s var(--ease-scrape), background var(--t-theme) ease;
+}
+.redact-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise);
+  opacity: .14;
+  mix-blend-mode: overlay;
+}
+.redact:hover .redact-bar { transform: scaleX(.985); }
+.redact.is-open .redact-bar { transform: scaleX(0); }
+.redact-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  color: var(--redact-ink);
+  opacity: 0;
+  transition: opacity .25s ease;
+  white-space: nowrap;
+}
+.redact:hover .redact-label, .redact:focus-visible .redact-label { opacity: 1; }
+.redact-tag {
+  position: absolute;
+  right: 4px; top: -7px;
+  padding: 0 4px;
+  background: var(--card);
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity .3s ease .35s, background-color var(--t-theme) ease;
+}
+.redact.is-open .redact-tag { opacity: .85; }
+
+/* 三态印章 */
+.stamp {
+  --stamp-c: var(--stamp-g);
+  --rot: 0deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--stamp-c);
+  border: 2px solid var(--stamp-c);
+  font-family: var(--f-serif);
+  font-weight: 700;
+  letter-spacing: .18em;
+  white-space: nowrap;
+  opacity: .88;
+  transform: rotate(var(--rot));
+  text-shadow: 0 0 .5px var(--stamp-c);
+}
+.stamp-text { position: relative; padding-left: .18em; }
+.stamp--G {
+  --stamp-c: var(--stamp-g);
+  --rot: -4deg;
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  font-size: 14px;
+}
+.stamp--G::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--stamp-c);
+  border-radius: 50%;
+}
+.stamp--D {
+  --stamp-c: var(--stamp-d);
+  --rot: 2deg;
+  padding: 10px 16px;
+  border-radius: 1px;
+  font-size: 16px;
+  outline: 1px solid var(--stamp-c);
+  outline-offset: 3px;
+}
+.stamp--R {
+  --stamp-c: var(--stamp-r);
+  --rot: -13deg;
+  padding: 7px 16px;
+  border-width: 3px;
+  font-size: 18px;
+  letter-spacing: .24em;
+}
+.stamp.is-landing { animation: stamp-land .66s var(--ease-damp) both; }
+@keyframes stamp-land {
+  0% { opacity: 0; transform: translateY(-10px) scale(1.9) rotate(var(--rot)); }
+  55% { opacity: .95; transform: translateY(0) scale(.93) rotate(var(--rot)); }
+  78% { transform: scale(1.03) rotate(var(--rot)); }
+  100% { opacity: .88; transform: scale(1) rotate(var(--rot)); }
+}
+
+/* 五维评估图 */
+.d-chart { align-self: start; }
+.radar { display: block; width: 100%; height: auto; overflow: visible; }
+.radar-ring { fill: none; stroke: var(--line); stroke-width: .8; transition: stroke var(--t-theme) ease; }
+.radar-ring.is-outer { stroke-width: 1; }
+.radar-axis, .radar-tick, .radar-cross { stroke: var(--line); stroke-width: .8; transition: stroke var(--t-theme) ease; }
+.radar-tick { stroke: var(--ink-2); opacity: .5; }
+.radar-cross { stroke: var(--ink-2); opacity: .7; }
+.radar-label { font-family: var(--f-sans); font-size: 11.5px; fill: var(--ink); transition: fill var(--t-theme) ease; }
+.radar-val { font-family: var(--f-mono); font-size: 10px; fill: var(--ink-2); }
+.radar-surface {
+  fill: var(--ink);
+  fill-opacity: .08;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: fill-opacity .6s ease, stroke-width .6s ease, stroke var(--t-theme) ease, fill var(--t-theme) ease;
+}
+.radar-deep {
+  fill: var(--accent);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity .6s ease, fill-opacity .6s ease;
+}
+.radar.is-deep .radar-surface { fill-opacity: 0; stroke-dasharray: 3 3; stroke-width: 1; stroke: var(--ink-2); }
+.radar.is-deep .radar-deep { opacity: 1; fill-opacity: .12; }
+.chart-legend { display: flex; gap: 18px; margin-top: 8px; font-size: 11.5px; color: var(--ink-2); }
+.lg-item { display: inline-flex; align-items: center; gap: 6px; }
+.lg-swatch { display: inline-block; width: 18px; height: 0; border-top: 1.5px solid var(--ink); }
+.lg-swatch--surface { border-top: 1px dashed var(--ink-2); }
+.lg-swatch--deep { border-top-color: var(--accent); }
+.chart-note { margin-top: 10px; font-size: 11px; line-height: 1.7; color: var(--ink-2); }
+.chart-empty {
+  padding: 40px 0;
+  text-align: center;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  border: 1px dashed var(--line);
+}
+
+/* 角色彩蛋 */
+.egg { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line); font-size: 12.5px; }
+.egg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.egg-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--ink-2); }
+.egg-count { font-family: var(--f-mono); font-size: 18px; color: var(--ink); }
+.egg-count.is-blink, .lost-item.is-blink { animation: lost-blink .4s ease both; }
+.lost-list { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; }
+.lost-item { padding: 0 8px; border-bottom: 1px dotted var(--ink-2); color: var(--ink); }
+.egg-note { margin-top: 8px; font-size: 11px; color: var(--ink-2); }
+.egg-desc { margin-top: 10px; font-size: 12.5px; color: var(--ink); min-height: 1.8em; }
+@keyframes lost-blink {
+  0% { opacity: 1; }
+  25% { opacity: 0; }
+  70% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.seg { display: inline-flex; flex-wrap: wrap; margin-top: 10px; border: 1px solid var(--line); }
+.seg-btn {
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+.seg-btn:last-child { border-right: 0; }
+.seg-btn[aria-pressed="true"] { color: var(--ink); background: rgba(127, 120, 108, .1); }
+
+.pressure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--brass);
+  opacity: .18;
+  transition: opacity .4s ease;
+}
+.pressure-tag::before { content: "["; }
+.pressure-tag::after { content: "]"; }
+.pressure-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+.pressure.is-on { opacity: 1; }
+.pressure.is-on .pressure-dot { animation: pressure-breathe 2.4s ease-in-out infinite; }
+@keyframes pressure-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(194, 155, 86, .5); opacity: .55; }
+  50% { box-shadow: 0 0 0 4px rgba(194, 155, 86, 0); opacity: 1; }
+}
+
+.jitter-term {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted var(--ink-2);
+  cursor: help;
+}
+.jitter-term:hover, .jitter-term:focus-visible { animation: micro-jitter .16s steps(2) infinite; }
+.jitter-term::after {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  max-width: min(260px, 78vw);
+  width: max-content;
+  white-space: normal;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.jitter-term:hover::after, .jitter-term:focus-visible::after { opacity: 1; }
+@keyframes micro-jitter {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(1px, -1px); }
+  100% { transform: translate(-1px, 0); }
+}
+
+/* 关系拓扑图 */
+.rel-head, .out-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.dim-filters { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+.dim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color .3s ease, border-color .3s ease;
+}
+.dim-btn:hover { color: var(--ink); }
+.dim-btn[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.dim-swatch { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ink-2); }
+.dim-swatch.dim-memes { border-top-color: var(--dim-memes); }
+.dim-swatch.dim-smoking { border-top-color: var(--dim-smoking); }
+.dim-swatch.dim-stamina { border-top-color: var(--dim-stamina); }
+.dim-swatch.dim-acg { border-top-color: var(--dim-acg); }
+.dim-swatch.dim-secrets { border-top-color: var(--dim-secrets); border-top-style: dashed; }
+
+.rel-stage {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.rel-svg { display: block; width: 100%; height: auto; }
+.rel-grid-line { stroke: var(--grid-line); stroke-width: 1; }
+.rel-reg { stroke: var(--ink-2); stroke-width: .8; opacity: .5; }
+
+.rel-edge { fill: none; stroke-width: 1.5; stroke-linecap: round; transition: opacity .4s ease, stroke-width .3s ease; }
+.rel-edge.dim-memes { stroke: var(--dim-memes); }
+.rel-edge.dim-smoking { stroke: var(--dim-smoking); }
+.rel-edge.dim-stamina { stroke: var(--dim-stamina); }
+.rel-edge.dim-acg { stroke: var(--dim-acg); }
+.rel-edge.dim-secrets { stroke: var(--dim-secrets); }
+.rel-edge.is-dashed { stroke-dasharray: 5 4; }
+.rel-edge.is-locked { stroke: var(--ink-2); stroke-dasharray: 2 5; opacity: .28; }
+.rel-edge.is-dim { opacity: .07; }
+.rel-edge.is-locked.is-dim { opacity: .05; }
+.rel-edge.is-hi { stroke-width: 2.3; }
+.rel-edge.is-hover { stroke-width: 2.6; opacity: 1; }
+.rel-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: help; }
+
+.rel-node { cursor: pointer; }
+.rel-node circle { fill: var(--card); stroke: var(--ink); stroke-width: 1; transition: stroke .3s ease, fill var(--t-theme) ease, stroke-width .3s ease; }
+.rel-node.is-ext circle { stroke-dasharray: 2 3; stroke: var(--ink-2); }
+.rel-node:hover circle, .rel-node:focus-visible circle { stroke: var(--accent); }
+.rel-node.is-selected circle { stroke: var(--accent); stroke-width: 2; }
+.rel-node-name { font-family: var(--f-serif); font-size: 14px; fill: var(--ink); letter-spacing: .04em; }
+.rel-node-id { font-family: var(--f-mono); font-size: 9px; fill: var(--ink-2); letter-spacing: .08em; }
+.rel-node:focus { outline: none; }
+.rel-label {
+  font-family: var(--f-sans);
+  font-size: 10.5px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.rel-caption {
+  min-height: 1.8em;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.rel-hint { margin-top: 4px; font-size: 11.5px; color: var(--ink-2); }
+.rel-list { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px 28px; }
+.rel-list li { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.7; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.rel-pair { flex: none; font-family: var(--f-serif); color: var(--ink); white-space: nowrap; }
+.rel-text { color: var(--ink-2); }
+
+/* 团建推演 */
+.out-intro { margin-top: 14px; max-width: 760px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
+.venues { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.venue-btn {
+  padding: 9px 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--f-serif);
+  font-size: 14px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, background-color .3s ease;
+}
+.venue-btn:hover { border-color: var(--ink-2); }
+.venue-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(162, 59, 50, .05); }
+
+.out-result { margin-top: 22px; padding: 22px 0 4px; border-top: 1px solid var(--line); min-height: 120px; }
+.out-empty { color: var(--ink-2); font-size: 13px; padding: 18px 0; }
+.out-result.is-in > * { animation: fade-up .4s ease both; }
+.out-dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px 22px; margin: 0; }
+.out-dl dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--ink-2); padding-top: 3px; }
+.out-dl dd { margin: 0; font-size: 13.5px; line-height: 1.85; }
+.split-list li { position: relative; padding-left: 14px; }
+.split-list li::before { content: ""; position: absolute; left: 0; top: .9em; width: 6px; height: 1px; background: var(--accent); }
+.out-alert { margin-top: 14px; }
+.out-foot { margin-top: 22px; font-size: 11.5px; line-height: 1.8; color: var(--ink-2); }
+.out-foot--lv3 { margin-top: 10px; color: var(--brass); }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 页脚 · 旧日期残影 */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  width: calc(100% - 80px);
+  margin: 36px auto 0;
+  padding: 18px 0 36px;
+  border-top: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--ink-2);
+}
+.ghost-date {
+  color: var(--accent);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.ghost-date.is-flash { animation: ghost-flash 1.9s linear both; }
+.ghost-date.is-static { opacity: .14; }
+@keyframes ghost-flash {
+  0% { opacity: 0; }
+  8% { opacity: .55; }
+  12% { opacity: .08; }
+  20% { opacity: .45; }
+  55% { opacity: .3; }
+  62% { opacity: .05; }
+  70% { opacity: .25; }
+  100% { opacity: 0; }
+}
+
+/* 《员工手册》模态弹窗 */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 4vh 16px;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 11, .55);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: fade-in .3s ease both;
+}
+.modal-sheet {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 56px 60px 52px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .3);
+  animation: sheet-rise .45s var(--ease-out) both;
+  outline: none;
+}
+.modal-sheet[data-variant="annotated"] {
+  background: var(--bg);
+  border-color: var(--line);
+  background-image: linear-gradient(90deg, transparent 38px, rgba(186, 59, 50, .35) 38px, rgba(186, 59, 50, .35) 39px, transparent 39px);
+}
+.modal-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+.modal-close:hover, .modal-close:focus-visible { border-color: var(--line); color: var(--ink); }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hb-stamp { position: absolute; top: 54px; right: 56px; }
+.hb-old-title {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.hb-title {
+  max-width: calc(100% - 120px);
+  font-family: var(--f-serif);
+  font-size: 22px;
+  letter-spacing: .06em;
+  line-height: 1.5;
+}
+.hb-version { margin-top: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; color: var(--ink-2); }
+.hb-lead { margin-top: 18px; font-size: 13px; color: var(--accent); }
+.hb-body { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+.hb-body p.hb-para { margin: 0 0 16px; font-family: var(--f-serif); font-size: 15px; line-height: 2.05; text-indent: 2em; }
+.hb-strike {
+  color: var(--ink-2);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 1.5px;
+  animation: strike-draw .9s var(--ease-out) .35s forwards;
+}
+@keyframes strike-draw { to { background-size: 100% 1.5px; } }
+.hb-revision {
+  margin: -6px 0 18px 2em;
+  padding: 4px 0 4px 14px;
+  border-left: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.9;
+  transform: rotate(-.3deg);
+  animation: fade-up .5s ease 1s both;
+}
+.hb-mark {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 4px;
+  border: 1px solid var(--accent);
+  font-style: normal;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  vertical-align: 2px;
+}
+.hb-sign { margin-top: 24px; text-align: right; font-family: var(--f-serif); font-size: 14px; }
+.hb-ps { margin-top: 14px; font-size: 12.5px; line-height: 1.9; color: var(--ink-2); }
+.hb-clauses { margin-top: 34px; padding-top: 22px; border-top: 1px dashed var(--line); }
+.hb-clauses-title { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; color: var(--ink-2); margin-bottom: 14px; font-weight: 400; }
+.hb-clause { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.hb-clause-no { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2); padding-top: 2px; }
+.hb-clause-text { font-size: 13.5px; line-height: 1.9; }
+.hb-clause .redact, .hb-note { grid-column: 2; }
+.hb-note { color: var(--accent); font-family: var(--f-serif); font-style: italic; font-size: 13.5px; line-height: 1.9; }
+.hb-closing {
+  margin-top: 30px;
+  padding: 16px 18px;
+  border: 1px solid rgba(186, 59, 50, .35);
+  font-family: var(--f-serif);
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink);
+}
+
+@media (hover: none) {
+  .redact-label { opacity: .55; }
+  .gate-hint { opacity: .65; }
+}
+
+@media (max-height: 760px) {
+  .gate-card { margin-bottom: 48px; padding-top: 40px; padding-bottom: 28px; }
+  .gate-ember { bottom: 3vh; height: 150px; }
+}
+
+@media (max-width: 1180px) {
+  .d-grid { grid-template-columns: minmax(0, 1fr); }
+  .d-chart { max-width: 380px; }
+}
+
+@media (max-width: 900px) {
+  .topbar { padding: 14px 16px; position: static; gap: 12px; }
+  .title-flip { font-size: 20px; }
+  .top-actions { width: 100%; justify-content: space-between; gap: 8px 10px; }
+  .clearance { width: 100%; }
+  .lv-btn { flex: 1 1 0; padding: 8px 6px; font-size: 11px; text-align: center; }
+
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 0; gap: 16px; }
+  .side-col { gap: 16px; }
+  .panel.wide, .site-footer { width: calc(100% - 28px); }
+  .panel.wide { margin-top: 16px; }
+  .dossier { padding: 22px 18px 24px; }
+  .panel { padding: 18px 16px; }
+
+  .d-head { flex-direction: column-reverse; gap: 14px; }
+  .d-stamp { align-self: flex-end; min-width: 0; }
+  .d-name { font-size: 28px; }
+  .search-input { font-size: 16px; }
+  .def-dl { grid-template-columns: 68px minmax(0, 1fr); gap: 8px 12px; }
+
+  .rel-svg { min-width: 560px; }
+  .rel-list { grid-template-columns: minmax(0, 1fr); }
+
+  .modal { padding: 2.5vh 10px; }
+  .modal-sheet { padding: 48px 22px 34px; }
+  .modal-sheet[data-variant="annotated"] {
+    padding-left: 34px;
+    background-image: linear-gradient(90deg, transparent 14px, rgba(186, 59, 50, .35) 14px, rgba(186, 59, 50, .35) 15px, transparent 15px);
+  }
+  .hb-stamp { position: static; margin-bottom: 14px; }
+  .hb-title { max-width: none; font-size: 19px; }
+  .hb-body p.hb-para { font-size: 14px; line-height: 1.95; }
+  .hb-revision { margin-left: 1em; font-size: 13px; }
+  .hb-clause { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .hb-clause .redact, .hb-note { grid-column: 1; }
+
+  .gate-corner { font-size: 10px; }
+  .gate-corner--tl { top: 14px; left: 16px; }
+  .gate-corner--bl { bottom: 14px; left: 16px; max-width: 46vw; line-height: 1.4; }
+  .gate-corner--tr, .gate-corner--br { display: none; }
+  .gate-card { width: 92vw; padding: 36px 22px 28px; margin-bottom: 36px; }
+  .gate-stamp { top: 18px; right: 18px; transform: scale(.86); transform-origin: top right; }
+  .gate-ember { bottom: 3.5vh; height: 140px; }
+
+  .out-dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .out-dl dd { margin-bottom: 12px; }
+  .venues { gap: 8px; }
+  .venue-btn { padding: 8px 14px; font-size: 13.5px; }
+
+  .site-footer { padding: 16px 0 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .ember-dot, .ember-glow { animation: none !important; opacity: .45; }
+  .smoke-a, .smoke-b { animation: none !important; opacity: .5; }
+  .hb-strike { background-size: 100% 1.5px; }
+  .jitter-term:hover, .jitter-term:focus-visible { animation: none !important; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== 4F 消防门登录页 ===== -->
+  <div id="gate" class="gate" hidden>
+    <div class="gate-door gate-door--left" aria-hidden="true"><span class="door-panel"></span><span class="door-bar"></span></div>
+    <div class="gate-door gate-door--right" aria-hidden="true"><span class="door-panel"></span><span class="door-bar"></span></div>
+    <div class="gate-seam" aria-hidden="true"></div>
+    <div class="gate-ember" aria-hidden="true">
+      <svg class="ember-smoke" viewBox="0 0 60 240" focusable="false">
+        <path class="smoke-a" d="M30 236 C 16 200, 44 168, 28 130 S 42 66, 24 8"/>
+        <path class="smoke-b" d="M33 236 C 48 196, 20 160, 38 118 S 22 56, 38 2"/>
+      </svg>
+      <span class="ember-glow"></span>
+      <span class="ember-dot"></span>
+    </div>
+
+    <p class="gate-corner gate-corner--tl" id="gateTopLeft"></p>
+    <p class="gate-corner gate-corner--tr" id="gateTopRight"></p>
+
+    <section class="gate-card" aria-labelledby="gateTitle">
+      <div class="gate-stamp" id="gateStamp"></div>
+      <h1 class="gate-title" id="gateTitle"></h1>
+      <p class="gate-sub" id="gateSubtitle"></p>
+      <ul class="gate-notice" id="gateNotice"></ul>
+      <div class="gate-action">
+        <button id="gateBtn" class="gate-btn" type="button"></button>
+        <p class="gate-hint" id="gateHint"></p>
+      </div>
+      <ol class="gate-verify" id="gateVerify" aria-live="polite"></ol>
+    </section>
+
+    <p class="gate-corner gate-corner--bl" id="gateFootLeft"></p>
+    <p class="gate-corner gate-corner--br" id="gateFootRight"></p>
+  </div>
+
+  <!-- ===== 主界面 ===== -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="title-flip" id="brandTitle"></h1>
+        <p class="brand-code" id="brandCode"></p>
+      </div>
+      <div class="top-actions">
+        <div class="clearance" id="clearanceSwitch" role="group"></div>
+        <button id="handbookBtn" class="btn-quiet" type="button" aria-haspopup="dialog"></button>
+        <button id="backGateBtn" class="btn-quiet" type="button"></button>
+      </div>
+    </header>
+    <div id="switchHint" class="switch-hint" role="status" aria-live="polite"></div>
+
+    <main class="layout">
+      <aside class="side-col">
+        <section class="panel roster">
+          <p class="kicker" id="rosterKicker"></p>
+          <h2 class="panel-title" id="rosterTitle"></h2>
+          <div class="search">
+            <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false">
+            <button id="searchClear" class="search-clear" type="button" hidden></button>
+          </div>
+          <div class="tabs" id="rosterFilters" role="group"></div>
+          <p class="external-note" id="externalNote" hidden></p>
+          <ul class="roster-list" id="rosterList"></ul>
+          <div class="empty-state" id="rosterEmpty" hidden></div>
+        </section>
+        <section class="panel dept" id="dept"></section>
+      </aside>
+
+      <section class="panel dossier" id="dossier" aria-live="polite"></section>
+    </main>
+
+    <section class="panel wide relations" id="relations"></section>
+    <section class="panel wide outing" id="outing"></section>
+
+    <footer class="site-footer">
+      <span id="footLeft"></span>
+      <span id="ghostDate" class="ghost-date" aria-hidden="true"></span>
+      <span id="footRight"></span>
+    </footer>
+  </div>
+
+  <!-- ===== 《员工手册》模态弹窗 ===== -->
+  <div id="handbook" class="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <article class="modal-sheet" id="hbSheet" role="dialog" aria-modal="true" aria-labelledby="hbTitle" tabindex="-1">
+      <button class="modal-close" id="hbClose" type="button" data-close="1"></button>
+      <div id="hbBody"></div>
+    </article>
+  </div>
+
+  <script>
+/*
+ * data/world.js
+ * 单一数据源：双层标题、部门设定、登录门禁、全站微文案、员工手册、团建预设。
+ */
+window.WORLD_DATA = {
+  meta: {
+    lv1Title: "体面收尾指南",
+    lv1Code: "SOP-DECENT EXIT // 安序收尾科常规台账",
+    lv3Title: "未核销",
+    lv3Code: "UNRECONCILED // SY-04 越界收束卷宗",
+    departmentFake: "安序综合托管服务 · 特殊遗留与旧档收尾科",
+    departmentTrue: "沉余处理处 · 第四外勤收束组（SY-04）",
+    boss: "老周（科长）",
+    officeSite: "老写字楼 4F 尽头 · 紧挨「4F 东侧常闭消防门 · 缓步台」",
+    kpiName: "社会静默率",
+    coreLaw: "沉余定律：未消解的丑陋、荒谬与遗憾会从人情渗进信息，最终烂成扭曲局部常识的规则。"
+  },
+
+  tiers: [
+    { code: "G", label: "纯现实（灰档）", stamp: "准予结案", clearance: 1, desc: "民生资产收尾。零超自然，真实家庭谎言、奇葩遗产与黑账。" },
+    { code: "D", label: "数字遗骸（灰黑档）", stamp: "待核实", clearance: 2, desc: "IT 故障与异常缓存。删不掉、会模仿死者接话的数据残留。" },
+    { code: "R", label: "规则怪谈（黑档）", stamp: "未核销", clearance: 3, desc: "越界执念收束。扭曲的社交契约与死规则，非打怪异能战。" }
+  ],
+
+  loginGate: {
+    lv1: {
+      topLeft: "SY-04 // 4F-E 消防门终端",
+      topRight: "通道：常闭（非公开办公区）",
+      title: "别在消防门外谈正事",
+      subtitle: "安序综合托管服务 · 特殊遗留与旧档收尾科",
+      notice: [
+        "本终端仅收录常规遗留事务与内部人员台账。",
+        "若在缓步台闻到纸烟味，属正常排风误差；若门内正在争论，请等对方讲完再敲。",
+        "推门即视为已知晓并自愿忽略本页未列明的全部条款。"
+      ],
+      buttonText: "推门核验",
+      hoverHint: "确认本人非无辜访客",
+      verifySequence: ["正在核对工牌与进出登记……", "异常记录：暂不披露", "准予通行"],
+      footerLeft: "内部留档 · 差旅与打火机报销请附原始票据",
+      footerRight: "《体面收尾指南》· 试用版台账"
+    },
+    lv3: {
+      topLeft: "SY-04 // 越界档案入口",
+      topRight: "监测：本月未越界天数待核",
+      title: "别在消防门外谈正事",
+      struckSubtitle: "安序综合托管服务",
+      subtitle: "沉余处理处 · 第四外勤收束组（SY-04）",
+      notice: [
+        "门外说的废话通常保命，门里写下的字大多算账。",
+        "固定电话响过三声，请勿接听；旧档自行重现，请勿删除。",
+        "如发现上次登出日期早于本人入职时间，请保持沉默，继续阅读。"
+      ],
+      buttonText: "再次拆封",
+      hoverHint: "已记录本次查阅行为",
+      verifySequence: ["正在比对残存指纹……", "历史日期校验：已忽略冲突", "封条已解除"],
+      footerLeft: "沉余处理处内部留档 · 禁止外传与口头转述",
+      footerRight: "《未核销》· 越界收束卷宗"
+    }
+  },
+
+  uiCopy: {
+    clearance: {
+      lv1Label: "Lv.1 公开台账",
+      lv2Label: "Lv.2 灰区备注",
+      lv3Label: "Lv.3 绝密卷宗",
+      switchHintLv1: "已退回常规台账视图。眼不见为净。",
+      switchHintLv2: "正在调取内部备注。以下内容仅限非公开传阅。",
+      switchHintLv3: "封条已拆。阅读记录已归档，请保持体面。",
+      lv3FooterGhostDate: "上次核对日期：半年前 · ████/██/██（已划除）",
+      backToGateBtn: "退回消防门外",
+      handbookBtn: "员工须知"
+    },
+    search: {
+      placeholderLv1: "检索姓名、外号、口癖或职务……",
+      placeholderLv3: "检索代号、异常特征或涂黑残留词条……",
+      clearLabel: "清空",
+      filterAll: "全部留档",
+      filterFormal: "SY-04 正式编制",
+      filterExternal: "EXT 编外联络",
+      externalNote: "编外人员未入正式编制，仅作轻量建档；相关内容保留随时修订空间。"
+    },
+    emptyState: {
+      lv1: {
+        title: "未查到此项留档",
+        body: "可能确实没录入，也可能被青椒顺手塞进工装裤口袋后蒸发了。换个词试试，或者干脆别问。",
+        actionLabel: "重看全部人员"
+      },
+      lv3: {
+        title: "检索结果为空",
+        body: "不存在，不代表没发生过。部分条目在归档前已被涂黑、移交，或由当事人自愿遗忘。",
+        actionLabel: "返回已解锁卷宗"
+      }
+    },
+    redaction: {
+      barLabel: "点击掀开封条",
+      barHoverHint: "此处因体面或权限原因暂不公示",
+      revealedTag: "已拆封",
+      lockedHintLv1: "当前为常规台账权限，部分内部备注未予显示。",
+      revealAllBtn: "掀开当前页封条",
+      maskAllBtn: "重新贴封",
+      bulkRevealNote: "提示：拆封不会改变已经发生的事，只会改变你知情的程度。",
+      bulkRevealDurationMs: 2000,
+      bulkDisabledLv1: "请先切换至 Lv.2 及以上权限"
+    },
+    charts: {
+      metricsTitleLv1: "常规评估维度",
+      metricsTitleLv3: "非战力收束评估（表层 / 里层对照）",
+      metricsDisclaimer: "注：本图仅供内部校验人设上限与稳定性参考，严禁在正式叙事文本中直接宣读数值。",
+      relationsTitle: "人员交叉连线图",
+      relationsSubtitle: "同一组人换个场景便会重新洗牌。点选下列维度以高亮对应关系：",
+      relationsDimensions: {
+        all: "全部连线",
+        memes: "抽象梗频道（语言隔离）",
+        smoking: "抽烟与禁烟",
+        stamina: "前锋高速 / 残血掉队",
+        acg: "二次元与隐藏爱好",
+        secrets: "旧交与未披露暗线"
+      },
+      relationsHintLv1: "部分灰色虚线需提高权限后显示。",
+      relationsHintLv3: "虚线所标关系请勿在办公室公开场合提及。"
+    },
+    outingSimulator: {
+      title: "团建与外勤后去向推演",
+      subtitle: "人员兼容性测算（非强制，但建议出勤前看一眼）",
+      intro: "本组正式员工在烟瘾、酒量、体能与噪音耐受上几乎不存在交集。点选拟前往的场地，可预演分房方案、潜在吐槽点及触发事件。",
+      promptEmpty: "请点选上方任意场地以查看推演结果。",
+      disclaimer: "注：清吧与 KTV 系目前实测唯一兼容全部正式成员的场地。若强行安排其他去向，由此产生的打火机损耗、低气压抱怨及合照纠纷，科内概不报销。",
+      lv3Footnote: "补充备注：聚餐并非浪费经费。只要这几个人还在抱怨啤酒太贵、走路太累或别人太吵，通常说明他们暂时还没滑向另一边。",
+      triggerLabel: "预计触发事项",
+      roomSplitLabel: "人员分流",
+      venues: {
+        netcafe: "网吧",
+        clearbar: "清吧",
+        ktv: "KTV",
+        club: "夜店",
+        akiba: "动漫街 / 秋叶原"
+      }
+    },
+    easterEggs: {
+      qingjiaoLostLabel: "累计遗失登记",
+      qingjiaoLostNote: "（数字偶有回跳，属系统正常误差，不必报修）",
+      caidaoAlertTag: "气压预警",
+      caidaoPhotoPrompt: "触发后续动作：休息充足后可能私聊索要今日合照。",
+      hangStatusHint: "监测到面部肌肉临界状态：似绷非绷。",
+      chenyanPhantomHint: "该条时间戳与人事入职表存在半年前的冲突，系统已默认忽略。",
+
+      // [新增] 菜刀体力状态切换按钮（第一项视为常态，不亮预警）
+      caidaoStates: {
+        normal: "常态",
+        drained: "低体力掉电",
+        holy: "圣地领域"
+      }
+    },
+
+    // ===== [新增] 界面结构标签：字段名、图例、按钮等。原有文案未作任何改动。 =====
+    labels: {
+      clearanceGroup: "权限切换",
+      rosterKicker: "PERSONNEL INDEX",
+      rosterTitle: "人员名册",
+      dossierTitle: "单人留档",
+      deptTitle: "部门概况",
+      tentative: "暂定",
+      noAlias: "无外号",
+      stampLabel: "结案状态",
+      unfiledLv3: "未建档：编外人员暂无绝密收束记录。",
+      metricsLegendSurface: "表层轮廓",
+      metricsLegendDeep: "里层轮廓",
+      metricsExternal: "编外人员不参与非战力评估。",
+      compatibility: "兼容度",
+      close: "合上",
+      annotationMark: "朱批",
+      clausesTitle: "附录 · 补充条款",
+      caidaoStateTitle: "体力状态监测",
+      relationsKicker: "CROSS-REFERENCE",
+      outingKicker: "OUTING FORECAST",
+      fields: {
+        id: "档案编号",
+        name: "姓名",
+        nameNote: "姓名备注",
+        alias: "外号",
+        roleTag: "职务",
+        heightBody: "身高体型",
+        appearance: "体貌特征",
+        outfit: "常服与随身",
+        lifeTags: "生活标签",
+        smoking: "抽烟",
+        drinking: "酒量",
+        stamina: "体能",
+        nightlife: "夜生活",
+        obsession: "癖好",
+        speech: "语感与口癖",
+        style: "语感",
+        catchphrases: "口癖",
+        sampleLines: "原话摘录",
+        summary: "公开档",
+        hrNote: "HR 备注",
+        anomaly: "异常本能",
+        hiddenAlias: "隐藏称号",
+        secretHobby: "隐藏爱好",
+        note: "内部备注",
+        connections: "关联人员",
+        trueRole: "真实定位",
+        trueReason: "入组真因",
+        mechanism: "自保机制",
+        coreWound: "核心伤口",
+        taboo: "破功信号",
+        chenYanLink: "与陈延",
+        asymmetry: "2+2 不对称旧交",
+        coreQuestion: "核心母题"
+      },
+      dept: {
+        fake: "对外名称",
+        trueName: "内部真名",
+        boss: "顶头上司",
+        site: "驻地",
+        kpi: "考核指标",
+        tiers: "沉余分级",
+        law: "底层法则"
+      }
+    }
+  },
+
+  handbook: {
+    lv1: {
+      docTitle: "《体面收尾指南》· 新员工试用版前言",
+      version: "修订号 v4.2 // 仅限 4F 东侧办公区传阅",
+      paragraphs: [
+        "欢迎加入安序综合托管服务特殊遗留与旧档收尾科。你大概是在正经招聘网站上没找着更合适的去处，才点开了那条写得语焉不详、但薪资莫名高出三成的岗位信息。不必尴尬，坐在这间屋子里的其他人，大多也是这么进来的。",
+        "我们不拯救世界，也不参与表彰。日常业务只有一件：当某段人生结束得不够体面、留下的东西既不便报警又没法直接扔进垃圾桶时，由我们替活着的人把门掩上、把账平掉、把多余的废话吞回肚子里。",
+        "读这本手册时请放轻松。同事们偶尔会讲些不太适合饭点听的笑话，会为了半个打火机或一张照片争执半小时，也会推开走廊尽头的消防门抽掉一整包烟。只要他们还愿意互相拆台、还在盘算下班去哪家清吧，这间破部门就还在正常运转。",
+        "至于附录里那几条听起来不太像常规行政规定的条款——不必追问来由，照着做就行。能按时领到工资、平安走到下一个发薪日，本身就是一种了不起的体面。"
+      ],
+      signature: "—— 收尾科科长 老周",
+      postscript: "附：外勤回来记得留好停车票，月底统一贴。另外，一次性打火机批量采购依然不予报销。",
+      statusStamp: "准予结案"
+    },
+    lv3: {
+      docTitle: "《未核销》· 内部批注版说明",
+      version: "SY-04 // 越界档案阅前须知（非公示）",
+      leadNote: "原前言基本属实，仅在红线处作以下更正：",
+      annotations: [
+        {
+          original: "我们不拯救世界，也不参与表彰。",
+          revision: "不参与表彰属实；至于另一半，我们至少替它擦过不少不方便写进年报的屁股。"
+        },
+        {
+          original: "把多余的废话吞回肚子里。",
+          revision: "它们大多不会自己消失，只是沉到没人盯着看的地方去了。收尾科干的不是清扫，是压盖。"
+        },
+        {
+          original: "能按时领到工资、平安走到下一个发薪日，本身就是一种了不起的体面。",
+          revision: "若你在某个环节开始觉得这句话听着过于沉重，请及时去 4F 缓步台透口气——不抽烟也可以站两分钟。"
+        }
+      ],
+      closingLine: "如果你是从上一页翻过来的，而且隐约觉得某些条款眼熟得不对劲——不必急着找答案。先记住你今天叫什么、坐在哪个工位上。",
+      statusStamp: "未核销"
+    },
+    clauses: [
+      {
+        no: "第 14 条",
+        text: "固定电话连续响铃超过三声后，外勤人员有权拒接并计入合规休整。",
+        lv3Note: "第四声之后接起来的，通常不再计入正常通话时长。"
+      },
+      {
+        no: "第 27 条",
+        text: "参加庄重移交或追悼场合时，严禁笑场、严禁当面拆穿家属自我感动的谎言。",
+        lv3Note: "郑一航出勤前须配发口罩。破功比冒犯更容易招来不必要的回应。"
+      },
+      {
+        no: "第 39 条",
+        text: "若已清空的旧档案在电脑桌面自行重新生成，请勿直接格式化——截图上传后，请立刻离开工位去门口透气十分钟。",
+        lv3Note: "不要在原地确认文件内容。它未必只是你想删掉的那一版。"
+      }
+    ]
+  },
+
+  outingPresets: {
+    netcafe: {
+      compatibility: "中等（需分房）",
+      split: "狼 + 青椒：单独开双人抽烟包间（否则狼会频繁推门进出） | 菜刀 + 航哥：禁烟大厅连坐",
+      events: "青椒追问“玩不玩”拉满精力；航哥被实况/联机判定搞心态；狼的打火机再度离奇蒸发。"
+    },
+    clearbar: {
+      compatibility: "极高（全员唯一 100% 兼容安全屋之一）",
+      split: "全员同桌；若青椒约了女生或独处则另行记账",
+      events: "菜刀千杯不倒面不改色压场，顺手把狼面前酒杯换成无酒精饮料；狼吐槽酒贵；航哥正常聊天不拆台。"
+    },
+    ktv: {
+      compatibility: "极高（全员唯一 100% 兼容安全屋之二）",
+      split: "全员同包间（狼与青椒需出门至消防通道抽烟）",
+      events: "菜刀喝服两个体育生；狼两口晕倒进入“半休眠网文证道模式”；航哥喝上头怒骂实况系统并飙抖音梗；鱼哥若远程连麦多半因延迟挨老周/众人抓包。"
+    },
+    club: {
+      compatibility: "极低（两人拒签）",
+      split: "航哥（绝对主场） + 青椒（偶尔陪跑） | 狼与菜刀坚决拒绝入场",
+      events: "新增航哥“似绷非绷举荧光棒蹦迪”黑照素材，次日酒醒死不承认“绝对是 P 图”；菜刀默默更新《日常失仪备忘录》。"
+    },
+    akiba: {
+      compatibility: "高危（队形必散）",
+      split: "菜刀（彻底解除封印单飞） | 狼 + 青椒 + 航哥 + 陈延原地发懵",
+      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下三人自己去单摸，触发黄色气压预警；可远程摇来编外“博士”老林连线考据；青椒严防 Galgame 兴趣暴露。"
+    }
+  }
+};
+  </script>
+  <script>
+/*
+ * data/characters.js
+ * 5 位正式成员（SY-04）+ 2 位编外人员（EXT）三档权限档案。
+ */
+window.CHARACTERS = [
+  {
+    id: "SY04-00",
+    group: "formal",
+    name: "陈延",
+    tentative: true,
+    alias: [],
+    roleTag: "新入职行政助理",
+    heightBody: "~175cm [暂定] · 普通偏瘦",
+    appearance: "眼神清澈但常放空发愣。",
+    outfit: "基础款衬衫 / 针织衫、旧帆布包。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
+    lifeTags: {
+      smoking: "无",
+      drinking: "一般 / 克制",
+      stamina: "中等",
+      nightlife: "低调观察"
+    },
+    metrics: [
+      { key: "脱敏度", v1: 48, v3: 78 },
+      { key: "社交圆场", v1: 55, v3: 60 },
+      { key: "破局直觉", v1: 52, v3: 85 },
+      { key: "规则抗性", v1: 60, v3: 80 },
+      { key: "情绪稳定", v1: 65, v3: 55 }
+    ],
+    speech: {
+      style: "克制的两秒沉默、冷静荒诞吐槽。",
+      catchphrases: [],
+      sampleLines: ["我当初投简历是不是该问一句五险一金包不包括精神损失费。"]
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "大学临近毕业时断联休学半年，简历空白且背着语焉不详的旧记录，走投无路接受高薪冷门招聘。",
+          "夹在“狼 + 菜刀”与“青椒 + 航哥”两条脑电波之间的正常人吐槽锚点。"
+        ],
+        hrNote: null
+      },
+      lv2: {
+        redacted: true,
+        anomaly: [
+          "进陌生屋子先扫镜子 / 关着的屏幕 / 门锁反光——连自己都以为是强迫症。",
+          "听到老式电话响过三声，手指会攥紧桌沿。",
+          "写日期偶发滑手，写回半年前的月份。",
+          "突发危机时，身体比脑子快半秒做出规避动作。"
+        ]
+      },
+      lv3: {
+        redacted: true,
+        trueRole: "实为观察样本 / 未结旧案核心。",
+        trueReason: "半年前深度卷入未结 R 级旧案「借名夜班案」[暂定]，被迫签下“封存清档协议”，抹去整整半年记忆。招入 SY-04 一半因旧案未彻底收死，一半靠四位带伤同事隔离看管。",
+        asymmetry: [
+          "航哥：0% 不知情（纯粹温暖锚点）。",
+          "青椒：不知情但带既视感（旧案混乱中陈延遗留的关键物证，顺着青椒的丢失体质蒸发进夹缝）。",
+          "菜刀：审旧档见过半页涂黑签字并被下封口令（知异常，但不识本人）。",
+          "狼：唯一真正见过“旧陈延”的人（因自责，拼命用烂梗和躺平将其捂在安全圈）。"
+        ],
+        coreQuestion: "“如果忘掉那半年让我终于能像普通人一样笑出来，过去的我还值不值得被找回来？”"
+      }
+    },
+    easterEgg: "chenyan_ghost",
+    easterEggData: null
+  },
+
+  {
+    id: "SY04-01",
+    group: "formal",
+    name: "梁昂",
+    tentative: true,
+    alias: ["狼", "阿狼", "狼子"],
+    roleTag: "旧档整理 / D 级数字遗骸主力",
+    heightBody: "177cm · 正常匀称体型",
+    appearance: "微驼低能耗体态，头发微长懒得打理。",
+    outfit: "宽大深灰 / 炭黑卫衣、抽绳运动裤、半拉链旧冲锋衣、一脚蹬帆布鞋 / 厚袜洞洞鞋；随身仅手机、缠乱有线耳机、纸烟与打火机。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
+    lifeTags: {
+      smoking: "纸烟（去网吧要么进进出出门口抽，要么与青椒单独开包间）",
+      drinking: "D（不太爱喝、酒量差、两口晕）",
+      stamina: "偏低（与菜刀组残血队尾）",
+      nightlife: "嫌酒吧夜店吵；仅接受清吧 / KTV",
+      obsession: "三点一线（学校 / 公司—家—吃饭—躺）、重度网文"
+    },
+    metrics: [
+      { key: "脱敏度", v1: 85, v3: 90 },
+      { key: "社交圆场", v1: 35, v3: 38 },
+      { key: "破局直觉", v1: 72, v3: 82 },
+      { key: "规则抗性", v1: 78, v3: 86 },
+      { key: "情绪稳定", v1: 84, v3: 88 }
+    ],
+    speech: {
+      style: "面无表情地蹦出中二网文话。",
+      catchphrases: ["哈哈那无敌了", "神了", "唐完了", "难绷"],
+      sampleLines: [
+        "感觉我仿佛一头雄狮正在巡视自己的领地。",
+        "此子断不可留。",
+        "这剧情放网文里我都得骂作者注水。",
+        "这家伙在说些什么啊？",
+        "怎么又开始念咒了。"
+      ]
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "低能耗网文旁白机，能坐绝不站。",
+          "听青椒和航哥飙抖音梗时固定反应：“这家伙在说些什么啊？”“怎么又开始念咒了。”",
+          "喝两口晕倒在沙发，进入“半休眠网文证道模式”。"
+        ],
+        hrNote: [
+          "外勤需提前两小时报备。",
+          "本月申请报销 11 个一次性打火机（疑均被青椒借走后蒸发）。",
+          "连续两小时未说出“唐完了”类评语，请立刻核查精神状态。"
+        ]
+      },
+      lv2: {
+        redacted: true,
+        note: "与青椒在「4F 东侧常闭消防门 · 缓步台」组成“门口冒烟联盟”，实为私密复盘据点。",
+        connections: [
+          "老林（博士）：发小，关系最好——极少数见过狼缩回三点一线前模样的人。",
+          "青椒：门口冒烟联盟 / 缓步台复盘搭档。"
+        ]
+      },
+      lv3: {
+        redacted: true,
+        trueReason: "曾唯一一次离开安全轨迹试图多管闲事，撞见异常失踪事件却未能救下人，背负灰处分。",
+        mechanism: "“三点一线”与网文旁白实为认知防空洞——把恐怖翻译成烂小说套话，情绪极平而不易被情绪类怪谈侵入。",
+        taboo: "安静站着很久，再也挤不出一句“难绷”。",
+        chenYanLink: "唯一见过“旧陈延”的同事，至今自责没拉住对方。"
+      }
+    },
+    easterEgg: null,
+    easterEggData: null
+  },
+
+  {
+    id: "SY04-02",
+    group: "formal",
+    name: "蔡道明",
+    tentative: true,
+    alias: ["菜刀"],
+    roleTag: "合同漏洞审核 / 规则机制拆解",
+    heightBody: "~166–168cm · 矮壮小胖子",
+    appearance: "站得笔直，五官周正但眉毛天生带锐角；细框眼镜（用于推镜压迫）。",
+    outfit: "用力过猛的体面职场穿搭：熨平浅色衬衫扣到领口扎进皮带、直筒裤、亮鞋边板鞋，冬天挺括深驼色风衣 / 呢大衣。常备《日常失仪备忘录》与薄荷糖 / 小饼干。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
+    lifeTags: {
+      smoking: "无（嫌呛，常喷除味剂）",
+      drinking: "S（特别能喝，千杯不倒）",
+      stamina: "偏低（与狼组残血队尾）",
+      nightlife: "嫌酒吧夜店吵；仅接受清吧 / KTV",
+      obsession: "看番剧、玩二游；动漫街解封单摸"
+    },
+    metrics: [
+      { key: "脱敏度", v1: 62, v3: 70 },
+      { key: "社交圆场", v1: 25, v3: 28 },
+      { key: "破局直觉", v1: 78, v3: 88 },
+      { key: "规则抗性", v1: 82, v3: 92 },
+      { key: "情绪稳定", v1: 52, v3: 58 }
+    ],
+    speech: {
+      style: "仰头怼高个体育生起手式：推眼镜 + 双手背身后。",
+      catchphrases: ["不是", "你这话就不对了", "我跟你说句实在话你别爱听"],
+      sampleLines: ["别 tm 拍了，这破地方有啥好拍的！", "下午拍的照片发我一份。"]
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "嘴硬反驳型人格，自认为高情商发言实则精准踩雷低情商；最爱逮住他人烂活翻旧账疯狂嘲笑。",
+          "体力掉电机制：逛街爬楼累了立刻低气压开喷，晚上恢复后又极其自然地私聊要照片。"
+        ],
+        hrNote: [
+          "严禁单独派去安抚遗属（累计 7 起书面投诉）。",
+          "“低体力暴躁 → 索要合照”属正常周期。",
+          "若突然真诚道谢（如“谢谢你们愿意当我的朋友”），按重度情绪失稳一级响应处理。"
+        ]
+      },
+      lv2: {
+        redacted: true,
+        hiddenAlias: "二次元皇帝",
+        secretHobby: [
+          "工位偷清二游体力；手机爆语音被高喊“恭迎二次元皇帝！”会耳根通红，嘴硬“研究工业化叙事结构”。",
+          "到秋叶原 / 动漫街完全暴露本性，不管队友想不想听疯狂安利番剧，过一会儿丢下三人自己去单摸。"
+        ],
+        note: "隐藏千杯不倒，KTV 喝服两个体育生，并顺手给狼换无酒精饮料。",
+        connections: [
+          "鱼哥：关系最好——鱼哥慢半拍，不会被瞬间戳炸；鱼哥挨批时菜刀最先护短。"
+        ]
+      },
+      lv3: {
+        redacted: true,
+        trueReason: "原审核岗死轴撞见带规则诱导性的“体面协议”，靠条件反射反驳拆烂每个条款才保命，却被原行业当刺头封杀。",
+        coreWound: "骨子里的自卑——越刻薄嘴硬，越怕哪天被大家扔下。",
+        mechanism: "番剧与二游曾是他最不会背叛的避难所，同时练就最强套路 / 规则拆解嗅觉。",
+        chenYanLink: "曾审旧档瞥见陈延涂黑签字并被下封口令；挑刺实为暗中护航。"
+      }
+    },
+    easterEgg: "caidao_alert",
+    easterEggData: {
+      states: {
+        normal: "当前无明显波动，暂维持体面姿态。",
+        drained: "逛街爬楼累了，立刻低气压开喷：“别 tm 拍了，这破地方有啥好拍的！”",
+        holy: "抵达动漫街 / 秋叶原后气压骤升，队形随即松动。"
+      },
+      photoPromptOn: "drained",
+      alertVenue: "akiba"
+    }
+  },
+
+  {
+    id: "SY04-03",
+    group: "formal",
+    name: "许明远",
+    tentative: true,
+    nameNote: "档案原名已失真",
+    alias: ["青椒"],
+    roleTag: "外勤交涉 / 套话控局 / 异常证物处理",
+    heightBody: "~182–184cm · 高挑体育生体型",
+    appearance: "走路带风、爱反骑椅子、略炸毛带黑眼圈但眼神亮、笑起来痞气讨喜；习惯用足球脚背颠接掉落杂物。",
+    outfit: "宽大卫衣 / 球衣、多口袋工装裤（口袋越多丢得越快）、跳跃配色球鞋、空卡套。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
+    lifeTags: {
+      smoking: "纸烟 + 电子烟双修（与狼组门口冒烟 / 网吧单开包间，常顺走并丢失狼的打火机）",
+      drinking: "A-（不错）",
+      stamina: "极高（前锋高速，爱踢足球）",
+      nightlife: "偶尔陪航哥去夜店；更爱独自去清吧喝酒或跟女生去",
+      obsession: "高精力网吧战神（天天问“玩不玩”）、看短剧、抖音抽象梗"
+    },
+    metrics: [
+      { key: "脱敏度", v1: 70, v3: 76 },
+      { key: "社交圆场", v1: 90, v3: 94 },
+      { key: "破局直觉", v1: 70, v3: 78 },
+      { key: "规则抗性", v1: 68, v3: 75 },
+      { key: "情绪稳定", v1: 68, v3: 72 }
+    ],
+    speech: {
+      style: "混搭短剧土味台词与抖音梗（与航哥组成语言隔离墙）。",
+      catchphrases: ["wtf", "老弟", "玩不玩", "不是吧兄弟"],
+      sampleLines: []
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "高中微信名“青椒”吞没真名，工牌印“青椒”。",
+          "逆天丢失被动：出门转眼丢电车卡、转机丢行李、门禁卡永不在卡套里。",
+          "看着最不靠谱，真出事却最稳、情商最高（唯独感情谈不久）。"
+        ],
+        hrNote: [
+          "严禁将唯一钥匙 / 原件交其保管超 3 分钟。",
+          "保持“青椒”代称有利规避指向性纠纷。"
+        ]
+      },
+      lv2: {
+        redacted: true,
+        secretHobby: "看似潇洒清吧浪子，回家却极其认真地推 Galgame；暴露后嘴硬称“人际分支模拟”。"
+      },
+      lv3: {
+        redacted: true,
+        trueReason: "敏感原件在其手中凭空蒸发且测谎全过，被当作怪胎扔进 SY-04。",
+        mechanism: "错位吞噬体质——危险物经他手甩入现实夹缝，代价是连带自己重要东西与关系都留不住。",
+        coreWound: "“留不住东西，也留不住人”——高精力摇人打游戏是怕独自面对空虚，玩 Galgame 是因为现实没有存档读档。",
+        chenYanLink: "旧案混乱中擦肩接手过陈延关键物证，因此对陈延自带既视感。"
+      }
+    },
+    easterEgg: "qingjiao_lost",
+    easterEggData: {
+      count: 14,
+      items: ["电车卡", "转机行李", "门禁卡（永不在卡套里）", "狼的一次性打火机 ×11"]
+    }
+  },
+
+  {
+    id: "SY04-04",
+    group: "formal",
+    name: "郑一航",
+    tentative: true,
+    alias: ["航哥", "航航"],
+    roleTag: "机动支援 / 撤离护卫 / 夜场线地头蛇",
+    heightBody: "~184–186cm · 高瘦结实体育生体型",
+    appearance: "全组颜值上限，肩宽腿长挺拔利落，利落短发带清爽水汽。破功仅需三秒，招牌表情：“似绷非绷”。",
+    outfit: "合身运动夹克、简约 T 恤 / 球衣、束脚运动裤 / 短裤、复古板鞋或跑鞋；斜挎运动包备护腕与散热背夹。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
+    lifeTags: {
+      smoking: "无",
+      drinking: "B+（爱喝大酒但易上头断片）",
+      stamina: "极高（前锋高速，爱踢足球）",
+      nightlife: "黑历史——酒吧喝大酒、夜店蹦迪",
+      obsession: "实况足球（重度上头）、抖音抽象梗（与青椒双排）"
+    },
+    metrics: [
+      { key: "脱敏度", v1: 58, v3: 62 },
+      { key: "社交圆场", v1: 80, v3: 84 },
+      { key: "破局直觉", v1: 58, v3: 64 },
+      { key: "规则抗性", v1: 64, v3: 70 },
+      { key: "情绪稳定", v1: 42, v3: 45 }
+    ],
+    speech: {
+      style: "安静帅气态叫“航哥”，破功笑崩或小孩上头态叫“航航”。",
+      catchphrases: ["我真服了", "不是哥们", "这谁绷得住啊", "这也太抽象了"],
+      sampleLines: []
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "容易情绪化上头（尤指实况足球判定），五分钟后又笑嘻嘻。",
+          "爱拍照打卡，看菜刀低气压骂别拍时疯狂憋笑。感情同样谈不久。"
+        ],
+        hrNote: [
+          "严肃场合须佩戴口罩遮挡面部肌肉失控。",
+          "出勤前一小时严禁提及球赛比分或实况抽卡。",
+          "周五晚联系前先确认是否身处分贝大于 100 的场所。"
+        ]
+      },
+      lv2: {
+        redacted: true,
+        note: "黑历史存于菜刀《日常失仪备忘录》——激光灯下举荧光棒顶着“似绷非绷”蹦迪的高清黑照；酒后断片掏心窝子，次日死不承认（“绝对是 P 图”）。"
+      },
+      lv3: {
+        redacted: true,
+        trueReason: "原体育苗子，某晚赛场 / 更衣室撞见异常惨剧，极度恐惧下面部肌肉失控抽出诡异笑脸，没被恐惧吞噬，却背上“冷血失控”处分退队。",
+        coreWound: "用最吵的音乐和最烈的酒，盖住那晚死一样的寂静。",
+        chenYanLink: "对陈延 0% 知情，是全组最纯粹、无包袱的温暖锚点。"
+      }
+    },
+    easterEgg: "hang_jitter",
+    easterEggData: { term: "似绷非绷" }
+  },
+
+  {
+    id: "EXT-01",
+    group: "external",
+    name: "本名未定",
+    tentative: false,
+    alias: ["老林", "博士"],
+    roleTag: "国内特聘外部顾问（不坐班）",
+    heightBody: null,
+    appearance: null,
+    outfit: null,
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
+    lifeTags: null,
+    metrics: null,
+    speech: null,
+    tiers: {
+      lv1: {
+        summary: "高冷假面：初见话少不苟言笑、气场凉飕飕，顶着“博士”头衔活像学术大佬。",
+        hrNote: ["非学历认定，勿误发学术会议邀请。"]
+      },
+      lv2: {
+        redacted: true,
+        secretHobby: "熟了彻底掉马——纯正搞子，实为动漫博士（二次元考据 / 老梗百科）。",
+        connections: [
+          "梁昂（狼）：发小，关系最好——极少数见过狼缩回三点一线前模样的人。"
+        ]
+      },
+      lv3: { unfiled: true }
+    },
+    easterEgg: null,
+    easterEggData: null
+  },
+
+  {
+    id: "EXT-02",
+    group: "external",
+    name: "本名未定",
+    tentative: false,
+    alias: ["鱼哥"],
+    roleTag: "海外远程挂靠（澳洲）",
+    heightBody: null,
+    appearance: null,
+    outfit: null,
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
+    lifeTags: null,
+    metrics: null,
+    speech: null,
+    tiers: {
+      lv1: {
+        summary: "章鱼哥式厌世松弛：非姓鱼，源自“章鱼哥”的鱼哥；常年在澳洲大战袋鼠。",
+        hrNote: ["常驻状态“与大型有袋动物对峙中”。", "联系前请核对时差。"]
+      },
+      lv2: {
+        redacted: true,
+        note: "慢半拍显眼包：反应慢半拍、最显眼背锅侠——大伙一起说话偷懒时，永远是表情没来得及收的他最显眼，被老师（及线上例会时的老周）精准点名批评。",
+        connections: [
+          "蔡道明（菜刀）：关系最好——不会被毒舌瞬间戳炸，鱼哥挨批时菜刀最先护短。"
+        ]
+      },
+      lv3: { unfiled: true }
+    },
+    easterEgg: null,
+    easterEggData: null
+  }
+];
+  </script>
+  <script>
+/*
+ * data/relationships.js
+ * 多维关系拓扑边（已增加顶部留白并调整 viewBox 为 680 × 480）。
+ */
+window.RELATIONSHIPS = [
+  /* ---- 抽象梗频道（语言隔离） ---- */
+  { source: "SY04-03", target: "SY04-04", dimension: "memes", label: "抖音 / 短剧脑腐双排", minClearance: 1, dashed: false },
+  { source: "SY04-01", target: "SY04-02", dimension: "memes", label: "听天书发懵（“这家伙在说些什么啊？”）", minClearance: 1, dashed: false },
+  { source: "SY04-00", target: "SY04-03", dimension: "memes", label: "梗频道翻译：替青椒的抖音梗转写成人话", minClearance: 1, dashed: false },
+  { source: "SY04-00", target: "SY04-04", dimension: "memes", label: "梗频道翻译：替航哥的抽象发言转写成人话", minClearance: 1, dashed: false },
+  { source: "SY04-00", target: "SY04-01", dimension: "memes", label: "梗频道翻译：给狼解释“他们在念什么咒”", minClearance: 1, dashed: false },
+  { source: "SY04-00", target: "SY04-02", dimension: "memes", label: "梗频道翻译：给菜刀解释“他们在念什么咒”", minClearance: 1, dashed: false },
+
+  /* ---- 抽烟与禁烟 ---- */
+  { source: "SY04-01", target: "SY04-03", dimension: "smoking", label: "门口冒烟联盟 / 网吧单开包间", minClearance: 1, dashed: false },
+  { source: "SY04-02", target: "SY04-04", dimension: "smoking", label: "禁烟连坐（菜刀嫌呛常喷除味剂）", minClearance: 1, dashed: false },
+
+  /* ---- 前锋高速 / 残血掉队 ---- */
+  { source: "SY04-03", target: "SY04-04", dimension: "stamina", label: "高速前锋 / 爱拍照", minClearance: 1, dashed: false },
+  { source: "SY04-01", target: "SY04-02", dimension: "stamina", label: "残血队尾：掉队低气压骂人 → 晚上恢复要照片", minClearance: 1, dashed: false },
+
+  /* ---- 二次元与隐藏爱好 ---- */
+  { source: "SY04-02", target: "SY04-03", dimension: "acg", label: "明装“二次元皇帝” ↔ 暗藏 Galgame", minClearance: 2, dashed: true, curve: 70 },
+  { source: "SY04-03", target: "EXT-01", dimension: "acg", label: "暗藏 Galgame ↔ 编外动漫博士", minClearance: 2, dashed: true, curve: 56 },
+  { source: "SY04-02", target: "EXT-01", dimension: "acg", label: "番剧安利 ↔ 动漫博士远程连线考据", minClearance: 2, dashed: true },
+
+  /* ---- 旧交与未披露暗线 ---- */
+  { source: "SY04-01", target: "EXT-01", dimension: "secrets", label: "发小（知狼旧态）", minClearance: 2, dashed: true },
+  { source: "SY04-02", target: "EXT-02", dimension: "secrets", label: "跨半球护短铁哥们", minClearance: 2, dashed: true },
+  { source: "SY04-01", target: "SY04-03", dimension: "secrets", label: "缓步台实为私密复盘据点", minClearance: 2, dashed: true },
+  { source: "SY04-01", target: "SY04-00", dimension: "secrets", label: "唯一见过半年前的旧陈延", minClearance: 3, dashed: true },
+  { source: "SY04-02", target: "SY04-00", dimension: "secrets", label: "见过旧档涂黑签字 + 封口令（知异常不识本人）", minClearance: 3, dashed: true },
+  { source: "SY04-03", target: "SY04-00", dimension: "secrets", label: "不知情，但对遗失物证有既视感", minClearance: 3, dashed: true },
+  { source: "SY04-04", target: "SY04-00", dimension: "secrets", label: "0% 不知情 · 纯粹温暖锚点", minClearance: 3, dashed: true }
+];
+
+/* 连线图节点坐标（viewBox 680 × 480）。 */
+window.RELATIONSHIP_LAYOUT = {
+  "SY04-00": [410, 255],
+  "SY04-01": [280, 135],
+  "SY04-02": [280, 375],
+  "SY04-03": [540, 135],
+  "SY04-04": [540, 375],
+  "EXT-01": [130, 90],
+  "EXT-02": [130, 420]
+};
+  </script>
+  <script>
+window.TIMELINE = {
+  cases: [],
+  phases: [],
+  foreshadowing: []
+};
+  </script>
+  <script>
+/*
+ * archive/app.js
+ * SY-04 档案查询程序 · 零依赖单文件版（原生 ES5，无模块、无 fetch、无外链）
+ * 全部界面文案读取自 window.WORLD_DATA（loginGate / uiCopy / handbook），本文件不含任何显示文案。
+ */
+(function () {
+  'use strict';
+
+  var W = window.WORLD_DATA || {};
+  var CHARS = window.CHARACTERS || [];
+  var RELS = window.RELATIONSHIPS || [];
+  var LAYOUT = window.RELATIONSHIP_LAYOUT || {};
+
+  var META = W.meta || {};
+  var GATE = W.loginGate || {};
+  var U = W.uiCopy || {};
+  var UC = U.clearance || {};
+  var US = U.search || {};
+  var UE = U.emptyState || {};
+  var UR = U.redaction || {};
+  var UCH = U.charts || {};
+  var UO = U.outingSimulator || {};
+  var UEG = U.easterEggs || {};
+  var L = U.labels || {};
+  var F = L.fields || {};
+  var LD = L.dept || {};
+  var HB = W.handbook || {};
+  var PRESETS = W.outingPresets || {};
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var root = document.documentElement;
+
+  var LIFE_KEYS = ['smoking', 'drinking', 'stamina', 'nightlife', 'obsession'];
+  var LV2_KEYS = ['hiddenAlias', 'anomaly', 'secretHobby', 'note', 'connections'];
+  var LV3_KEYS = ['trueRole', 'trueReason', 'mechanism', 'coreWound', 'taboo', 'chenYanLink', 'asymmetry', 'coreQuestion'];
+  var SKIP_KEYS = { redacted: 1, unfiled: 1 };
+  var FILTER_KEYS = { all: 'filterAll', formal: 'filterFormal', external: 'filterExternal' };
+
+  var motionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(motionMQ && motionMQ.matches); }
+
+  var store = {
+    get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+  var KEY_CLEAR = 'sy04.clearance';
+  var KEY_ENTERED = 'sy04.entered';
+
+  function clampLv(n) { return n >= 3 ? 3 : (n === 2 ? 2 : 1); }
+  function $(id) { return document.getElementById(id); }
+  function txt(v) { return v == null ? '' : String(v); }
+  function asList(v) {
+    if (v == null || v === '') return [];
+    return Object.prototype.toString.call(v) === '[object Array]' ? v : [v];
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null && text !== '') n.textContent = String(text);
+    return n;
+  }
+  function sv(tag, attrs, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k) && attrs[k] != null) n.setAttribute(k, attrs[k]);
+      }
+    }
+    if (text != null) n.textContent = String(text);
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  function later(fn, ms) { return window.setTimeout(fn, ms); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i], i); }
+  function keys(o) { return o ? Object.keys(o) : []; }
+  function restart(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+
+  function byId(id) {
+    for (var i = 0; i < CHARS.length; i++) if (CHARS[i].id === id) return CHARS[i];
+    return null;
+  }
+  function displayName(c) { return (c.alias && c.alias.length) ? c.alias[0] : c.name; }
+  function tierByStamp(s) {
+    var t = W.tiers || [];
+    for (var i = 0; i < t.length; i++) if (t[i].stamp === s) return t[i];
+    return null;
+  }
+  function tierByClearance(lv) {
+    var t = W.tiers || [];
+    for (var i = 0; i < t.length; i++) if (t[i].clearance === lv) return t[i];
+    return null;
+  }
+  function hasEgg(name) {
+    for (var i = 0; i < CHARS.length; i++) if (CHARS[i].easterEgg === name) return CHARS[i];
+    return null;
+  }
+  function isDark() { return state.clearance >= 2; }
+  function gateKey() { return state.clearance >= 3 ? 'lv3' : 'lv1'; }
+  function orderedKeys(obj, preferred) {
+    var out = [];
+    each(preferred, function (k) { if (obj && obj[k] != null && !SKIP_KEYS[k]) out.push(k); });
+    each(keys(obj), function (k) { if (out.indexOf(k) === -1 && !SKIP_KEYS[k] && obj[k] != null) out.push(k); });
+    return out;
+  }
+
+  var state = {
+    clearance: clampLv(parseInt(store.get(KEY_CLEAR), 10) || 1),
+    entered: store.get(KEY_ENTERED) === '1',
+    selectedId: CHARS.length ? CHARS[0].id : null,
+    query: '',
+    filter: 'all',
+    dim: 'all',
+    venue: null,
+    caidao: null
+  };
+  var timers = { hint: 0, bulk: 0, ghost: 0, lost: 0, glitch: 0, glitchOff: 0, redact: [] };
+  var lastChart = null;
+  var lastFocus = null;
+
+  function clearRedactTimers() {
+    each(timers.redact, function (id) { clearTimeout(id); });
+    timers.redact = [];
+  }
+
+  /* 印章 */
+  function makeStamp(text) {
+    var t = tierByStamp(text);
+    var s = el('span', 'stamp stamp--' + (t ? t.code : 'G'));
+    s.appendChild(el('span', 'stamp-text', text));
+    if (t) s.setAttribute('title', t.code + ' · ' + t.label);
+    return s;
+  }
+  function landStamp(s) {
+    if (!s || reduced()) return;
+    restart(s, 'is-landing');
+  }
+
+  /* 登录页 · 4F 消防门 */
+  function renderGate() {
+    var key = gateKey();
+    var g = GATE[key] || {};
+    var gate = $('gate');
+    gate.setAttribute('data-variant', key);
+    gate.classList.remove('is-stamping', 'is-opening', 'is-leaving');
+
+    $('gateTopLeft').textContent = txt(g.topLeft);
+    $('gateTopRight').textContent = txt(g.topRight);
+    $('gateTitle').textContent = txt(g.title);
+
+    var sub = clear($('gateSubtitle'));
+    if (g.struckSubtitle) sub.appendChild(el('span', 'gate-struck', g.struckSubtitle));
+    sub.appendChild(el('span', 'gate-sub-text', g.subtitle));
+
+    var ul = clear($('gateNotice'));
+    each(asList(g.notice), function (line) { ul.appendChild(el('li', null, line)); });
+
+    var btn = $('gateBtn');
+    btn.textContent = txt(g.buttonText);
+    btn.disabled = false;
+    btn.setAttribute('aria-describedby', 'gateHint');
+    $('gateHint').textContent = txt(g.hoverHint);
+
+    clear($('gateVerify'));
+    $('gateFootLeft').textContent = txt(g.footerLeft);
+    $('gateFootRight').textContent = txt(g.footerRight);
+
+    var slot = clear($('gateStamp'));
+    var tier = tierByClearance(state.clearance);
+    if (tier) slot.appendChild(makeStamp(tier.stamp));
+  }
+
+  function showGate() {
+    state.entered = false;
+    store.set(KEY_ENTERED, '0');
+    closeHandbook(true);
+    clearRedactTimers();
+    stopGhost();
+    stopLost();
+    renderGate();
+    $('gate').hidden = false;
+    $('app').hidden = true;
+    document.body.classList.add('at-gate');
+    later(function () { $('gateBtn').focus(); }, 40);
+  }
+
+  function passGate() {
+    var btn = $('gateBtn');
+    if (btn.disabled) return;
+    btn.disabled = true;
+
+    var g = GATE[gateKey()] || {};
+    var seq = asList(g.verifySequence);
+    var list = clear($('gateVerify'));
+    var gate = $('gate');
+    var quick = reduced();
+    var step = quick ? 80 : Math.max(240, Math.round(1000 / Math.max(seq.length, 1)));
+
+    each(seq, function (line, i) {
+      later(function () {
+        var li = el('li', 'verify-line', line);
+        if (i === seq.length - 1) li.className += ' is-final';
+        list.appendChild(li);
+      }, 120 + step * i);
+    });
+
+    var t0 = 120 + step * seq.length + (quick ? 60 : 220);
+    later(function () {
+      gate.classList.add('is-stamping');
+      landStamp(gate.querySelector('.stamp'));
+    }, t0);
+    later(function () { gate.classList.add('is-opening'); }, t0 + (quick ? 60 : 700));
+    later(enterApp, t0 + (quick ? 140 : 1450));
+  }
+
+  function enterApp() {
+    state.entered = true;
+    store.set(KEY_ENTERED, '1');
+    $('app').hidden = false;
+    applyClearance({ initial: true });
+    var gate = $('gate');
+    gate.classList.add('is-leaving');
+    later(function () {
+      gate.hidden = true;
+      gate.classList.remove('is-leaving', 'is-opening', 'is-stamping');
+      document.body.classList.remove('at-gate');
+    }, reduced() ? 0 : 560);
+  }
+
+  /* 顶栏 · 双层标题 / 权限切换 */
+  function buildBrand() {
+    var h = clear($('brandTitle'));
+    var a = el('span', 't-lv1');
+    a.appendChild(document.createTextNode(txt(META.lv1Title)));
+    a.appendChild(el('span', 't-strike'));
+    var b = el('span', 't-lv3', META.lv3Title);
+    h.appendChild(a);
+    h.appendChild(b);
+  }
+
+  function buildClearanceSwitch() {
+    var wrap = clear($('clearanceSwitch'));
+    wrap.setAttribute('aria-label', txt(L.clearanceGroup));
+    each([1, 2, 3], function (lv) {
+      var b = el('button', 'lv-btn', UC['lv' + lv + 'Label']);
+      b.type = 'button';
+      b.setAttribute('data-lv', String(lv));
+      b.addEventListener('click', function () { setClearance(lv); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function setClearance(lv) {
+    lv = clampLv(lv);
+    if (lv === state.clearance) return;
+    clearRedactTimers();
+    state.clearance = lv;
+    store.set(KEY_CLEAR, lv);
+    applyClearance({});
+    showSwitchHint(lv);
+  }
+
+  function applyClearance(opt) {
+    opt = opt || {};
+    var lv = state.clearance;
+    root.setAttribute('data-clearance', String(lv));
+
+    var flipped = lv >= 2;
+    var title = $('brandTitle');
+    var wasFlipped = title.classList.contains('is-flipped');
+    title.classList.toggle('is-flipped', flipped);
+    title.setAttribute('aria-label', flipped ? txt(META.lv3Title) : txt(META.lv1Title));
+    clearTimeout(timers.glitch);
+    clearTimeout(timers.glitchOff);
+    title.classList.remove('is-glitch');
+    if (flipped !== wasFlipped && !opt.initial && !reduced()) {
+      timers.glitch = later(function () {
+        title.classList.add('is-glitch');
+        timers.glitchOff = later(function () { title.classList.remove('is-glitch'); }, 340);
+      }, flipped ? 430 : 250);
+    }
+    $('brandCode').textContent = txt(flipped ? META.lv3Code : META.lv1Code);
+    document.title = txt(flipped ? META.lv3Title : META.lv1Title);
+
+    var btns = $('clearanceSwitch').querySelectorAll('.lv-btn');
+    each(btns, function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-lv'), 10) === lv));
+    });
+
+    renderStaticCopy();
+    renderRoster();
+    renderDept();
+    renderDossier();
+    renderRelations();
+    renderOuting();
+    renderFooter();
+    if (!$('handbook').hidden) renderHandbook();
+  }
+
+  function showSwitchHint(lv) {
+    var n = $('switchHint');
+    n.textContent = txt(UC['switchHintLv' + lv]);
+    restart(n, 'is-on');
+    clearTimeout(timers.hint);
+    timers.hint = later(function () { n.classList.remove('is-on'); }, 2600);
+  }
+
+  function renderStaticCopy() {
+    $('handbookBtn').textContent = txt(UC.handbookBtn);
+    $('backGateBtn').textContent = txt(UC.backToGateBtn);
+
+    var input = $('searchInput');
+    input.placeholder = txt(isDark() ? US.placeholderLv3 : US.placeholderLv1);
+    input.setAttribute('aria-label', input.placeholder);
+    var clr = $('searchClear');
+    clr.textContent = txt(US.clearLabel);
+    clr.hidden = !state.query;
+
+    $('rosterKicker').textContent = txt(L.rosterKicker);
+    $('rosterTitle').textContent = txt(L.rosterTitle);
+    $('externalNote').textContent = txt(US.externalNote);
+
+    var tabs = clear($('rosterFilters'));
+    each(keys(FILTER_KEYS), function (k) {
+      var b = el('button', 'tab', US[FILTER_KEYS[k]]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.filter === k));
+      b.addEventListener('click', function () {
+        state.filter = k;
+        renderStaticCopy();
+        renderRoster();
+      });
+      tabs.appendChild(b);
+    });
+  }
+
+  /* 人员名册 · 检索与筛选 */
+  function collectText(parts, v) {
+    if (v == null) return;
+    if (typeof v === 'string' || typeof v === 'number') { parts.push(String(v)); return; }
+    if (Object.prototype.toString.call(v) === '[object Array]') { each(v, function (x) { collectText(parts, x); }); return; }
+    if (typeof v === 'object') {
+      each(keys(v), function (k) { if (!SKIP_KEYS[k]) collectText(parts, v[k]); });
+    }
+  }
+  function haystack(c) {
+    var parts = [];
+    collectText(parts, [c.id, c.name, c.nameNote, c.roleTag, c.heightBody, c.appearance, c.outfit, c.alias, c.lifeTags, c.speech]);
+    var t = c.tiers || {};
+    collectText(parts, t.lv1);
+    if (state.clearance >= 2) collectText(parts, t.lv2);
+    if (state.clearance >= 3) collectText(parts, t.lv3);
+    return parts.join('\n').toLowerCase();
+  }
+  function filteredChars() {
+    var q = state.query.replace(/^\s+|\s+$/g, '').toLowerCase();
+    var out = [];
+    each(CHARS, function (c) {
+      if (state.filter !== 'all' && c.group !== state.filter) return;
+      if (q && haystack(c).indexOf(q) === -1) return;
+      out.push(c);
+    });
+    return out;
+  }
+
+  function renderRoster() {
+    var list = clear($('rosterList'));
+    var items = filteredChars();
+
+    each(items, function (c) {
+      var li = el('li');
+      var active = c.id === state.selectedId;
+      var b = el('button', 'roster-item' + (active ? ' is-active' : '') + (c.group === 'external' ? ' is-ext' : ''));
+      b.type = 'button';
+      if (active) b.setAttribute('aria-current', 'true');
+      var top = el('span', 'ri-top');
+      top.appendChild(el('span', 'ri-name', displayName(c)));
+      top.appendChild(el('span', 'ri-id', c.id));
+      b.appendChild(top);
+      var subParts = [];
+      if (c.alias && c.alias.length) subParts.push(c.name);
+      if (c.roleTag) subParts.push(c.roleTag);
+      b.appendChild(el('span', 'ri-sub', subParts.join(' · ')));
+      b.addEventListener('click', function () { selectChar(c.id, true); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+
+    $('externalNote').hidden = state.filter !== 'external';
+
+    var empty = $('rosterEmpty');
+    empty.hidden = items.length > 0;
+    clear(empty);
+    if (!items.length) {
+      var es = UE[isDark() ? 'lv3' : 'lv1'] || {};
+      empty.appendChild(el('p', 'empty-title', es.title));
+      empty.appendChild(el('p', 'empty-body', es.body));
+      var act = el('button', 'btn-line', es.actionLabel);
+      act.type = 'button';
+      act.addEventListener('click', function () {
+        state.query = '';
+        state.filter = 'all';
+        $('searchInput').value = '';
+        renderStaticCopy();
+        renderRoster();
+      });
+      empty.appendChild(act);
+    }
+  }
+
+  function selectChar(id, scrollOnMobile) {
+    if (!byId(id)) return;
+    clearRedactTimers();
+    state.selectedId = id;
+    renderRoster();
+    renderDossier();
+    markRelSelection();
+    if (scrollOnMobile && window.innerWidth <= 900) {
+      var dz = $('dossier');
+      if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  /* 部门概况 */
+  function renderDept() {
+    var sec = clear($('dept'));
+    sec.appendChild(el('h3', 'sec-title', L.deptTitle));
+    var dl = el('dl', 'dept-dl');
+    function row(label, valueNode) {
+      dl.appendChild(el('dt', null, label));
+      var dd = el('dd');
+      if (typeof valueNode === 'string') dd.textContent = valueNode; else if (valueNode) dd.appendChild(valueNode);
+      dl.appendChild(dd);
+    }
+    if (isDark()) {
+      var both = document.createDocumentFragment();
+      both.appendChild(el('span', 'dept-struck', META.departmentFake));
+      both.appendChild(el('span', null, META.departmentTrue));
+      row(LD.trueName, both);
+    } else {
+      row(LD.fake, txt(META.departmentFake));
+    }
+    row(LD.boss, txt(META.boss));
+    row(LD.site, txt(META.officeSite));
+    row(LD.kpi, txt(META.kpiName));
+
+    var tl = el('ul', 'tier-list');
+    each(W.tiers || [], function (t) {
+      if (t.clearance > state.clearance) return;
+      var li = el('li');
+      li.appendChild(el('span', 'tier-code', t.code));
+      li.appendChild(el('span', 'tier-name', t.label));
+      li.appendChild(document.createTextNode(txt(t.desc)));
+      tl.appendChild(li);
+    });
+    row(LD.tiers, tl);
+    if (state.clearance >= 3) row(LD.law, txt(META.coreLaw));
+    sec.appendChild(dl);
+  }
+
+  /* 涂黑条（已修复批量展开定时器竞态） */
+  function makeRedaction(text) {
+    var r = el('div', 'redact');
+    r.setAttribute('role', 'button');
+    r.tabIndex = 0;
+    var t = el('span', 'redact-text', text);
+    var bar = el('span', 'redact-bar');
+    bar.appendChild(el('span', 'redact-label', UR.barLabel));
+    bar.setAttribute('aria-hidden', 'true');
+    var tag = el('span', 'redact-tag', UR.revealedTag);
+    tag.setAttribute('aria-hidden', 'true');
+    r.appendChild(t);
+    r.appendChild(bar);
+    r.appendChild(tag);
+    setRedaction(r, false);
+    function toggle() { setRedaction(r, !r.classList.contains('is-open')); }
+    r.addEventListener('click', toggle);
+    r.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+    });
+    return r;
+  }
+  function setRedaction(r, open) {
+    r.classList.toggle('is-open', open);
+    r.setAttribute('aria-expanded', String(open));
+    var t = r.querySelector('.redact-text');
+    if (t) t.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      r.removeAttribute('title');
+      r.removeAttribute('aria-label');
+    } else {
+      r.setAttribute('title', txt(UR.barHoverHint));
+      r.setAttribute('aria-label', txt(UR.barLabel));
+    }
+  }
+  function setAllRedactions(scope, open) {
+    clearRedactTimers();
+    var list = scope.querySelectorAll('.redact');
+    var stagger = reduced() ? 0 : 70;
+    each(list, function (r, i) {
+      if (stagger && open) {
+        timers.redact.push(later(function () {
+          if (document.body.contains(r)) setRedaction(r, true);
+        }, i * stagger));
+      } else {
+        setRedaction(r, open);
+      }
+    });
+  }
+  function redactField(label, value) {
+    var items = asList(value);
+    if (!items.length) return null;
+    var f = el('div', 'field');
+    f.appendChild(el('p', 'field-label', label));
+    each(items, function (it) { f.appendChild(makeRedaction(it)); });
+    return f;
+  }
+
+  /* 航哥彩蛋：词条微颤 */
+  function appendWithTerm(parent, text, c) {
+    text = txt(text);
+    var term = c && c.easterEgg === 'hang_jitter' && c.easterEggData ? c.easterEggData.term : '';
+    if (!term || text.indexOf(term) === -1) {
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    var parts = text.split(term);
+    each(parts, function (p, i) {
+      if (p) parent.appendChild(document.createTextNode(p));
+      if (i < parts.length - 1) {
+        var s = el('span', 'jitter-term', term);
+        s.tabIndex = 0;
+        s.setAttribute('data-hint', txt(UEG.hangStatusHint));
+        s.setAttribute('aria-label', term + ' · ' + txt(UEG.hangStatusHint));
+        parent.appendChild(s);
+      }
+    });
+  }
+
+  /* 单人档案 */
+  function defRow(dl, label, value, c) {
+    if (value == null || value === '') return;
+    dl.appendChild(el('dt', null, label));
+    var dd = el('dd');
+    if (typeof value === 'string') appendWithTerm(dd, value, c);
+    else dd.appendChild(value);
+    dl.appendChild(dd);
+  }
+
+  function renderDossier() {
+    clearRedactTimers();
+    stopLost();
+    clearTimeout(timers.bulk);
+    var box = clear($('dossier'));
+    var c = byId(state.selectedId);
+    if (!c) return;
+    var lv = state.clearance;
+    var tiers = c.tiers || {};
+
+    var head = el('header', 'd-head');
+    var main = el('div', 'd-head-main');
+    main.appendChild(el('p', 'd-kicker', txt(L.dossierTitle) + ' · ' + c.id));
+    var h = el('h2', 'd-name');
+    h.appendChild(document.createTextNode(displayName(c)));
+    if (c.tentative && displayName(c) === c.name) h.appendChild(el('span', 'tag-tentative', L.tentative));
+    main.appendChild(h);
+
+    var meta = el('dl', 'd-meta');
+    var nameNode = document.createDocumentFragment();
+    nameNode.appendChild(document.createTextNode(txt(c.name)));
+    if (c.tentative) nameNode.appendChild(el('span', 'tag-tentative', L.tentative));
+    defRow(meta, F.name, nameNode);
+    defRow(meta, F.nameNote, c.nameNote);
+    defRow(meta, F.alias, (c.alias && c.alias.length) ? c.alias.join(' / ') : txt(L.noAlias));
+    defRow(meta, F.roleTag, c.roleTag);
+    main.appendChild(meta);
+    head.appendChild(main);
+
+    var stampWrap = el('div', 'd-stamp');
+    stampWrap.appendChild(el('span', 'd-stamp-label', L.stampLabel));
+    var stamp = makeStamp((c.stamp || {})['lv' + lv]);
+    stampWrap.appendChild(stamp);
+    head.appendChild(stampWrap);
+    box.appendChild(head);
+    later(function () { landStamp(stamp); }, 20);
+
+    var bulk = el('div', 'd-bulk');
+    var rv = el('button', 'btn-line', UR.revealAllBtn);
+    var mk = el('button', 'btn-line', UR.maskAllBtn);
+    rv.type = mk.type = 'button';
+    var note = el('p', 'bulk-note', UR.bulkRevealNote);
+    note.setAttribute('aria-live', 'polite');
+    if (lv < 2) {
+      rv.disabled = mk.disabled = true;
+      rv.title = mk.title = txt(UR.bulkDisabledLv1);
+      bulk.appendChild(el('span', 'sr-only', UR.bulkDisabledLv1));
+    }
+    rv.addEventListener('click', function () {
+      setAllRedactions(box, true);
+      note.classList.add('is-on');
+      clearTimeout(timers.bulk);
+      timers.bulk = later(function () { note.classList.remove('is-on'); }, Number(UR.bulkRevealDurationMs) || 2000);
+    });
+    mk.addEventListener('click', function () {
+      setAllRedactions(box, false);
+      clearTimeout(timers.bulk);
+      note.classList.remove('is-on');
+    });
+    bulk.appendChild(rv);
+    bulk.appendChild(mk);
+    bulk.appendChild(note);
+    box.appendChild(bulk);
+
+    var grid = el('div', 'd-grid');
+    var colA = el('div', 'd-col');
+
+    var prof = el('dl', 'def-dl');
+    defRow(prof, F.heightBody, c.heightBody, c);
+    defRow(prof, F.appearance, c.appearance, c);
+    defRow(prof, F.outfit, c.outfit, c);
+    if (prof.childNodes.length) colA.appendChild(wrapBlock(null, prof));
+
+    if (c.lifeTags) {
+      var life = el('dl', 'def-dl');
+      each(orderedKeys(c.lifeTags, LIFE_KEYS), function (k) { defRow(life, F[k] || k, c.lifeTags[k], c); });
+      colA.appendChild(wrapBlock(F.lifeTags, life));
+    }
+
+    if (c.speech) {
+      var sp = el('dl', 'def-dl');
+      defRow(sp, F.style, c.speech.style, c);
+      if (c.speech.catchphrases && c.speech.catchphrases.length) {
+        var chips = el('div', 'chips');
+        each(c.speech.catchphrases, function (p) { chips.appendChild(el('span', 'chip', p)); });
+        defRow(sp, F.catchphrases, chips);
+      }
+      if (c.speech.sampleLines && c.speech.sampleLines.length) {
+        var ql = el('ul', 'quote-list');
+        each(c.speech.sampleLines, function (p) { ql.appendChild(el('li', null, p)); });
+        defRow(sp, F.sampleLines, ql);
+      }
+      if (sp.childNodes.length) colA.appendChild(wrapBlock(F.speech, sp));
+    }
+
+    var colB = el('div', 'd-col d-chart');
+    renderMetrics(colB, c);
+    grid.appendChild(colA);
+    grid.appendChild(colB);
+    box.appendChild(grid);
+
+    var t1 = tiers.lv1 || {};
+    var s1 = tierSection(1, UC.lv1Label);
+    var sum = asList(t1.summary);
+    if (sum.length) {
+      var sw = el('div', 'summary');
+      each(sum, function (p) { var para = el('p'); appendWithTerm(para, p, c); sw.appendChild(para); });
+      s1.appendChild(sw);
+    }
+    var hr = asList(t1.hrNote);
+    if (hr.length) {
+      var memo = el('div', 'memo');
+      memo.appendChild(el('p', 'memo-label', F.hrNote));
+      var mul = el('ul');
+      each(hr, function (p) { mul.appendChild(el('li', null, p)); });
+      memo.appendChild(mul);
+      s1.appendChild(memo);
+    }
+    renderEgg(s1, c);
+    if (c.group === 'external') s1.appendChild(el('p', 'ext-note', US.externalNote));
+    box.appendChild(s1);
+
+    if (lv >= 2 && tiers.lv2) box.appendChild(redactSection(2, UC.lv2Label, tiers.lv2, LV2_KEYS));
+    if (lv >= 3 && tiers.lv3) box.appendChild(redactSection(3, UC.lv3Label, tiers.lv3, LV3_KEYS));
+    if (lv === 1 && (tiers.lv2 || tiers.lv3)) box.appendChild(el('p', 'locked-hint', UR.lockedHintLv1));
+  }
+
+  function wrapBlock(title, content) {
+    var b = el('div', 'd-block');
+    if (title) b.appendChild(el('h3', 'sec-title', title));
+    b.appendChild(content);
+    return b;
+  }
+  function tierSection(n, label) {
+    var s = el('section', 'tier-sec tier-sec--' + n);
+    s.appendChild(el('h3', 'tier-title', label));
+    return s;
+  }
+  function redactSection(n, label, data, order) {
+    var s = tierSection(n, label);
+    if (data.unfiled) {
+      s.appendChild(el('p', 'unfiled', L.unfiledLv3));
+      return s;
+    }
+    each(orderedKeys(data, order), function (k) {
+      var f = redactField(F[k] || k, data[k]);
+      if (f) s.appendChild(f);
+    });
+    return s;
+  }
+
+  /* 五维非战力评估图（内联 SVG） */
+  var RADAR = { w: 340, h: 300, cx: 170, cy: 150, r: 100 };
+  function angle(i, n) { return -Math.PI / 2 + i * 2 * Math.PI / n; }
+  function radarPoints(metrics, key) {
+    var n = metrics.length;
+    var out = [];
+    each(metrics, function (m, i) {
+      var a = angle(i, n);
+      var v = Math.max(0, Math.min(100, Number(m[key]) || 0)) / 100;
+      out.push([RADAR.cx + Math.cos(a) * RADAR.r * v, RADAR.cy + Math.sin(a) * RADAR.r * v]);
+    });
+    return out;
+  }
+  function ptsStr(p) {
+    var s = [];
+    each(p, function (q) { s.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); });
+    return s.join(' ');
+  }
+  function tweenPolygon(node, from, to, ms) {
+    if (reduced() || !from || from.length !== to.length) { node.setAttribute('points', ptsStr(to)); return; }
+    var t0 = null;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / ms);
+      var e = ease(k);
+      var cur = [];
+      for (var i = 0; i < to.length; i++) {
+        cur.push([from[i][0] + (to[i][0] - from[i][0]) * e, from[i][1] + (to[i][1] - from[i][1]) * e]);
+      }
+      node.setAttribute('points', ptsStr(cur));
+      if (k < 1) window.requestAnimationFrame(frame);
+    }
+    node.setAttribute('points', ptsStr(from));
+    window.requestAnimationFrame(frame);
+  }
+
+  function renderMetrics(parent, c) {
+    var deepMode = state.clearance >= 2;
+    var title = deepMode ? UCH.metricsTitleLv3 : UCH.metricsTitleLv1;
+    parent.appendChild(el('h3', 'sec-title', title));
+
+    if (!c.metrics || !c.metrics.length) {
+      parent.appendChild(el('p', 'chart-empty', L.metricsExternal));
+      lastChart = null;
+      return;
+    }
+
+    var n = c.metrics.length;
+    var cx = RADAR.cx, cy = RADAR.cy, r = RADAR.r;
+    var svgEl = sv('svg', {
+      viewBox: '0 0 ' + RADAR.w + ' ' + RADAR.h,
+      'class': 'radar' + (deepMode ? ' is-deep' : ''),
+      role: 'img',
+      'aria-label': title
+    });
+
+    for (var ring = 1; ring <= 5; ring++) {
+      var rp = [];
+      for (var i = 0; i < n; i++) {
+        var a = angle(i, n);
+        rp.push([cx + Math.cos(a) * r * ring / 5, cy + Math.sin(a) * r * ring / 5]);
+      }
+      svgEl.appendChild(sv('polygon', { points: ptsStr(rp), 'class': 'radar-ring' + (ring === 5 ? ' is-outer' : '') }));
+    }
+    for (var j = 0; j < n; j++) {
+      var aj = angle(j, n);
+      var ca = Math.cos(aj), sa = Math.sin(aj);
+      svgEl.appendChild(sv('line', { x1: cx, y1: cy, x2: (cx + ca * r).toFixed(1), y2: (cy + sa * r).toFixed(1), 'class': 'radar-axis' }));
+      for (var tk = 1; tk <= 5; tk++) {
+        var px = cx + ca * r * tk / 5, py = cy + sa * r * tk / 5;
+        var len = tk === 5 ? 5 : 3;
+        svgEl.appendChild(sv('line', {
+          x1: (px - sa * len).toFixed(1), y1: (py + ca * len).toFixed(1),
+          x2: (px + sa * len).toFixed(1), y2: (py - ca * len).toFixed(1),
+          'class': 'radar-tick'
+        }));
+      }
+    }
+    svgEl.appendChild(sv('line', { x1: cx - 9, y1: cy, x2: cx + 9, y2: cy, 'class': 'radar-cross' }));
+    svgEl.appendChild(sv('line', { x1: cx, y1: cy - 9, x2: cx, y2: cy + 9, 'class': 'radar-cross' }));
+    svgEl.appendChild(sv('circle', { cx: cx, cy: cy, r: 2.2, fill: 'none', 'class': 'radar-cross' }));
+
+    var surfT = radarPoints(c.metrics, 'v1');
+    var deepT = deepMode ? radarPoints(c.metrics, 'v3') : surfT;
+    var deep = sv('polygon', { 'class': 'radar-deep' });
+    var surf = sv('polygon', { 'class': 'radar-surface' });
+    svgEl.appendChild(deep);
+    svgEl.appendChild(surf);
+
+    each(c.metrics, function (m, idx) {
+      var a = angle(idx, n);
+      var co = Math.cos(a), si = Math.sin(a);
+      var lx = cx + co * (r + 20), ly = cy + si * (r + 20);
+      if (si < -0.5) ly -= 14;
+      if (si > 0.5) ly += 4;
+      var anchor = Math.abs(co) < 0.2 ? 'middle' : (co > 0 ? 'start' : 'end');
+      var t = sv('text', { x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': anchor, 'class': 'radar-label' });
+      t.appendChild(sv('tspan', { x: lx.toFixed(1), dy: '0' }, m.key));
+      t.appendChild(sv('tspan', { x: lx.toFixed(1), dy: '1.35em', 'class': 'radar-val' }, deepMode ? (m.v1 + ' → ' + m.v3) : String(m.v1)));
+      svgEl.appendChild(t);
+    });
+
+    parent.appendChild(svgEl);
+
+    var prev = (lastChart && lastChart.id === c.id) ? lastChart : null;
+    tweenPolygon(surf, prev ? prev.surface : surfT, surfT, 700);
+    tweenPolygon(deep, prev ? prev.deep : surfT, deepT, 760);
+    lastChart = { id: c.id, surface: surfT, deep: deepT };
+
+    if (deepMode) {
+      var lg = el('div', 'chart-legend');
+      var a1 = el('span', 'lg-item'); a1.appendChild(el('span', 'lg-swatch lg-swatch--surface')); a1.appendChild(document.createTextNode(txt(L.metricsLegendSurface)));
+      var a2 = el('span', 'lg-item'); a2.appendChild(el('span', 'lg-swatch lg-swatch--deep')); a2.appendChild(document.createTextNode(txt(L.metricsLegendDeep)));
+      lg.appendChild(a1);
+      lg.appendChild(a2);
+      parent.appendChild(lg);
+    }
+    parent.appendChild(el('p', 'chart-note', UCH.metricsDisclaimer));
+  }
+
+  /* 角色彩蛋 */
+  function renderEgg(parent, c) {
+    if (c.easterEgg === 'qingjiao_lost') renderLost(parent, c);
+    else if (c.easterEgg === 'caidao_alert') renderCaidao(parent, c);
+  }
+
+  function renderLost(parent, c) {
+    var d = c.easterEggData || {};
+    var items = asList(d.items);
+    var base = d.count != null ? Number(d.count) : items.length;
+    var box = el('div', 'egg egg-lost');
+    var head = el('div', 'egg-head');
+    head.appendChild(el('span', 'egg-label', UEG.qingjiaoLostLabel));
+    var num = el('span', 'egg-count', String(base));
+    head.appendChild(num);
+    box.appendChild(head);
+    var ul = el('ul', 'lost-list');
+    each(items, function (it) { ul.appendChild(el('li', 'lost-item', it)); });
+    box.appendChild(ul);
+    box.appendChild(el('p', 'egg-note', UEG.qingjiaoLostNote));
+    parent.appendChild(box);
+    if (!reduced() && items.length) scheduleLost(ul, num, base);
+  }
+  function scheduleLost(ul, num, base) {
+    stopLost();
+    function tick() {
+      if (!document.body.contains(ul)) return;
+      var lis = ul.children;
+      var li = lis[Math.floor(Math.random() * lis.length)];
+      restart(li, 'is-blink');
+      num.textContent = String(base - 1);
+      restart(num, 'is-blink');
+      later(function () {
+        num.textContent = String(base);
+        num.classList.remove('is-blink');
+        li.classList.remove('is-blink');
+      }, 400);
+      timers.lost = later(tick, rand(5200, 11000));
+    }
+    timers.lost = later(tick, rand(2600, 5000));
+  }
+  function stopLost() { clearTimeout(timers.lost); }
+
+  function makePressure(on) {
+    var p = el('span', 'pressure' + (on ? ' is-on' : ''));
+    p.appendChild(el('span', 'pressure-dot'));
+    p.appendChild(el('span', 'pressure-tag', UEG.caidaoAlertTag));
+    return p;
+  }
+  function renderCaidao(parent, c) {
+    var d = c.easterEggData || {};
+    var descs = d.states || {};
+    var states = UEG.caidaoStates || {};
+    var stateKeys = keys(states);
+    if (!stateKeys.length) return;
+    if (!state.caidao || stateKeys.indexOf(state.caidao) === -1) state.caidao = stateKeys[0];
+
+    var box = el('div', 'egg egg-caidao');
+    var head = el('div', 'egg-head');
+    head.appendChild(el('span', 'egg-label', L.caidaoStateTitle));
+    var alert = makePressure(false);
+    head.appendChild(alert);
+    box.appendChild(head);
+
+    var seg = el('div', 'seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', txt(L.caidaoStateTitle));
+    var desc = el('p', 'egg-desc');
+    var photo = el('p', 'egg-note');
+    each(stateKeys, function (k) {
+      var b = el('button', 'seg-btn', states[k]);
+      b.type = 'button';
+      b.setAttribute('data-k', k);
+      b.addEventListener('click', function () { state.caidao = k; update(); });
+      seg.appendChild(b);
+    });
+    function update() {
+      each(seg.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === state.caidao)); });
+      var active = state.caidao !== stateKeys[0];
+      alert.classList.toggle('is-on', active);
+      desc.textContent = txt(descs[state.caidao]);
+      photo.textContent = state.caidao === d.photoPromptOn ? txt(UEG.caidaoPhotoPrompt) : '';
+      photo.hidden = !photo.textContent;
+    }
+    box.appendChild(seg);
+    box.appendChild(desc);
+    box.appendChild(photo);
+    update();
+    parent.appendChild(box);
+  }
+
+  function startGhost() {
+    stopGhost();
+    var g = $('ghostDate');
+    g.textContent = txt(UC.lv3FooterGhostDate);
+    g.setAttribute('title', txt(UEG.chenyanPhantomHint));
+    if (reduced()) { g.classList.add('is-static'); return; }
+    function flash() {
+      restart(g, 'is-flash');
+      timers.ghost = later(flash, rand(24000, 46000));
+    }
+    timers.ghost = later(flash, rand(6000, 11000));
+  }
+  function stopGhost() {
+    clearTimeout(timers.ghost);
+    var g = $('ghostDate');
+    g.classList.remove('is-flash', 'is-static');
+    g.textContent = '';
+    g.removeAttribute('title');
+  }
+
+  /* 人员交叉连线图 */
+  var REL_W = 680, REL_H = 480;
+
+  function nodePositions() {
+    var pos = {};
+    var missing = [];
+    each(CHARS, function (c) {
+      if (LAYOUT[c.id]) pos[c.id] = LAYOUT[c.id];
+      else missing.push(c.id);
+    });
+    each(missing, function (id, i) {
+      var a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / missing.length;
+      pos[id] = [REL_W / 2 + Math.cos(a) * 300, REL_H / 2 + Math.sin(a) * 190];
+    });
+    return pos;
+  }
+
+  function renderRelations() {
+    var sec = clear($('relations'));
+    var lv = state.clearance;
+    var dims = UCH.relationsDimensions || {};
+    if (state.dim !== 'all' && !dims[state.dim]) state.dim = 'all';
+
+    var head = el('div', 'rel-head');
+    var hl = el('div');
+    hl.appendChild(el('p', 'kicker', L.relationsKicker));
+    hl.appendChild(el('h2', 'panel-title', UCH.relationsTitle));
+    hl.appendChild(el('p', 'panel-sub', UCH.relationsSubtitle));
+    head.appendChild(hl);
+    sec.appendChild(head);
+
+    var filters = el('div', 'dim-filters');
+    filters.setAttribute('role', 'group');
+    each(keys(dims), function (k) {
+      var b = el('button', 'dim-btn');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.dim === k));
+      if (k !== 'all') b.appendChild(el('span', 'dim-swatch dim-' + k));
+      b.appendChild(document.createTextNode(txt(dims[k])));
+      b.addEventListener('click', function () { state.dim = k; renderRelations(); });
+      filters.appendChild(b);
+    });
+    sec.appendChild(filters);
+
+    var stage = el('div', 'rel-stage');
+    var svgEl = sv('svg', { viewBox: '0 0 ' + REL_W + ' ' + REL_H, 'class': 'rel-svg', role: 'img', 'aria-label': txt(UCH.relationsTitle) });
+
+    var grid = sv('g', { 'aria-hidden': 'true' });
+    for (var gx = 20; gx < REL_W; gx += 20) grid.appendChild(sv('line', { x1: gx, y1: 0, x2: gx, y2: REL_H, 'class': 'rel-grid-line' }));
+    for (var gy = 20; gy < REL_H; gy += 20) grid.appendChild(sv('line', { x1: 0, y1: gy, x2: REL_W, y2: gy, 'class': 'rel-grid-line' }));
+    each([[14, 14], [REL_W - 14, 14], [14, REL_H - 14], [REL_W - 14, REL_H - 14]], function (p) {
+      grid.appendChild(sv('line', { x1: p[0] - 6, y1: p[1], x2: p[0] + 6, y2: p[1], 'class': 'rel-reg' }));
+      grid.appendChild(sv('line', { x1: p[0], y1: p[1] - 6, x2: p[0], y2: p[1] + 6, 'class': 'rel-reg' }));
+      grid.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 3, fill: 'none', 'class': 'rel-reg' }));
+    });
+    svgEl.appendChild(grid);
+
+    var pos = nodePositions();
+    var caption = el('p', 'rel-caption');
+    caption.setAttribute('aria-live', 'polite');
+
+    var pairCount = {}, pairIndex = {};
+    each(RELS, function (e) {
+      var k = [e.source, e.target].sort().join('|');
+      pairCount[k] = (pairCount[k] || 0) + 1;
+    });
+
+    var edgeLayer = sv('g');
+    var labelLayer = sv('g');
+    var visibleList = [];
+
+    each(RELS, function (e) {
+      var p1 = pos[e.source], p2 = pos[e.target];
+      if (!p1 || !p2) return;
+      var pk = [e.source, e.target].sort().join('|');
+      var idx = pairIndex[pk] = (pairIndex[pk] || 0);
+      pairIndex[pk] = idx + 1;
+      var n = pairCount[pk];
+
+      var a = e.source < e.target ? p1 : p2, b = e.source < e.target ? p2 : p1;
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var nx = -dy / len, ny = dx / len;
+      var off = (idx - (n - 1) / 2) * 26;
+      if (e.curve) {
+        var sdx = p2[0] - p1[0], sdy = p2[1] - p1[1];
+        var sl = Math.sqrt(sdx * sdx + sdy * sdy) || 1;
+        var cnx = -sdy / sl, cny = sdx / sl;
+        var dot = cnx * nx + cny * ny;
+        off += dot >= 0 ? e.curve : -e.curve;
+      }
+      var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+      var cxp = mx + nx * off * 2, cyp = my + ny * off * 2;
+      var d = off ? ('M' + p1[0] + ' ' + p1[1] + ' Q' + cxp.toFixed(1) + ' ' + cyp.toFixed(1) + ' ' + p2[0] + ' ' + p2[1])
+                  : ('M' + p1[0] + ' ' + p1[1] + ' L' + p2[0] + ' ' + p2[1]);
+      var lx = mx + nx * off, ly = my + ny * off;
+
+      var locked = (e.minClearance || 1) > lv;
+      var match = state.dim === 'all' || state.dim === e.dimension;
+      var cls = 'rel-edge dim-' + e.dimension;
+      if (e.dashed) cls += ' is-dashed';
+      if (locked) cls += ' is-locked';
+      if (!match) cls += ' is-dim';
+      if (match && state.dim !== 'all' && !locked) cls += ' is-hi';
+      var path = sv('path', { d: d, 'class': cls });
+      edgeLayer.appendChild(path);
+
+      if (locked) return;
+
+      var sName = byId(e.source) ? displayName(byId(e.source)) : e.source;
+      var tName = byId(e.target) ? displayName(byId(e.target)) : e.target;
+      var pairText = sName + ' — ' + tName;
+      var hit = sv('path', { d: d, 'class': 'rel-hit' });
+      hit.appendChild(sv('title', null, pairText + ' · ' + txt(e.label)));
+      hit.addEventListener('mouseenter', function () { path.classList.add('is-hover'); caption.textContent = pairText + ' · ' + txt(e.label); });
+      hit.addEventListener('mouseleave', function () { path.classList.remove('is-hover'); caption.textContent = ''; });
+      hit.addEventListener('click', function () { caption.textContent = pairText + ' · ' + txt(e.label); });
+      edgeLayer.appendChild(hit);
+
+      if (match) visibleList.push({ e: e, pair: pairText });
+      if (match && state.dim !== 'all') {
+        labelLayer.appendChild(sv('text', { x: lx.toFixed(1), y: (ly - 4).toFixed(1), 'text-anchor': 'middle', 'class': 'rel-label' }, e.label));
+      }
+    });
+    svgEl.appendChild(edgeLayer);
+
+    var nodeLayer = sv('g');
+    each(CHARS, function (c) {
+      var p = pos[c.id];
+      if (!p) return;
+      var g = sv('g', {
+        'class': 'rel-node' + (c.group === 'external' ? ' is-ext' : '') + (c.id === state.selectedId ? ' is-selected' : ''),
+        transform: 'translate(' + p[0] + ' ' + p[1] + ')',
+        tabindex: '0',
+        role: 'button',
+        'data-id': c.id,
+        'aria-label': displayName(c) + ' · ' + c.id
+      });
+      g.appendChild(sv('circle', { r: 25 }));
+      g.appendChild(sv('text', { y: 5, 'text-anchor': 'middle', 'class': 'rel-node-name' }, displayName(c)));
+      g.appendChild(sv('text', { y: 40, 'text-anchor': 'middle', 'class': 'rel-node-id' }, c.id));
+      function go() {
+        selectChar(c.id, false);
+        var dz = $('dossier');
+        if (dz.scrollIntoView) dz.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      }
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); go(); }
+      });
+      nodeLayer.appendChild(g);
+    });
+    svgEl.appendChild(nodeLayer);
+    svgEl.appendChild(labelLayer);
+
+    stage.appendChild(svgEl);
+    sec.appendChild(stage);
+    sec.appendChild(caption);
+    sec.appendChild(el('p', 'rel-hint', lv >= 2 ? UCH.relationsHintLv3 : UCH.relationsHintLv1));
+
+    var ul = el('ul', 'rel-list');
+    each(visibleList, function (v) {
+      var li = el('li');
+      li.appendChild(el('span', 'dim-swatch dim-' + v.e.dimension));
+      li.appendChild(el('span', 'rel-pair', v.pair));
+      li.appendChild(el('span', 'rel-text', v.e.label));
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+  }
+
+  function markRelSelection() {
+    var nodes = $('relations').querySelectorAll('.rel-node');
+    each(nodes, function (g) {
+      g.classList.toggle('is-selected', g.getAttribute('data-id') === state.selectedId);
+    });
+  }
+
+  /* 团建去向推演 */
+  function renderOuting() {
+    var sec = clear($('outing'));
+    var venues = UO.venues || {};
+
+    var head = el('div', 'out-head');
+    var hl = el('div');
+    hl.appendChild(el('p', 'kicker', L.outingKicker));
+    hl.appendChild(el('h2', 'panel-title', UO.title));
+    hl.appendChild(el('p', 'panel-sub', UO.subtitle));
+    head.appendChild(hl);
+    sec.appendChild(head);
+    sec.appendChild(el('p', 'out-intro', UO.intro));
+
+    var vb = el('div', 'venues');
+    vb.setAttribute('role', 'group');
+    vb.setAttribute('aria-label', txt(UO.title));
+    each(keys(venues), function (k) {
+      var b = el('button', 'venue-btn', venues[k]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.venue === k));
+      b.addEventListener('click', function () {
+        state.venue = k;
+        renderOuting();
+        var res = $('outing').querySelector('.out-result');
+        if (res && !reduced()) res.classList.add('is-in');
+      });
+      vb.appendChild(b);
+    });
+    sec.appendChild(vb);
+
+    var res = el('div', 'out-result');
+    res.setAttribute('aria-live', 'polite');
+    var preset = state.venue ? PRESETS[state.venue] : null;
+    if (!preset) {
+      res.appendChild(el('p', 'out-empty', UO.promptEmpty));
+    } else {
+      var dl = el('dl', 'out-dl');
+      dl.appendChild(el('dt', null, L.compatibility));
+      dl.appendChild(el('dd', null, preset.compatibility));
+      dl.appendChild(el('dt', null, UO.roomSplitLabel));
+      var dd = el('dd');
+      var sl = el('ul', 'split-list');
+      each(txt(preset.split).split('|'), function (part) {
+        part = part.replace(/^\s+|\s+$/g, '');
+        if (part) sl.appendChild(el('li', null, part));
+      });
+      dd.appendChild(sl);
+      dl.appendChild(dd);
+      dl.appendChild(el('dt', null, UO.triggerLabel));
+      dl.appendChild(el('dd', null, preset.events));
+      res.appendChild(dl);
+
+      var cd = hasEgg('caidao_alert');
+      if (cd && cd.easterEggData && cd.easterEggData.alertVenue === state.venue) {
+        var al = el('p', 'out-alert');
+        al.appendChild(makePressure(true));
+        res.appendChild(al);
+      }
+    }
+    sec.appendChild(res);
+
+    sec.appendChild(el('p', 'out-foot', UO.disclaimer));
+    if (isDark()) sec.appendChild(el('p', 'out-foot out-foot--lv3', UO.lv3Footnote));
+  }
+
+  /* 页脚 */
+  function renderFooter() {
+    var g = GATE[gateKey()] || {};
+    $('footLeft').textContent = txt(g.footerLeft);
+    $('footRight').textContent = txt(g.footerRight);
+    if (state.clearance >= 3 && hasEgg('chenyan_ghost') && state.entered) startGhost();
+    else stopGhost();
+  }
+
+  /* 《员工手册》模态弹窗 */
+  function buildAnnotatedParagraph(text, annotations) {
+    var p = el('p', 'hb-para');
+    var hits = [];
+    each(annotations, function (an) {
+      var at = text.indexOf(an.original);
+      if (at !== -1) hits.push({ at: at, end: at + an.original.length, an: an });
+    });
+    hits.sort(function (x, y) { return x.at - y.at; });
+    var cursor = 0;
+    var used = [];
+    each(hits, function (hItem) {
+      if (hItem.at < cursor) return;
+      if (hItem.at > cursor) p.appendChild(document.createTextNode(text.slice(cursor, hItem.at)));
+      p.appendChild(el('span', 'hb-strike', text.slice(hItem.at, hItem.end)));
+      cursor = hItem.end;
+      used.push(hItem.an);
+    });
+    if (cursor < text.length) p.appendChild(document.createTextNode(text.slice(cursor)));
+    return { p: p, used: used };
+  }
+
+  function renderHandbook() {
+    var lv = state.clearance;
+    var variant = lv >= 3 ? 'annotated' : (lv === 2 ? 'dark' : 'paper');
+    var p1 = HB.lv1 || {};
+    var p3 = HB.lv3 || {};
+    var sheet = $('hbSheet');
+    sheet.setAttribute('data-variant', variant);
+    $('hbClose').textContent = txt(L.close);
+
+    var body = clear($('hbBody'));
+    var stampSlot = el('div', 'hb-stamp');
+    var stamp = makeStamp(variant === 'annotated' ? p3.statusStamp : p1.statusStamp);
+    stampSlot.appendChild(stamp);
+    body.appendChild(stampSlot);
+
+    if (variant === 'annotated') {
+      body.appendChild(el('span', 'hb-old-title hb-strike', p1.docTitle));
+      var t3 = el('h2', 'hb-title', p3.docTitle);
+      t3.id = 'hbTitle';
+      body.appendChild(t3);
+      body.appendChild(el('p', 'hb-version', p3.version));
+      if (p3.leadNote) body.appendChild(el('p', 'hb-lead', p3.leadNote));
+    } else {
+      var t1 = el('h2', 'hb-title', p1.docTitle);
+      t1.id = 'hbTitle';
+      body.appendChild(t1);
+      body.appendChild(el('p', 'hb-version', p1.version));
+    }
+
+    var main = el('div', 'hb-body');
+    each(asList(p1.paragraphs), function (text) {
+      if (variant === 'annotated') {
+        var built = buildAnnotatedParagraph(text, asList(p3.annotations));
+        main.appendChild(built.p);
+        each(built.used, function (an) {
+          var rv = el('p', 'hb-revision');
+          rv.appendChild(el('span', 'hb-mark', L.annotationMark));
+          rv.appendChild(document.createTextNode(txt(an.revision)));
+          main.appendChild(rv);
+        });
+      } else {
+        main.appendChild(el('p', 'hb-para', text));
+      }
+    });
+    if (p1.signature) main.appendChild(el('p', 'hb-sign', p1.signature));
+    if (p1.postscript) main.appendChild(el('p', 'hb-ps', p1.postscript));
+    body.appendChild(main);
+
+    var clauses = asList(HB.clauses);
+    if (clauses.length) {
+      var cs = el('section', 'hb-clauses');
+      cs.appendChild(el('h3', 'hb-clauses-title', L.clausesTitle));
+      each(clauses, function (cl) {
+        var row = el('div', 'hb-clause');
+        row.appendChild(el('span', 'hb-clause-no', cl.no));
+        row.appendChild(el('p', 'hb-clause-text', cl.text));
+        if (cl.lv3Note) {
+          if (variant === 'dark') row.appendChild(makeRedaction(cl.lv3Note));
+          else if (variant === 'annotated') row.appendChild(el('p', 'hb-note', cl.lv3Note));
+        }
+        cs.appendChild(row);
+      });
+      body.appendChild(cs);
+    }
+
+    if (variant === 'annotated' && p3.closingLine) body.appendChild(el('p', 'hb-closing', p3.closingLine));
+
+    sheet.scrollTop = 0;
+    later(function () { landStamp(stamp); }, 120);
+  }
+
+  function openHandbook() {
+    lastFocus = document.activeElement;
+    renderHandbook();
+    $('handbook').hidden = false;
+    document.body.classList.add('modal-open');
+    later(function () { $('hbSheet').focus(); }, 30);
+  }
+  function closeHandbook(silent) {
+    var m = $('handbook');
+    if (m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function trapFocus(e) {
+    var sheet = $('hbSheet');
+    var f = sheet.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
+    if (!f.length) { e.preventDefault(); sheet.focus(); return; }
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function bind() {
+    $('gateBtn').addEventListener('click', passGate);
+    $('backGateBtn').addEventListener('click', showGate);
+    $('handbookBtn').addEventListener('click', openHandbook);
+
+    var input = $('searchInput');
+    input.addEventListener('input', function () {
+      state.query = input.value;
+      $('searchClear').hidden = !state.query;
+      renderRoster();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) { e.stopPropagation(); input.value = ''; state.query = ''; $('searchClear').hidden = true; renderRoster(); }
+    });
+    $('searchClear').addEventListener('click', function () {
+      input.value = '';
+      state.query = '';
+      $('searchClear').hidden = true;
+      renderRoster();
+      input.focus();
+    });
+
+    $('handbook').addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute('data-close')) closeHandbook();
+    });
+    document.addEventListener('keydown', function (e) {
+      if ($('handbook').hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeHandbook(); }
+      else if (e.key === 'Tab') trapFocus(e);
+    });
+  }
+
+  function init() {
+    if (!window.WORLD_DATA) return;
+    buildBrand();
+    buildClearanceSwitch();
+    bind();
+    root.setAttribute('data-clearance', String(state.clearance));
+    if (state.entered) {
+      $('gate').hidden = true;
+      $('app').hidden = false;
+      applyClearance({ initial: true });
+    } else {
+      applyClearance({ initial: true });
+      showGate();
+    }
+  }
+
+  init();
+})();
+  </script>
+</body>
+</html>
