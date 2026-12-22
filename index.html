@@ -7,7 +7,7 @@
   <title>体面收尾指南</title>
   <style>
 /* ==========================================================================
-   SY-04 档案查询程序 · 单文件移动适配版样式
+   SY-04 档案查询程序 · 样式
    双态色板（纸感米白 ↔ 暗房黑曜）、纸张/胶片噪点、门禁、印章、涂黑条、图表
    零外链：全部字体为系统回退栈，噪点为内联 SVG feTurbulence。
    ========================================================================== */
@@ -25,6 +25,7 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ---------- Lv.1 · 浅色典藏纸感 ---------- */
 :root,
 [data-clearance="1"] {
   --bg: #F4F0E6;
@@ -39,7 +40,7 @@
   --stamp-r: #B5352B;
   --redact-a: #23252a;
   --redact-b: #34363b;
-  --redact-ink: rgba(232, 227, 216, .58);
+  --redact-ink: rgba(232, 227, 216, .55);
   --noise-op: .035;
   --noise-blend: multiply;
   --shadow: rgba(30, 32, 34, .06);
@@ -51,6 +52,7 @@
   --grid-line: rgba(30, 32, 34, .05);
 }
 
+/* ---------- Lv.2 / Lv.3 · 暗房机密胶片感 ---------- */
 [data-clearance="2"],
 [data-clearance="3"] {
   --bg: #0F1114;
@@ -65,7 +67,7 @@
   --stamp-r: #BA3B32;
   --redact-a: #050607;
   --redact-b: #1c1f25;
-  --redact-ink: rgba(194, 155, 86, .62);
+  --redact-ink: rgba(194, 155, 86, .55);
   --noise-op: .04;
   --noise-blend: screen;
   --shadow: rgba(0, 0, 0, .35);
@@ -77,14 +79,15 @@
   --grid-line: rgba(232, 227, 216, .045);
 }
 
+/* ---------- 基础 ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--f-sans);
@@ -92,10 +95,10 @@ body {
   line-height: 1.75;
   letter-spacing: .01em;
   transition: background-color var(--t-theme) ease, color var(--t-theme) ease;
-  -webkit-tap-highlight-color: rgba(162, 59, 50, .14);
 }
 body.at-gate, body.modal-open { overflow: hidden; }
 
+/* 纸张 / 胶片噪点 */
 body::before {
   content: "";
   position: fixed;
@@ -124,16 +127,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
-/* 登录页 · 4F 消防门 */
+/* ==========================================================================
+   登录页 · 4F 消防门
+   ========================================================================== */
 .gate {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-items: center;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding: 24px 0;
+  overflow: hidden;
   background: #0b0c0f;
   color: #E8E3D8;
   transition: opacity .55s ease;
@@ -141,7 +144,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .gate.is-leaving { opacity: 0; pointer-events: none; }
 
 .gate-door {
-  position: fixed;
+  position: absolute;
   top: 0; bottom: 0;
   width: 50%;
   background:
@@ -170,25 +173,25 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .gate-door--right .door-bar { left: 6%; }
 
 .gate-seam {
-  position: fixed;
+  position: absolute;
   top: 0; bottom: 0;
   left: 50%;
   width: 2px;
   margin-left: -1px;
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 150, 80, .03) 45%, rgba(255, 140, 60, .14) 84%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 150, 80, .025) 45%, rgba(255, 140, 60, .09) 82%, transparent 100%);
   filter: blur(.6px);
 }
 
 .gate.is-opening .gate-door--left { transform: translateX(-7%); }
 .gate.is-opening .gate-door--right { transform: translateX(7%); }
 
+/* 余烬微光 */
 .gate-ember {
-  position: fixed;
+  position: absolute;
   left: calc(50% + 3px);
-  bottom: 5.5vh;
-  z-index: 3;
+  bottom: 11%;
   width: 60px;
-  height: 190px;
+  height: 260px;
   pointer-events: none;
 }
 .ember-dot {
@@ -197,8 +200,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   width: 4px; height: 4px;
   border-radius: 50%;
   background: #ffb070;
-  box-shadow: 0 0 7px 2px rgba(255, 128, 48, .55);
-  opacity: .55;
+  box-shadow: 0 0 6px 2px rgba(255, 128, 48, .45);
+  opacity: .5;
   animation: ember-breathe 5.6s ease-in-out infinite;
 }
 .ember-glow {
@@ -206,18 +209,18 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   left: -22px; bottom: -22px;
   width: 48px; height: 48px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 130, 50, .2), rgba(255, 130, 50, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 130, 50, .16), rgba(255, 130, 50, 0) 70%);
   animation: ember-breathe 5.6s ease-in-out infinite;
 }
 .ember-smoke {
   position: absolute;
   left: -28px; bottom: 4px;
-  width: 60px; height: 220px;
+  width: 60px; height: 240px;
   overflow: visible;
 }
 .ember-smoke path {
   fill: none;
-  stroke: rgba(220, 214, 204, .085);
+  stroke: rgba(220, 214, 204, .07);
   stroke-width: 6;
   stroke-linecap: round;
   filter: blur(3px);
@@ -226,8 +229,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .smoke-b { animation: smoke-drift 17s ease-in-out infinite -6s; }
 
 @keyframes ember-breathe {
-  0%, 100% { opacity: .26; transform: scale(.88); }
-  50% { opacity: .88; transform: scale(1.12); }
+  0%, 100% { opacity: .22; transform: scale(.85); }
+  50% { opacity: .78; transform: scale(1.08); }
 }
 @keyframes smoke-drift {
   0% { transform: translate(0, 12px); opacity: 0; }
@@ -236,27 +239,25 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 
 .gate-corner {
-  position: fixed;
+  position: absolute;
   z-index: 2;
   margin: 0;
   font-size: 11px;
   letter-spacing: .14em;
   color: #6f6a61;
-  pointer-events: none;
 }
-.gate-corner--tl { top: 20px; left: 24px; }
-.gate-corner--tr { top: 20px; right: 24px; text-align: right; }
-.gate-corner--bl { bottom: 20px; left: 24px; }
-.gate-corner--br { bottom: 20px; right: 24px; text-align: right; }
+.gate-corner--tl { top: 22px; left: 28px; }
+.gate-corner--tr { top: 22px; right: 28px; text-align: right; }
+.gate-corner--bl { bottom: 22px; left: 28px; }
+.gate-corner--br { bottom: 22px; right: 28px; text-align: right; }
 
 .gate-card {
   position: relative;
   z-index: 2;
   width: min(560px, 88vw);
-  margin: 0 auto 24px;
-  padding: 50px 44px 36px;
-  background: rgba(14, 16, 19, .68);
-  border: 1px solid rgba(232, 227, 216, .07);
+  padding: 52px 48px 40px;
+  background: rgba(14, 16, 19, .62);
+  border: 1px solid rgba(232, 227, 216, .06);
   -webkit-backdrop-filter: blur(14px) saturate(.8);
   backdrop-filter: blur(14px) saturate(.8);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
@@ -267,9 +268,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 .gate-title {
   font-family: var(--f-serif);
-  font-size: clamp(23px, 4.4vw, 34px);
+  font-size: clamp(24px, 4.2vw, 34px);
   font-weight: 600;
-  letter-spacing: .14em;
+  letter-spacing: .16em;
   line-height: 1.35;
   color: #EDE8DC;
 }
@@ -293,8 +294,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .gate[data-variant="lv3"] .ember-dot { background: #ff8a5c; }
 
 .gate-notice {
-  margin-top: 26px;
-  padding-top: 18px;
+  margin-top: 28px;
+  padding-top: 20px;
   border-top: 1px solid rgba(232, 227, 216, .08);
 }
 .gate-notice li {
@@ -313,11 +314,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   background: #5a564f;
 }
 
-.gate-action { position: relative; margin-top: 28px; }
+.gate-action { position: relative; margin-top: 30px; }
 .gate-btn {
-  padding: 12px 34px;
+  padding: 11px 34px;
   background: transparent;
-  border: 1px solid rgba(232, 227, 216, .34);
+  border: 1px solid rgba(232, 227, 216, .3);
   border-radius: 1px;
   color: #E8E3D8;
   font-family: var(--f-serif);
@@ -326,20 +327,20 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   cursor: pointer;
   transition: border-color .3s ease, color .3s ease, background-color .3s ease;
 }
-.gate-btn:hover, .gate-btn:focus-visible { border-color: #C29B56; color: #C29B56; background: rgba(194, 155, 86, .05); }
+.gate-btn:hover, .gate-btn:focus-visible { border-color: #C29B56; color: #C29B56; background: rgba(194, 155, 86, .04); }
 .gate-btn:disabled { cursor: default; opacity: .5; }
 .gate-hint {
   margin-top: 10px;
   font-size: 11px;
   letter-spacing: .12em;
-  color: #7c776d;
+  color: #6f6a61;
   opacity: 0;
   transition: opacity .3s ease;
 }
 .gate-btn:hover + .gate-hint, .gate-btn:focus-visible + .gate-hint { opacity: 1; }
 
 .gate-verify {
-  min-height: 62px;
+  min-height: 66px;
   margin-top: 14px;
   font-size: 12px;
   letter-spacing: .08em;
@@ -356,7 +357,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 .gate-stamp {
   position: absolute;
-  top: 24px; right: 26px;
+  top: 26px; right: 28px;
   opacity: 0;
 }
 .gate.is-stamping .gate-stamp { opacity: 1; }
@@ -367,7 +368,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   100% { transform: translateY(0); }
 }
 
-/* 顶栏 · 双层标题翻面 */
+/* ==========================================================================
+   顶栏 · 双层标题翻面
+   ========================================================================== */
 .topbar {
   position: sticky;
   top: 0;
@@ -375,7 +378,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   flex-wrap: wrap;
   padding: 18px 40px 16px;
   background: var(--bg);
@@ -431,9 +434,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   color: var(--ink-2);
 }
 
-.top-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.top-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
-.clearance { display: inline-flex; flex-wrap: nowrap; border: 1px solid var(--line); transition: border-color var(--t-theme) ease; }
+.clearance { display: inline-flex; border: 1px solid var(--line); transition: border-color var(--t-theme) ease; }
 .lv-btn {
   padding: 6px 12px;
   background: transparent;
@@ -442,9 +445,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   color: var(--ink-2);
   font-family: var(--f-mono);
   font-size: 11.5px;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
   cursor: pointer;
-  white-space: nowrap;
   transition: color .3s ease, background-color .3s ease, border-color var(--t-theme) ease;
 }
 .lv-btn:last-child { border-right: 0; }
@@ -459,7 +461,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   font-size: 12px;
   letter-spacing: .1em;
   cursor: pointer;
-  white-space: nowrap;
   transition: color .3s ease, border-color .3s ease;
 }
 .btn-quiet:hover, .btn-quiet:focus-visible { color: var(--ink); border-color: var(--line); }
@@ -469,9 +470,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   top: 84px;
   left: 50%;
   z-index: 25;
-  max-width: calc(100vw - 32px);
-  width: max-content;
-  text-align: center;
   padding: 8px 18px;
   transform: translate(-50%, -6px);
   background: var(--card);
@@ -479,14 +477,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   color: var(--ink-2);
   font-family: var(--f-mono);
   font-size: 12px;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   opacity: 0;
   pointer-events: none;
   transition: opacity .35s ease, transform .35s ease;
 }
 .switch-hint.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* 主布局与面板 */
+/* ==========================================================================
+   主布局与面板
+   ========================================================================== */
 .layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
@@ -528,7 +528,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   margin-bottom: 10px;
 }
 
-/* 名册 */
+/* ---------- 名册 ---------- */
 .search { position: relative; margin-top: 18px; }
 .search-input {
   width: 100%;
@@ -539,7 +539,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   border-radius: 0;
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   outline: none;
   transition: border-color .3s ease;
   -webkit-appearance: none;
@@ -552,7 +552,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   position: absolute;
   right: 0; top: 50%;
   transform: translateY(-50%);
-  padding: 4px 6px;
+  padding: 2px 6px;
   background: transparent;
   border: 0;
   color: var(--ink-2);
@@ -561,14 +561,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 .search-clear:hover { color: var(--accent); }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
 .tab {
-  padding: 4px 0;
+  padding: 2px 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid transparent;
   color: var(--ink-2);
-  font-size: 12.5px;
+  font-size: 12px;
   cursor: pointer;
   transition: color .3s ease, border-color .3s ease;
 }
@@ -581,7 +581,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .roster-item {
   display: block;
   width: 100%;
-  padding: 13px 4px 13px 12px;
+  padding: 12px 4px 12px 12px;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -603,7 +603,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .empty-body { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
 .btn-line {
   margin-top: 14px;
-  padding: 7px 14px;
+  padding: 6px 14px;
   background: transparent;
   border: 1px solid var(--line);
   color: var(--ink);
@@ -615,7 +615,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .btn-line:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .btn-line:disabled { opacity: .4; cursor: not-allowed; }
 
-/* 部门概况 */
+/* ---------- 部门概况 ---------- */
 .dept-dl { margin: 14px 0 0; }
 .dept-dl dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--ink-2); margin-top: 12px; }
 .dept-dl dd { margin: 2px 0 0; font-size: 12.5px; line-height: 1.7; }
@@ -637,8 +637,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 .tier-name { color: var(--ink); margin-right: 6px; }
 
-/* 单人档案 */
-.dossier { padding: 34px 38px 38px; scroll-margin-top: 90px; min-width: 0; }
+/* ==========================================================================
+   单人档案
+   ========================================================================== */
+.dossier { padding: 34px 38px 38px; scroll-margin-top: 100px; min-width: 0; }
 
 .d-head {
   display: flex;
@@ -682,6 +684,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .d-stamp-label { font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; color: var(--ink-2); }
 
 .d-bulk {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -689,30 +692,27 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 .d-bulk .btn-line { margin-top: 0; }
 .bulk-note {
-  flex: 1 0 100%;
-  max-height: 0;
-  overflow: hidden;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 2;
+  max-width: 100%;
   font-family: var(--f-mono);
   font-size: 11.5px;
-  line-height: 1.6;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
   color: var(--brass);
   opacity: 0;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   pointer-events: none;
-  transition: opacity .3s ease, transform .3s ease, max-height .35s ease;
+  transition: opacity .35s ease, transform .35s ease;
 }
-.bulk-note.is-on {
-  max-height: 5em;
-  opacity: 1;
-  transform: translateY(0);
-}
+.bulk-note.is-on { opacity: 1; transform: translateY(0); }
 
 .d-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 36px;
-  margin-top: 26px;
+  margin-top: 34px;
 }
 .d-col { min-width: 0; }
 .d-block + .d-block { margin-top: 26px; }
@@ -750,6 +750,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   opacity: .6;
 }
 
+/* 分档区块 */
 .tier-sec { margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line); }
 .tier-title {
   display: flex;
@@ -793,12 +794,12 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .ext-note { margin-top: 16px; border-top: 0; padding-top: 0; }
 .unfiled { margin-top: 0; border-top: 0; padding-top: 0; font-family: var(--f-mono); }
 
-/* 涂黑条 */
+/* ---------- 涂黑条 ---------- */
 .redact {
   position: relative;
   display: block;
   margin: 6px 0;
-  padding: 8px 12px;
+  padding: 6px 12px;
   font-size: 13.5px;
   line-height: 1.85;
   cursor: pointer;
@@ -839,7 +840,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   z-index: 1;
   font-family: var(--f-mono);
   font-size: 10.5px;
-  letter-spacing: .24em;
+  letter-spacing: .26em;
   color: var(--redact-ink);
   opacity: 0;
   transition: opacity .25s ease;
@@ -860,7 +861,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 .redact.is-open .redact-tag { opacity: .85; }
 
-/* 三态印章 */
+/* ---------- 三态印章 ---------- */
 .stamp {
   --stamp-c: var(--stamp-g);
   --rot: 0deg;
@@ -918,7 +919,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   100% { opacity: .88; transform: scale(1) rotate(var(--rot)); }
 }
 
-/* 五维评估图 */
+/* ---------- 五维评估图 ---------- */
 .d-chart { align-self: start; }
 .radar { display: block; width: 100%; height: auto; overflow: visible; }
 .radar-ring { fill: none; stroke: var(--line); stroke-width: .8; transition: stroke var(--t-theme) ease; }
@@ -962,7 +963,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   border: 1px dashed var(--line);
 }
 
-/* 角色彩蛋 */
+/* ---------- 角色彩蛋 ---------- */
 .egg { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line); font-size: 12.5px; }
 .egg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .egg-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--ink-2); }
@@ -979,9 +980,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   100% { opacity: 1; }
 }
 
-.seg { display: inline-flex; flex-wrap: wrap; margin-top: 10px; border: 1px solid var(--line); }
+.seg { display: inline-flex; margin-top: 10px; border: 1px solid var(--line); }
 .seg-btn {
-  padding: 6px 12px;
+  padding: 4px 12px;
   background: transparent;
   border: 0;
   border-right: 1px solid var(--line);
@@ -1029,18 +1030,13 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   position: absolute;
   left: 50%;
   bottom: calc(100% + 8px);
-  z-index: 10;
   transform: translateX(-50%);
-  padding: 5px 10px;
-  max-width: min(260px, 78vw);
-  width: max-content;
-  white-space: normal;
-  text-align: center;
+  padding: 4px 10px;
   background: var(--card);
   border: 1px solid var(--line);
   font-family: var(--f-mono);
   font-size: 11px;
-  line-height: 1.5;
+  white-space: nowrap;
   color: var(--ink-2);
   opacity: 0;
   pointer-events: none;
@@ -1053,14 +1049,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   100% { transform: translate(-1px, 0); }
 }
 
-/* 关系拓扑图 */
+/* ==========================================================================
+   关系拓扑图
+   ========================================================================== */
 .rel-head, .out-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .dim-filters { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
 .dim-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 0;
+  padding: 3px 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid transparent;
@@ -1078,13 +1076,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .dim-swatch.dim-acg { border-top-color: var(--dim-acg); }
 .dim-swatch.dim-secrets { border-top-color: var(--dim-secrets); border-top-style: dashed; }
 
-.rel-stage {
-  margin-top: 18px;
-  border: 1px solid var(--line);
-  position: relative;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
+.rel-stage { margin-top: 18px; border: 1px solid var(--line); position: relative; }
 .rel-svg { display: block; width: 100%; height: auto; }
 .rel-grid-line { stroke: var(--grid-line); stroke-width: 1; }
 .rel-reg { stroke: var(--ink-2); stroke-width: .8; opacity: .5; }
@@ -1101,7 +1093,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .rel-edge.is-locked.is-dim { opacity: .05; }
 .rel-edge.is-hi { stroke-width: 2.3; }
 .rel-edge.is-hover { stroke-width: 2.6; opacity: 1; }
-.rel-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: help; }
+.rel-hit { fill: none; stroke: transparent; stroke-width: 12; cursor: help; }
 
 .rel-node { cursor: pointer; }
 .rel-node circle { fill: var(--card); stroke: var(--ink); stroke-width: 1; transition: stroke .3s ease, fill var(--t-theme) ease, stroke-width .3s ease; }
@@ -1129,16 +1121,18 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   color: var(--ink);
 }
 .rel-hint { margin-top: 4px; font-size: 11.5px; color: var(--ink-2); }
-.rel-list { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px 28px; }
-.rel-list li { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.7; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.rel-list { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 28px; }
+.rel-list li { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.7; padding: 4px 0; border-bottom: 1px solid var(--line); }
 .rel-pair { flex: none; font-family: var(--f-serif); color: var(--ink); white-space: nowrap; }
 .rel-text { color: var(--ink-2); }
 
-/* 团建推演 */
+/* ==========================================================================
+   团建推演
+   ========================================================================== */
 .out-intro { margin-top: 14px; max-width: 760px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
 .venues { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .venue-btn {
-  padding: 9px 18px;
+  padding: 8px 18px;
   background: transparent;
   border: 1px solid var(--line);
   color: var(--ink);
@@ -1167,12 +1161,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* 页脚 · 旧日期残影 */
+/* ==========================================================================
+   页脚 · 旧日期残影
+   ========================================================================== */
 .site-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px 18px;
+  gap: 18px;
   flex-wrap: wrap;
   max-width: 1200px;
   width: calc(100% - 80px);
@@ -1181,7 +1177,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   border-top: 1px solid var(--line);
   font-family: var(--f-mono);
   font-size: 11px;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   color: var(--ink-2);
 }
 .ghost-date {
@@ -1204,7 +1200,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   100% { opacity: 0; }
 }
 
-/* 《员工手册》模态弹窗 */
+/* ==========================================================================
+   《员工手册》模态弹窗
+   ========================================================================== */
 .modal {
   position: fixed;
   inset: 0;
@@ -1225,9 +1223,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   position: relative;
   width: min(720px, 100%);
   max-height: 88vh;
-  max-height: 88dvh;
   overflow: auto;
-  -webkit-overflow-scrolling: touch;
   padding: 56px 60px 52px;
   background: var(--card);
   color: var(--ink);
@@ -1244,7 +1240,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .modal-close {
   position: absolute;
   top: 18px; right: 20px;
-  padding: 6px 12px;
+  padding: 4px 10px;
   background: transparent;
   border: 1px solid transparent;
   color: var(--ink-2);
@@ -1329,6 +1325,87 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   color: var(--ink);
 }
 
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .d-grid { grid-template-columns: minmax(0, 1fr); }
+  .d-chart { max-width: 380px; }
+}
+@media (max-width: 900px) {
+  .topbar { padding: 14px 20px; position: static; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 0; gap: 20px; }
+  .side-col { gap: 20px; }
+  .panel.wide, .site-footer { width: calc(100% - 40px); }
+  .panel.wide { margin-top: 20px; }
+  .dossier { padding: 26px 22px 28px; }
+  .panel { padding: 22px; }
+  .d-head { flex-direction: column-reverse; }
+  .d-stamp { align-self: flex-end; }
+  .modal-sheet { padding: 48px 26px 34px; }
+  .hb-stamp { position: static; margin-bottom: 14px; }
+  .hb-title { max-width: none; }
+  .gate-corner { font-size: 10px; }
+  .gate-corner--tr, .gate-corner--br { display: none; }
+  .gate-card { padding: 40px 26px 30px; }
+  .out-dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .out-dl dd { margin-bottom: 12px; }
+}
+
+
+/* ==========================================================================
+   单文件移动适配与精确修复补丁
+   ========================================================================== */
+body {
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: rgba(162, 59, 50, .14);
+}
+.gate {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px 0;
+}
+.gate-door, .gate-seam, .gate-ember, .gate-corner { position: fixed; }
+.gate-ember {
+  z-index: 3;
+  bottom: 5.5vh;
+  height: 190px;
+}
+.switch-hint {
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  text-align: center;
+}
+.bulk-note {
+  position: static;
+  flex: 1 0 100%;
+  max-height: 0;
+  overflow: hidden;
+  line-height: 1.6;
+  transition: opacity .3s ease, transform .3s ease, max-height .35s ease;
+}
+.bulk-note.is-on { max-height: 5em; opacity: 1; transform: translateY(0); }
+.jitter-term::after {
+  z-index: 10;
+  max-width: min(260px, 78vw);
+  width: max-content;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.5;
+}
+.rel-stage {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.rel-hit { stroke-width: 14; }
+.modal-sheet {
+  max-height: 88dvh;
+  -webkit-overflow-scrolling: touch;
+}
+.seg { flex-wrap: wrap; }
+.clearance { flex-wrap: nowrap; }
+.lv-btn, .btn-quiet { white-space: nowrap; }
+
 @media (hover: none) {
   .redact-label { opacity: .55; }
   .gate-hint { opacity: .65; }
@@ -1339,29 +1416,24 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .gate-ember { bottom: 3vh; height: 150px; }
 }
 
-@media (max-width: 1180px) {
-  .d-grid { grid-template-columns: minmax(0, 1fr); }
-  .d-chart { max-width: 380px; }
-}
-
 @media (max-width: 900px) {
-  .topbar { padding: 14px 16px; position: static; gap: 12px; }
+  .topbar { padding: 14px 16px; gap: 12px; }
   .title-flip { font-size: 20px; }
   .top-actions { width: 100%; justify-content: space-between; gap: 8px 10px; }
   .clearance { width: 100%; }
   .lv-btn { flex: 1 1 0; padding: 8px 6px; font-size: 11px; text-align: center; }
 
-  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 0; gap: 16px; }
+  .layout { padding: 16px 14px 0; gap: 16px; }
   .side-col { gap: 16px; }
   .panel.wide, .site-footer { width: calc(100% - 28px); }
   .panel.wide { margin-top: 16px; }
-  .dossier { padding: 22px 18px 24px; }
+  .dossier { padding: 22px 18px 24px; scroll-margin-top: 20px; }
   .panel { padding: 18px 16px; }
-
-  .d-head { flex-direction: column-reverse; gap: 14px; }
-  .d-stamp { align-self: flex-end; min-width: 0; }
   .d-name { font-size: 28px; }
-  .search-input { font-size: 16px; }
+  .d-stamp { min-width: 0; }
+  .d-grid { margin-top: 24px; }
+  .search-input { font-size: 16px; } /* 防止 iOS Safari 聚焦自动放大 */
+  .roster-item { padding: 13px 4px 13px 12px; }
   .def-dl { grid-template-columns: 68px minmax(0, 1fr); gap: 8px 12px; }
 
   .rel-svg { min-width: 560px; }
@@ -1373,29 +1445,26 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
     padding-left: 34px;
     background-image: linear-gradient(90deg, transparent 14px, rgba(186, 59, 50, .35) 14px, rgba(186, 59, 50, .35) 15px, transparent 15px);
   }
-  .hb-stamp { position: static; margin-bottom: 14px; }
-  .hb-title { max-width: none; font-size: 19px; }
+  .hb-title { font-size: 19px; }
   .hb-body p.hb-para { font-size: 14px; line-height: 1.95; }
   .hb-revision { margin-left: 1em; font-size: 13px; }
   .hb-clause { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .hb-clause .redact, .hb-note { grid-column: 1; }
 
-  .gate-corner { font-size: 10px; }
   .gate-corner--tl { top: 14px; left: 16px; }
   .gate-corner--bl { bottom: 14px; left: 16px; max-width: 46vw; line-height: 1.4; }
-  .gate-corner--tr, .gate-corner--br { display: none; }
   .gate-card { width: 92vw; padding: 36px 22px 28px; margin-bottom: 36px; }
   .gate-stamp { top: 18px; right: 18px; transform: scale(.86); transform-origin: top right; }
   .gate-ember { bottom: 3.5vh; height: 140px; }
 
-  .out-dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .out-dl dd { margin-bottom: 12px; }
   .venues { gap: 8px; }
   .venue-btn { padding: 8px 14px; font-size: 13.5px; }
-
   .site-footer { padding: 16px 0 32px; }
 }
 
+/* ==========================================================================
+   减弱动态效果
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;
@@ -1410,6 +1479,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   .hb-strike { background-size: 100% 1.5px; }
   .jitter-term:hover, .jitter-term:focus-visible { animation: none !important; }
 }
+
   </style>
 </head>
 <body>
@@ -1505,6 +1575,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 /*
  * data/world.js
  * 单一数据源：双层标题、部门设定、登录门禁、全站微文案、员工手册、团建预设。
+ * 第 7 节定稿文案原样录入，未作删改。
+ * 标注「[新增]」的键为界面结构标签（字段名、图例、关闭按钮等），仅追加，不覆盖原有文案。
  */
 window.WORLD_DATA = {
   meta: {
@@ -1806,11 +1878,26 @@ window.WORLD_DATA = {
     }
   }
 };
+
   </script>
   <script>
 /*
  * data/characters.js
- * 5 位正式成员（SY-04）+ 2 位编外人员（EXT）三档权限档案。
+ * 5 位正式成员（SY-04）+ 2 位编外人员（EXT）三档权限档案。内容依据交接文档第 5 节录入。
+ *
+ * 字段约定：
+ *   group        "formal" | "external"
+ *   tentative    true 表示本名为 [暂定] 占位
+ *   alias        外号数组；第一个作为名册与连线图上的显示名，为空则显示 name
+ *   stamp        各权限下的结案状态印章文字（须与 WORLD_DATA.tiers[].stamp 一致）
+ *   metrics      五维非战力评估（v1 表层 / v3 里层）；编外为 null
+ *   tiers.lv1    公开档（summary / hrNote）
+ *   tiers.lv2    灰区备注（anomaly / hiddenAlias / secretHobby / note / connections）
+ *   tiers.lv3    绝密收束档（trueRole / trueReason / mechanism / coreWound / taboo / chenYanLink / asymmetry / coreQuestion）
+ *                unfiled: true 表示未建档
+ *   字段值可为字符串或字符串数组；数组中每一项单独成一条封条。
+ *   字段显示名统一在 WORLD_DATA.uiCopy.labels.fields 中维护。
+ *   easterEgg    "qingjiao_lost" | "caidao_alert" | "hang_jitter" | "chenyan_ghost" | null
  */
 window.CHARACTERS = [
   {
@@ -1902,34 +1989,47 @@ window.CHARACTERS = [
       { key: "情绪稳定", v1: 84, v3: 88 }
     ],
     speech: {
-      style: "面无表情地蹦出中二网文话。",
-      catchphrases: ["哈哈那无敌了", "神了", "唐完了", "难绷"],
+      style: "短句克制、句末零句号，面无表情地蹦中二网文话或冷面独断拍板；常用 😋 配合反讽冷笑话。单独和发小老林私聊时会放松许多，爱连打“okok”。",
+      catchphrases: ["哈哈那无敌了", "神了", "唐完了", "难绷", "逆天", "蚌", "okok", "我超"],
       sampleLines: [
         "感觉我仿佛一头雄狮正在巡视自己的领地。",
         "此子断不可留。",
         "这剧情放网文里我都得骂作者注水。",
         "这家伙在说些什么啊？",
-        "怎么又开始念咒了。"
+        "怎么又开始念咒了。",
+        "不看了，致敬 p5r，去吃拉面。",
+        "我有两个转换的，别买了。",
+        "喝酒我就不帮你们买了，不选我就买白水了。",
+        "要是困了就还是睡会吧。",
+        "秒开战斗脸。",
+        "经典白忙活，草台班子这一块。",
+        "我抽两根然后走回家。"
       ]
     },
     tiers: {
       lv1: {
         summary: [
           "低能耗网文旁白机，能坐绝不站。",
+          "嘴上最懒、实际隐形兜底：外勤时差、电压插头与备选餐饮（“到不了就便利店了”）多半由他默默核对。",
           "听青椒和航哥飙抖音梗时固定反应：“这家伙在说些什么啊？”“怎么又开始念咒了。”",
           "喝两口晕倒在沙发，进入“半休眠网文证道模式”。"
         ],
         hrNote: [
           "外勤需提前两小时报备。",
           "本月申请报销 11 个一次性打火机（疑均被青椒借走后蒸发）。",
+          "备忘：已通过日语 N2，遇境外旧档可优先派送（但一次性打火机报销复核照旧）。",
           "连续两小时未说出“唐完了”类评语，请立刻核查精神状态。"
         ]
       },
       lv2: {
         redacted: true,
-        note: "与青椒在「4F 东侧常闭消防门 · 缓步台」组成“门口冒烟联盟”，实为私密复盘据点。",
+        note: [
+          "与青椒在「4F 东侧常闭消防门 · 缓步台」组成“门口冒烟联盟”，实为私密复盘据点。",
+          "排位或行动前偶尔会先放一句“等会发一段战斗思路，明天直接拷打你们”，实为怕队友摸不着头脑。",
+          "和老林私聊碰上没听过的新梗时，第一反应往往先问一句“动漫吗”；发现咖啡太贵会光速改口“投降”换隔壁奶茶。"
+        ],
         connections: [
-          "老林（博士）：发小，关系最好——极少数见过狼缩回三点一线前模样的人。",
+          "老林（博士）：发小，关系最好——极少数见过狼缩回三点一线前模样的人；私聊以“okok / ok”高效率同频。",
           "青椒：门口冒烟联盟 / 缓步台复盘搭档。"
         ]
       },
@@ -1971,19 +2071,28 @@ window.CHARACTERS = [
       { key: "情绪稳定", v1: 52, v3: 58 }
     ],
     speech: {
-      style: "仰头怼高个体育生起手式：推眼镜 + 双手背身后。",
-      catchphrases: ["不是", "你这话就不对了", "我跟你说句实在话你别爱听"],
-      sampleLines: ["别 tm 拍了，这破地方有啥好拍的！", "下午拍的照片发我一份。"]
+      style: "全组最爱“单条冷插”（众人刷屏十句后突然甩一张 [惊恐]/[流泪] 或一句短吐槽）；仰头怼高个体育生起手式：推眼镜 + 双手背身后。",
+      catchphrases: ["不是", "你这话就不对了", "我跟你说句实在话你别爱听", "不到", "yysy", "蚌", "别尬黑"],
+      sampleLines: [
+        "别 tm 拍了，这破地方有啥好拍的！",
+        "下午拍的照片发我一份。",
+        "先准备下材料。",
+        "旷课和请假分开算。",
+        "事已至此，先睡觉吧。",
+        "毕竟我看不见陆地。"
+      ]
     },
     tiers: {
       lv1: {
         summary: [
           "嘴硬反驳型人格，自认为高情商发言实则精准踩雷低情商；最爱逮住他人烂活翻旧账疯狂嘲笑。",
+          "筹备期最先甩出七项材料清单、带插线板与备用旧手机，嘴上仍保持“我没意见 / 事已至此”摆烂口风。",
           "体力掉电机制：逛街爬楼累了立刻低气压开喷，晚上恢复后又极其自然地私聊要照片。"
         ],
         hrNote: [
           "严禁单独派去安抚遗属（累计 7 起书面投诉）。",
           "“低体力暴躁 → 索要合照”属正常周期。",
+          "注：并非完全不懂网络梗，仅对航航 / 青椒最新的抖音抽象语系免疫；熟谙电竞与旧贴吧吐槽词。",
           "若突然真诚道谢（如“谢谢你们愿意当我的朋友”），按重度情绪失稳一级响应处理。"
         ]
       },
@@ -2046,9 +2155,16 @@ window.CHARACTERS = [
       { key: "情绪稳定", v1: 68, v3: 72 }
     ],
     speech: {
-      style: "混搭短剧土味台词与抖音梗（与航哥组成语言隔离墙）。",
-      catchphrases: ["wtf", "老弟", "玩不玩", "不是吧兄弟"],
-      sampleLines: []
+      style: "几乎不用微信黄豆表情（靠纯文字短句拆行推进），混搭短剧土味台词与抖音梗；记岔时间被拆穿时会光速滑跪认罪。",
+      catchphrases: ["不儿", "不是", "wtf", "老弟", "玩不玩", "不是吧兄弟", "逗你的", "不重要"],
+      sampleLines: [
+        "不儿，你们先报菜名。",
+        "我发言失误，认罪，青椒伏法。",
+        "逗你的，我打开了。",
+        "06 初回限定 PS2 版 gal 的含金量。",
+        "没有阳菜的未来，没有三叶的未来。",
+        "我的票呢？"
+      ]
     },
     tiers: {
       lv1: {
@@ -2059,6 +2175,8 @@ window.CHARACTERS = [
         ],
         hrNote: [
           "严禁将唯一钥匙 / 原件交其保管超 3 分钟。",
+          "遗失自证案例：曾急寻门票，经核实正躺在本人随身袋内信封中。",
+          "若平时少发表情包的该员工罕见打出认真情绪句（如聊到日记或告别情节），请立刻留意其状态。",
           "保持“青椒”代称有利规避指向性纠纷。"
         ]
       },
@@ -2107,19 +2225,27 @@ window.CHARACTERS = [
       { key: "情绪稳定", v1: 42, v3: 45 }
     ],
     speech: {
-      style: "安静帅气态叫“航哥”，破功笑崩或小孩上头态叫“航航”。",
-      catchphrases: ["我真服了", "不是哥们", "这谁绷得住啊", "这也太抽象了"],
-      sampleLines: []
+      style: "全组最活跃的“短句连发机”（动辄连发 5～10 条短消息），高频搭配 [流泪] / [发怒] / [色] 制造夸张喜剧感；感性时后劲很大。安静帅气态叫“航哥”，破功笑崩或上头态叫“航航”。",
+      catchphrases: ["我真服了", "不是哥们", "这谁绷得住啊", "这也太抽象了", "笑嘻了", "无敌了", "确实", "还真"],
+      sampleLines: [
+        "不是咱选票，是票选咱。",
+        "你这说完一句话，喘气喘了一小时。",
+        "我不会说，但我知道怎么打了。",
+        "越看眼睛越湿，后劲太大了。",
+        "就白水吧，能凉的嘛。"
+      ]
     },
     tiers: {
       lv1: {
         summary: [
-          "容易情绪化上头（尤指实况足球判定），五分钟后又笑嘻嘻。",
+          "群内最爱主动拉局、看球、开黑与算差价的活跃粘合剂；容易情绪化上头（尤指实况足球判定），五分钟后又笑嘻嘻。",
+          "除夜店与球赛外，对大众向二次元（如 animate、广播会馆、《逆转裁判》、漫展合影）接受度意外偏高，但非重度考据型。",
           "爱拍照打卡，看菜刀低气压骂别拍时疯狂憋笑。感情同样谈不久。"
         ],
         hrNote: [
           "严肃场合须佩戴口罩遮挡面部肌肉失控。",
           "出勤前一小时严禁提及球赛比分或实况抽卡。",
+          "虽有夜场黑历史，但团建清醒状态下饮品偏好实测常点“凉白水”。",
           "周五晚联系前先确认是否身处分贝大于 100 的场所。"
         ]
       },
@@ -2142,26 +2268,68 @@ window.CHARACTERS = [
     id: "EXT-01",
     group: "external",
     name: "本名未定",
-    tentative: false,
+    tentative: true,
+    nameNote: "姓林 · 编外顾问，全名暂留白",
     alias: ["老林", "博士"],
-    roleTag: "国内特聘外部顾问（不坐班）",
-    heightBody: null,
-    appearance: null,
-    outfit: null,
+    roleTag: "国内特聘外部顾问 / 亚文化考据外援（不坐班）",
+    heightBody: "待定（编外轻量建档）",
+    appearance: "初见眉眼冷峻、话少不苟言笑，自带凉飕飕的“科研院所专家”气场；熟络破功时反差极强。[外貌细节暂留白]",
+    outfit: "偏极简深色利落私服（素色衬衫 / 夹克，少装饰，极易唬住新人）。[暂定]",
     stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
-    lifeTags: null,
+    lifeTags: {
+      smoking: "待定",
+      drinking: "待定",
+      stamina: "待定（顾问定位，极少跟全队爬楼）",
+      nightlife: "待定",
+      obsession: "番剧考据、制作组履历、冷门老梗百科、B 站切片情报（“动漫博士”）"
+    },
     metrics: null,
-    speech: null,
+    speech: {
+      style: "极度省电的高冷极简流：日常约 16% 的消息只回一个“ok / OK”（绝不连打“okok”），几乎不用微信黄豆表情；句末零句号，解释事情时偶用逗号。冷脸之下句尾会突然冒出软性的“捏”，常以“只能说 / 有没有一种可能”淡定反将一军。",
+      catchphrases: ["ok", "确实", "难绷", "蚌", "只能说", "那很惨了", "捏", "彳亍", "没毛", "有没有一种可能"],
+      sampleLines: [
+        "打不了捏，下午要出去。",
+        "只能说有点难绷。",
+        "给我看力竭了。",
+        "去 B 站了解一下，刷刷切片。",
+        "那很惨了。",
+        "有没有一种可能，人家也不会来这么早呢？",
+        "我觉得没毛。",
+        "被骗了，这红包只能别人扫我的二维码。",
+        "马上都快过年了才想起来组织，那多半是组不起来。",
+        "彳亍。"
+      ]
+    },
     tiers: {
       lv1: {
-        summary: "高冷假面：初见话少不苟言笑、气场凉飕飕，顶着“博士”头衔活像学术大佬。",
-        hrNote: ["非学历认定，勿误发学术会议邀请。"]
+        summary: [
+          "初见气场极易产生误解：话少、声冷、顶着“博士”头衔且常年不坐班，新人刚对接时多半以为是高校或科研所请来的镇场大佬。",
+          "核心反差：熟络后彻底掉马——纯正高冷皮搞子，“博士”实为“动漫博士”，脑中常驻冷门番剧、老梗出处与 B 站切片情报百科。",
+          "行事风格：遇突发乌龙或草台班子局情绪波动接近零，用极其平静的口吻复述离谱经过，最后轻轻盖一句“只能说有点难绷”；但碰上“满减红包只能别人扫我码”这种生活小坑时也会罕见破防。",
+          "顾问职责：平时神隐，若遇到老光盘、同人圈、漫展或亚文化执念相关的 D / R 级烂活，随时可被拉来当场外解码器。"
+        ],
+        hrNote: [
+          "非学历认定，勿误发正式学术研讨会邀请。",
+          "初见请勿因对方表情冷淡或连续回复单个“ok”产生误判；若句尾出现“捏”，说明面具已轻微松动。",
+          "通讯指纹：几乎不使用微信黄豆表情包，收到长段吐槽通常只回“确实 / 正常 / 还真是”。",
+          "结算方式多为请客吃饭或抵扣代购费（请勿使用规则拗口的扫码红包结账）。"
+        ]
       },
       lv2: {
         redacted: true,
-        secretHobby: "熟了彻底掉马——纯正搞子，实为动漫博士（二次元考据 / 老梗百科）。",
+        hiddenAlias: "高冷皮搞子 / 极简“ok”复读机 / 场外考据百科",
+        secretHobby: [
+          "与蔡道明（菜刀）在动漫街或考据话题上容易形成“降维碰撞”——每当二次元皇帝试图端住体面，博士总能顶着学术脸掏出更冷门的出处。",
+          "平时也兼职充当梁昂（狼）的 B 站切片与新梗情报员，狼一脸懵问“动漫吗”时淡定指路去刷切片。"
+        ],
+        note: [
+          "面对临阵张罗的尴尬社交局（如临时攒不起来的同学聚会），会精准戳破“那多半是组不起来”，并淡定旁观狼吐槽“草台班子”。",
+          "对朋友的吐槽与日常小抱怨大多用“那很惨了”“正常”“问题不大”冷面托底；哪怕约见面对方提前冻到临时换店，也只回一句“ok / 我待会再看吧”。"
+        ],
         connections: [
-          "梁昂（狼）：发小，关系最好——极少数见过狼缩回三点一线前模样的人。"
+          "梁昂（狼）：发小，关系最好——两个冷幽默发射器靠“ok / okok”高效率同频共振；极少数见过狼缩回“三点一线”前模样的人，向其打听狼的旧事需注意分寸。",
+          "蔡道明（菜刀）：亚文化考据切磋对象。",
+          "许明远（青椒）：若 Galgame / 旧光盘考据线展开，存在潜在交汇口。"
         ]
       },
       lv3: { unfiled: true }
@@ -2183,11 +2351,25 @@ window.CHARACTERS = [
     stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
     lifeTags: null,
     metrics: null,
-    speech: null,
+    speech: {
+      style: "极短句 + 超高纯表情占比（约两成发言仅甩表情包）；慢半拍回应常带跨时空喜剧感。",
+      catchphrases: ["还真", "看错了", "掉小珍珠了", "得忍"],
+      sampleLines: [
+        "泪目，还拉我了。",
+        "看错了，我还以为今天一号。",
+        "地铁上呢，信号不好。",
+        "享受就完了。",
+        "电线拉完了吗你就跳过。"
+      ]
+    },
     tiers: {
       lv1: {
         summary: "章鱼哥式厌世松弛：非姓鱼，源自“章鱼哥”的鱼哥；常年在澳洲大战袋鼠。",
-        hrNote: ["常驻状态“与大型有袋动物对峙中”。", "联系前请核对时差。"]
+        hrNote: [
+          "常驻状态“与大型有袋动物对峙中”。",
+          "每次被拉进群聊或会议往往先感动两秒，紧接着才发现日期看错或信号断开。",
+          "联系前请核对时差。"
+        ]
       },
       lv2: {
         redacted: true,
@@ -2202,11 +2384,18 @@ window.CHARACTERS = [
     easterEggData: null
   }
 ];
+
   </script>
   <script>
 /*
  * data/relationships.js
- * 多维关系拓扑边（已增加顶部留白并调整 viewBox 为 680 × 480）。
+ * 多维关系拓扑边（按交接文档第 6 节补齐）。
+ *   dimension    memes | smoking | stamina | acg | secrets（显示名见 WORLD_DATA.uiCopy.charts.relationsDimensions）
+ *   minClearance 低于该权限时，连线以淡灰虚线显示且不公开标签
+ *   dashed       未披露 / 暗线关系以虚线绘制
+ *   curve        可选：连线弯曲量（像素），用于绕开中间节点；正值弯向 source→target 行进方向的右手侧（屏幕坐标）
+ * 「A + B vs C + D」结构只绘制同阵营连线，不绘制对立边；陈延另有四条「翻译」边。
+ * 酒量排行不单独成边，体现在人物 lifeTags 与团建推演中。
  */
 window.RELATIONSHIPS = [
   /* ---- 抽象梗频道（语言隔离） ---- */
@@ -2216,6 +2405,7 @@ window.RELATIONSHIPS = [
   { source: "SY04-00", target: "SY04-04", dimension: "memes", label: "梗频道翻译：替航哥的抽象发言转写成人话", minClearance: 1, dashed: false },
   { source: "SY04-00", target: "SY04-01", dimension: "memes", label: "梗频道翻译：给狼解释“他们在念什么咒”", minClearance: 1, dashed: false },
   { source: "SY04-00", target: "SY04-02", dimension: "memes", label: "梗频道翻译：给菜刀解释“他们在念什么咒”", minClearance: 1, dashed: false },
+  { source: "SY04-04", target: "SY04-02", dimension: "memes", label: "老梗互通但频率错位（航航连发刷屏，菜刀隔半天插“不到 / 蚌”）", minClearance: 1, dashed: false },
 
   /* ---- 抽烟与禁烟 ---- */
   { source: "SY04-01", target: "SY04-03", dimension: "smoking", label: "门口冒烟联盟 / 网吧单开包间", minClearance: 1, dashed: false },
@@ -2229,18 +2419,22 @@ window.RELATIONSHIPS = [
   { source: "SY04-02", target: "SY04-03", dimension: "acg", label: "明装“二次元皇帝” ↔ 暗藏 Galgame", minClearance: 2, dashed: true, curve: 70 },
   { source: "SY04-03", target: "EXT-01", dimension: "acg", label: "暗藏 Galgame ↔ 编外动漫博士", minClearance: 2, dashed: true, curve: 56 },
   { source: "SY04-02", target: "EXT-01", dimension: "acg", label: "番剧安利 ↔ 动漫博士远程连线考据", minClearance: 2, dashed: true },
+  { source: "SY04-03", target: "SY04-01", dimension: "acg", label: "“认罪选手”与“冷面拍板人”（光速伏法 ↔ 兜住下限）", minClearance: 1, dashed: false },
 
   /* ---- 旧交与未披露暗线 ---- */
-  { source: "SY04-01", target: "EXT-01", dimension: "secrets", label: "发小（知狼旧态）", minClearance: 2, dashed: true },
+  { source: "SY04-01", target: "EXT-01", dimension: "secrets", label: "发小（知狼旧态）· 私聊极简“ok / okok”冷幽默共振", minClearance: 2, dashed: true },
   { source: "SY04-02", target: "EXT-02", dimension: "secrets", label: "跨半球护短铁哥们", minClearance: 2, dashed: true },
   { source: "SY04-01", target: "SY04-03", dimension: "secrets", label: "缓步台实为私密复盘据点", minClearance: 2, dashed: true },
+  { source: "SY04-01", target: "SY04-04", dimension: "secrets", label: "隐形总管与活跃粘合剂（航航拉局算差价，狼兜底时差插头）", minClearance: 1, dashed: false, curve: -70 },
   { source: "SY04-01", target: "SY04-00", dimension: "secrets", label: "唯一见过半年前的旧陈延", minClearance: 3, dashed: true },
   { source: "SY04-02", target: "SY04-00", dimension: "secrets", label: "见过旧档涂黑签字 + 封口令（知异常不识本人）", minClearance: 3, dashed: true },
   { source: "SY04-03", target: "SY04-00", dimension: "secrets", label: "不知情，但对遗失物证有既视感", minClearance: 3, dashed: true },
   { source: "SY04-04", target: "SY04-00", dimension: "secrets", label: "0% 不知情 · 纯粹温暖锚点", minClearance: 3, dashed: true }
 ];
 
-/* 连线图节点坐标（viewBox 680 × 480）。 */
+/*
+ * 连线图节点坐标（viewBox 680 × 480，已增加顶部留白）。新增人员若未在此登记，将自动排布在外圈。
+ */
 window.RELATIONSHIP_LAYOUT = {
   "SY04-00": [410, 255],
   "SY04-01": [280, 135],
@@ -2250,23 +2444,32 @@ window.RELATIONSHIP_LAYOUT = {
   "EXT-01": [130, 90],
   "EXT-02": [130, 420]
 };
+
   </script>
   <script>
+/*
+ * data/timeline.js
+ * 卷宗案件模板、主线阶段与伏笔记录。初期留空结构，页面已引入但暂不展示。
+ */
 window.TIMELINE = {
   cases: [],
   phases: [],
   foreshadowing: []
 };
+
   </script>
   <script>
 /*
  * archive/app.js
- * SY-04 档案查询程序 · 零依赖单文件版（原生 ES5，无模块、无 fetch、无外链）
+ * SY-04 档案查询程序 · 零依赖（原生 ES5，无模块、无 fetch、无外链）
  * 全部界面文案读取自 window.WORLD_DATA（loginGate / uiCopy / handbook），本文件不含任何显示文案。
  */
 (function () {
   'use strict';
 
+  /* ======================================================================
+     数据挂载
+     ====================================================================== */
   var W = window.WORLD_DATA || {};
   var CHARS = window.CHARACTERS || [];
   var RELS = window.RELATIONSHIPS || [];
@@ -2291,18 +2494,22 @@ window.TIMELINE = {
   var SVGNS = 'http://www.w3.org/2000/svg';
   var root = document.documentElement;
 
+  /* 字段渲染顺序（结构，非文案）；未列出的字段会自动追加在末尾 */
   var LIFE_KEYS = ['smoking', 'drinking', 'stamina', 'nightlife', 'obsession'];
   var LV2_KEYS = ['hiddenAlias', 'anomaly', 'secretHobby', 'note', 'connections'];
   var LV3_KEYS = ['trueRole', 'trueReason', 'mechanism', 'coreWound', 'taboo', 'chenYanLink', 'asymmetry', 'coreQuestion'];
   var SKIP_KEYS = { redacted: 1, unfiled: 1 };
   var FILTER_KEYS = { all: 'filterAll', formal: 'filterFormal', external: 'filterExternal' };
 
+  /* ======================================================================
+     工具
+     ====================================================================== */
   var motionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function reduced() { return !!(motionMQ && motionMQ.matches); }
 
   var store = {
     get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { window.sessionStorage.setItem(k, String(v)); } catch (e) {} }
+    set: function (k, v) { try { window.sessionStorage.setItem(k, String(v)); } catch (e) { /* file:// 下不可用时静默 */ } }
   };
   var KEY_CLEAR = 'sy04.clearance';
   var KEY_ENTERED = 'sy04.entered';
@@ -2356,6 +2563,7 @@ window.TIMELINE = {
     for (var i = 0; i < CHARS.length; i++) if (CHARS[i].easterEgg === name) return CHARS[i];
     return null;
   }
+  /* 文案版本：Lv.2 起页面已转暗房，搜索 / 空状态 / 图表读 lv3 版；门禁与手册仅 Lv.3 读 lv3 版 */
   function isDark() { return state.clearance >= 2; }
   function gateKey() { return state.clearance >= 3 ? 'lv3' : 'lv1'; }
   function orderedKeys(obj, preferred) {
@@ -2365,6 +2573,9 @@ window.TIMELINE = {
     return out;
   }
 
+  /* ======================================================================
+     状态
+     ====================================================================== */
   var state = {
     clearance: clampLv(parseInt(store.get(KEY_CLEAR), 10) || 1),
     entered: store.get(KEY_ENTERED) === '1',
@@ -2376,15 +2587,16 @@ window.TIMELINE = {
     caidao: null
   };
   var timers = { hint: 0, bulk: 0, ghost: 0, lost: 0, glitch: 0, glitchOff: 0, redact: [] };
-  var lastChart = null;
-  var lastFocus = null;
-
   function clearRedactTimers() {
     each(timers.redact, function (id) { clearTimeout(id); });
     timers.redact = [];
   }
+  var lastChart = null;
+  var lastFocus = null;
 
-  /* 印章 */
+  /* ======================================================================
+     印章
+     ====================================================================== */
   function makeStamp(text) {
     var t = tierByStamp(text);
     var s = el('span', 'stamp stamp--' + (t ? t.code : 'G'));
@@ -2397,7 +2609,9 @@ window.TIMELINE = {
     restart(s, 'is-landing');
   }
 
-  /* 登录页 · 4F 消防门 */
+  /* ======================================================================
+     登录页 · 4F 消防门
+     ====================================================================== */
   function renderGate() {
     var key = gateKey();
     var g = GATE[key] || {};
@@ -2488,7 +2702,9 @@ window.TIMELINE = {
     }, reduced() ? 0 : 560);
   }
 
-  /* 顶栏 · 双层标题 / 权限切换 */
+  /* ======================================================================
+     顶栏 · 双层标题 / 权限切换
+     ====================================================================== */
   function buildBrand() {
     var h = clear($('brandTitle'));
     var a = el('span', 't-lv1');
@@ -2595,7 +2811,9 @@ window.TIMELINE = {
     });
   }
 
-  /* 人员名册 · 检索与筛选 */
+  /* ======================================================================
+     人员名册 · 检索与筛选
+     ====================================================================== */
   function collectText(parts, v) {
     if (v == null) return;
     if (typeof v === 'string' || typeof v === 'number') { parts.push(String(v)); return; }
@@ -2682,7 +2900,9 @@ window.TIMELINE = {
     }
   }
 
-  /* 部门概况 */
+  /* ======================================================================
+     部门概况
+     ====================================================================== */
   function renderDept() {
     var sec = clear($('dept'));
     sec.appendChild(el('h3', 'sec-title', L.deptTitle));
@@ -2719,7 +2939,9 @@ window.TIMELINE = {
     sec.appendChild(dl);
   }
 
-  /* 涂黑条（已修复批量展开定时器竞态） */
+  /* ======================================================================
+     涂黑条
+     ====================================================================== */
   function makeRedaction(text) {
     var r = el('div', 'redact');
     r.setAttribute('role', 'button');
@@ -2777,7 +2999,9 @@ window.TIMELINE = {
     return f;
   }
 
-  /* 航哥彩蛋：词条微颤 */
+  /* ======================================================================
+     航哥彩蛋：词条微颤
+     ====================================================================== */
   function appendWithTerm(parent, text, c) {
     text = txt(text);
     var term = c && c.easterEgg === 'hang_jitter' && c.easterEggData ? c.easterEggData.term : '';
@@ -2798,7 +3022,9 @@ window.TIMELINE = {
     });
   }
 
-  /* 单人档案 */
+  /* ======================================================================
+     单人档案
+     ====================================================================== */
   function defRow(dl, label, value, c) {
     if (value == null || value === '') return;
     dl.appendChild(el('dt', null, label));
@@ -2810,14 +3036,15 @@ window.TIMELINE = {
 
   function renderDossier() {
     clearRedactTimers();
-    stopLost();
     clearTimeout(timers.bulk);
+    stopLost();
     var box = clear($('dossier'));
     var c = byId(state.selectedId);
     if (!c) return;
     var lv = state.clearance;
     var tiers = c.tiers || {};
 
+    /* ---- 抬头 ---- */
     var head = el('header', 'd-head');
     var main = el('div', 'd-head-main');
     main.appendChild(el('p', 'd-kicker', txt(L.dossierTitle) + ' · ' + c.id));
@@ -2845,6 +3072,7 @@ window.TIMELINE = {
     box.appendChild(head);
     later(function () { landStamp(stamp); }, 20);
 
+    /* ---- 批量拆封 ---- */
     var bulk = el('div', 'd-bulk');
     var rv = el('button', 'btn-line', UR.revealAllBtn);
     var mk = el('button', 'btn-line', UR.maskAllBtn);
@@ -2872,6 +3100,7 @@ window.TIMELINE = {
     bulk.appendChild(note);
     box.appendChild(bulk);
 
+    /* ---- 基本资料 + 五维图 ---- */
     var grid = el('div', 'd-grid');
     var colA = el('div', 'd-col');
 
@@ -2909,6 +3138,7 @@ window.TIMELINE = {
     grid.appendChild(colB);
     box.appendChild(grid);
 
+    /* ---- Lv.1 公开档 ---- */
     var t1 = tiers.lv1 || {};
     var s1 = tierSection(1, UC.lv1Label);
     var sum = asList(t1.summary);
@@ -2930,6 +3160,7 @@ window.TIMELINE = {
     if (c.group === 'external') s1.appendChild(el('p', 'ext-note', US.externalNote));
     box.appendChild(s1);
 
+    /* ---- Lv.2 / Lv.3 ---- */
     if (lv >= 2 && tiers.lv2) box.appendChild(redactSection(2, UC.lv2Label, tiers.lv2, LV2_KEYS));
     if (lv >= 3 && tiers.lv3) box.appendChild(redactSection(3, UC.lv3Label, tiers.lv3, LV3_KEYS));
     if (lv === 1 && (tiers.lv2 || tiers.lv3)) box.appendChild(el('p', 'locked-hint', UR.lockedHintLv1));
@@ -2959,7 +3190,9 @@ window.TIMELINE = {
     return s;
   }
 
-  /* 五维非战力评估图（内联 SVG） */
+  /* ======================================================================
+     五维非战力评估图（内联 SVG）
+     ====================================================================== */
   var RADAR = { w: 340, h: 300, cx: 170, cy: 150, r: 100 };
   function angle(i, n) { return -Math.PI / 2 + i * 2 * Math.PI / n; }
   function radarPoints(metrics, key) {
@@ -3080,12 +3313,15 @@ window.TIMELINE = {
     parent.appendChild(el('p', 'chart-note', UCH.metricsDisclaimer));
   }
 
-  /* 角色彩蛋 */
+  /* ======================================================================
+     角色彩蛋
+     ====================================================================== */
   function renderEgg(parent, c) {
     if (c.easterEgg === 'qingjiao_lost') renderLost(parent, c);
     else if (c.easterEgg === 'caidao_alert') renderCaidao(parent, c);
   }
 
+  /* 青椒：遗失清单偶发 0.4s 淡隐再复现 */
   function renderLost(parent, c) {
     var d = c.easterEggData || {};
     var items = asList(d.items);
@@ -3123,6 +3359,7 @@ window.TIMELINE = {
   }
   function stopLost() { clearTimeout(timers.lost); }
 
+  /* 菜刀：低体力掉电 / 圣地领域 → 黄铜色气压预警 */
   function makePressure(on) {
     var p = el('span', 'pressure' + (on ? ' is-on' : ''));
     p.appendChild(el('span', 'pressure-dot'));
@@ -3171,6 +3408,7 @@ window.TIMELINE = {
     parent.appendChild(box);
   }
 
+  /* 陈延：Lv.3 页脚极偶尔闪现划掉的旧日期残影 */
   function startGhost() {
     stopGhost();
     var g = $('ghostDate');
@@ -3191,7 +3429,9 @@ window.TIMELINE = {
     g.removeAttribute('title');
   }
 
-  /* 人员交叉连线图 */
+  /* ======================================================================
+     人员交叉连线图
+     ====================================================================== */
   var REL_W = 680, REL_H = 480;
 
   function nodePositions() {
@@ -3238,6 +3478,7 @@ window.TIMELINE = {
     var stage = el('div', 'rel-stage');
     var svgEl = sv('svg', { viewBox: '0 0 ' + REL_W + ' ' + REL_H, 'class': 'rel-svg', role: 'img', 'aria-label': txt(UCH.relationsTitle) });
 
+    /* 制图网格与套准十字 */
     var grid = sv('g', { 'aria-hidden': 'true' });
     for (var gx = 20; gx < REL_W; gx += 20) grid.appendChild(sv('line', { x1: gx, y1: 0, x2: gx, y2: REL_H, 'class': 'rel-grid-line' }));
     for (var gy = 20; gy < REL_H; gy += 20) grid.appendChild(sv('line', { x1: 0, y1: gy, x2: REL_W, y2: gy, 'class': 'rel-grid-line' }));
@@ -3252,6 +3493,7 @@ window.TIMELINE = {
     var caption = el('p', 'rel-caption');
     caption.setAttribute('aria-live', 'polite');
 
+    /* 同一对节点的多条边做弧线错开 */
     var pairCount = {}, pairIndex = {};
     each(RELS, function (e) {
       var k = [e.source, e.target].sort().join('|');
@@ -3270,6 +3512,7 @@ window.TIMELINE = {
       pairIndex[pk] = idx + 1;
       var n = pairCount[pk];
 
+      /* 法线以字典序较小的一端为起点，保证同对边错开方向一致 */
       var a = e.source < e.target ? p1 : p2, b = e.source < e.target ? p2 : p1;
       var dx = b[0] - a[0], dy = b[1] - a[1];
       var len = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -3333,7 +3576,7 @@ window.TIMELINE = {
       g.appendChild(sv('text', { y: 5, 'text-anchor': 'middle', 'class': 'rel-node-name' }, displayName(c)));
       g.appendChild(sv('text', { y: 40, 'text-anchor': 'middle', 'class': 'rel-node-id' }, c.id));
       function go() {
-        selectChar(c.id, false);
+        selectChar(c.id);
         var dz = $('dossier');
         if (dz.scrollIntoView) dz.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
       }
@@ -3369,7 +3612,9 @@ window.TIMELINE = {
     });
   }
 
-  /* 团建去向推演 */
+  /* ======================================================================
+     团建去向推演
+     ====================================================================== */
   function renderOuting() {
     var sec = clear($('outing'));
     var venues = UO.venues || {};
@@ -3435,7 +3680,9 @@ window.TIMELINE = {
     if (isDark()) sec.appendChild(el('p', 'out-foot out-foot--lv3', UO.lv3Footnote));
   }
 
-  /* 页脚 */
+  /* ======================================================================
+     页脚
+     ====================================================================== */
   function renderFooter() {
     var g = GATE[gateKey()] || {};
     $('footLeft').textContent = txt(g.footerLeft);
@@ -3444,7 +3691,9 @@ window.TIMELINE = {
     else stopGhost();
   }
 
-  /* 《员工手册》模态弹窗 */
+  /* ======================================================================
+     《员工手册》模态弹窗
+     ====================================================================== */
   function buildAnnotatedParagraph(text, annotations) {
     var p = el('p', 'hb-para');
     var hits = [];
@@ -3560,6 +3809,9 @@ window.TIMELINE = {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
+  /* ======================================================================
+     事件绑定与启动
+     ====================================================================== */
   function bind() {
     $('gateBtn').addEventListener('click', passGate);
     $('backGateBtn').addEventListener('click', showGate);
@@ -3611,6 +3863,7 @@ window.TIMELINE = {
 
   init();
 })();
+
   </script>
 </body>
 </html>
