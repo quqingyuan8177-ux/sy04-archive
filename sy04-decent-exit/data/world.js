@@ -41,7 +41,7 @@ window.WORLD_DATA = {
         postal: "904108",
         phone: "0904-5550-0108",
         duty: "负责实体大件硬封存、危房查封、异常旧物铅封入库与物理清运；全处最糙、也最讲江湖义气。",
-        slotHint: "人设槽位开放（DEPT-SY01）：适合塞入动手怪、囤积癖、健身狂魔、秋名山司机或直脾气糙汉型现实朋友。"
+        slotHint: "已对应现实「九班」：首个入驻 SY01-01 马哥（社交中立 · 常窜去四部串门）；另曾挂名「张哥」（CASE-01 · 已除名切割）。其余槽位保持开放，后续新人归属仍由档案统筹按个人立场独立裁定。"
       },
       {
         code: "SY-02",
@@ -80,7 +80,7 @@ window.WORLD_DATA = {
         postal: "904044",
         phone: "0904-5550-0414",
         duty: "全处最穷的一线收尾组，专接前三部踢下来的边角料、跨级虚标单与历史未核销遗留；靠性格缺口与文字拆条硬刚怪谈。",
-        slotHint: "已锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 科长俞sir（城西桥洞大仙）+ 陈延空工位（SY04-00）。"
+        slotHint: "已对应现实「八班」：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 陈延空工位（SY04-00）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
       }
     ],
     rivalries: [
@@ -516,6 +516,14 @@ window.WORLD_DATA = {
       coverTitleFake: "对外职务",
       coverCardLine: "名片话术",
       coverPitch: "对普通人解释口径",
+      stanceTitle: "个人立场与中立属性（个人本位 · 非公司核心）",
+      stanceAlignment: "个人立场",
+      stanceNeutrality: "中立判断",
+      stanceCoreValues: "最在乎",
+      stanceInterestHook: "利益切入点",
+      stanceBoundary: "底线与雷区",
+      stanceReaction: "遇事反应",
+      stanceRoutingNote: "落位裁定",
       compatibility: "兼容度",
       close: "合上",
       annotationMark: "朱批",

@@ -579,6 +579,10 @@
 }
 .cover-title { margin-bottom: 10px; }
 .cover-dl { grid-template-columns: 118px minmax(0, 1fr); }
+.stance-card { border-left-color: var(--brass); }
+.stance-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.stance-title { margin-bottom: 0; }
+.stance-badge { border-color: var(--brass); color: var(--brass); }
 
 /* 4-PL 快速切换栏 */
 .trpg-pl-bar {

@@ -5,9 +5,9 @@
  */
 window.TIMELINE = {
   idSpec: [
-    { prefix: "G-01 ~ G-99", label: "纯现实（灰档）", desc: "家庭谎言、奇葩遗产、财务扯皮、旧友聚会等零超自然短本。已用：G-01 / G-06 / G-14 / G-22。" },
-    { prefix: "D-01 ~ D-99", label: "数字遗骸（灰黑档）", desc: "异常缓存、删不掉的照片与模仿死者的旧账号。已用：D-01 / D-05 / D-09。" },
-    { prefix: "R-01 ~ R-99", label: "规则怪谈（黑档）", desc: "扭曲社交契约与死规则，必须借助马甲与角色缺陷破局。已用：R-01 / R-04。" }
+    { prefix: "G-01 ~ G-99", label: "纯现实（灰档）", desc: "家庭谎言、奇葩遗产、财务扯皮、旧友聚会等零超自然短本。已用：G-01 / G-03 / G-06 / G-08 / G-14 / G-19 / G-22。" },
+    { prefix: "D-01 ~ D-99", label: "数字遗骸（灰黑档）", desc: "异常缓存、删不掉的照片与模仿死者的旧账号。已用：D-01 / D-03 / D-05 / D-09。" },
+    { prefix: "R-01 ~ R-99", label: "规则怪谈（黑档）", desc: "扭曲社交契约与死规则，必须借助马甲与角色缺陷破局。已用：R-01 / R-04 / R-07。" }
   ],
 
   cases: [
@@ -42,6 +42,35 @@ window.TIMELINE = {
           title: "电表盒夹层旧欠条",
           clearance: 2,
           body: "折在电表盒背面的陈旧欠条与水电滞纳单，签收栏不知何时被人用黑水笔轻轻划了一道结清勾。"
+        }
+      ],
+      redactDetails: false
+    },
+    {
+      id: "G-03",
+      tier: "G",
+      kind: "expanded",
+      order: 15,
+      title: "半场失踪秽物联合排查",
+      tierShown: "G",
+      tierActual: "G",
+      mislabeled: false,
+      stampLv1: "准予结案",
+      stamp: "准予结案",
+      clearance: 1,
+      coverPlan: "马甲：AXCS 跨部门联合体能/外勤演练（地点：市体育馆外草坪演练场）。",
+      chapters: "黑历史短档（仅档案归档 · 暂不接跑团模组）",
+      cast: ["DEPT-00", "SY04-04"],
+      goal: "原本半小时走完过场即可原地解散的日常体能/外勤演练，被俞sir 强行改为地毯式搜寻一坨失踪狗屎。",
+      resistance: "俞sir 在草皮边缘扫见疑似狗屎后坚称「方位极凶，不找出来影响本月社会静默率」，面不改色牵制带队安保教练陪其低头排查了整整半场，其余人原地懵逼。",
+      infoGain: "进一步立住俞sir「高智商但脑回路偏执、能一本正经拉正常人陪他发疯」的核心特质；事后那位教练每次在 4F 门口碰见俞sir 都要下意识低头看鞋底。",
+      softHook: "可随时在体育馆外场（LM-STADIUM）或联训桥段作为搞笑彩蛋触发，顺便给倒霉的普通安保教官预留 CIV 槽位。",
+      handouts: [
+        {
+          id: "H-G03-A",
+          title: "演练场地异常巡检备忘（安保教练手记）",
+          clearance: 1,
+          body: "「原定流程：热身 10 分钟 + 疏散跑位 20 分钟。实际执行：陪安序四部那个俞科长在南半场草坪找了整整 45 分钟狗屎。临走他还叮嘱我，今天东南角湿气重，别踩空。」"
         }
       ],
       redactDetails: false
@@ -82,6 +111,35 @@ window.TIMELINE = {
       redactDetails: false
     },
     {
+      id: "G-08",
+      tier: "G",
+      kind: "expanded",
+      order: 25,
+      title: "4F 备用机联赛与互抽耐受大赛",
+      tierShown: "G",
+      tierActual: "G",
+      mislabeled: false,
+      stampLv1: "准予结案",
+      stamp: "准予结案",
+      clearance: 1,
+      coverPlan: "马甲：临港 SY-01（九班）与静港 SY-04（八班）跨区「设备联调与团队解压」。",
+      chapters: "跨部日常短档（仅档案归档 · 暂不接跑团模组）",
+      cast: ["SY01-01", "DEPT-00", "SY04-04", "SY04-01"],
+      goal: "记录九班「荣誉八班人」马哥（SY01-01）常驻 4F 串门期间，与俞sir 在备用旧电脑上举办《死神vs火影》双人联赛及「第一届体面互抽耐受大赛」的闹剧实况。",
+      resistance: "俞sir 一边起卦预测连招一边连吃满屏大招；随后两人嫌坐着不过瘾，改在 4F 缓步台攒起互相扇巴掌憋笑赛——围观的航哥当场触发《员工手册》第 27 条破功危机。",
+      infoGain: "正式打通「八班 = SY-04 / 九班 = SY-01」的日常串门通道，确立马哥「阵营松散 · 社交中立缓冲带」的生态定位。",
+      softHook: "可作为后续九班更多朋友登场或跨区借车/传话的自然入口（参见暗线 F-09）。",
+      handouts: [
+        {
+          id: "H-G08-A",
+          title: "4F 备用机桌面便利贴（赛事战绩）",
+          clearance: 1,
+          body: "《死神vs火影》非正式双人赛：俞sir（号称起卦预判）vs 马哥（荣誉四组人）。比分被人用黑笔涂改了三次，旁边小字备注：「互抽耐受赛暂停，航航在旁边笑太大声，差点把楼上租户招下来。」"
+        }
+      ],
+      redactDetails: false
+    },
+    {
       id: "G-14",
       tier: "G",
       kind: "expanded",
@@ -106,6 +164,35 @@ window.TIMELINE = {
           title: "SY-03 衡度内审退回通知单（背面附注）",
           clearance: 1,
           body: "驳回项目：① 心理安抚费；② 批量一次性打火机（11 个）。批注：“无法界定是否属消耗品；若人有九条命，三条已耗在考试、面试和看退单。”"
+        }
+      ],
+      redactDetails: false
+    },
+    {
+      id: "G-19",
+      tier: "G",
+      kind: "expanded",
+      order: 35,
+      title: "便利蜂夜间零元购黑名单",
+      tierShown: "G",
+      tierActual: "G",
+      mislabeled: false,
+      stampLv1: "待核实",
+      stamp: "待核实",
+      clearance: 1,
+      coverPlan: "涉案主体：前 SY-01 外包张哥（CASE-01 · 已除名）。无公司授权，属个人违法违规引发的治安隐患。",
+      chapters: "反面传奇短档（仅档案归档 · 涉现实警力预警）",
+      cast: ["CASE-01", "DEPT-SY01", "SY01-01"],
+      goal: "归档原九班（SY-01）外包人员张哥下班频繁在周边「便利蜂」24h 便利店顺手牵羊，最终惊动片区真实警力（「天兵」）并登上商圈黑名单的始末。",
+      resistance: "起初周边还以为只是怪盗式恶作剧，直至累计损失触及报警门槛、店长联名调监控移交「天兵」，迫使九班（SY-01）高层连夜紧急切割止损。",
+      infoGain: "正式划定「四司绝对红线」：搞怪和嘴硬可以，但踩穿现实治安底线把「天兵」引到门口属于直接除名项。",
+      softHook: "便利蜂门店（LM-BLF）保留为全城风险预警地标，后续可作为高危游民 CASE-01 再度露面的线索点。",
+      handouts: [
+        {
+          id: "H-G19-A",
+          title: "周边「便利蜂」店长联防提示（脱敏转抄）",
+          clearance: 1,
+          body: "「各夜班店员留意：曾着旧工装常于下班时段进店之某男子，多次发生未结账带离商品行为，已报片区派出所（天兵）备案。如其再次现身，请勿正面争执，直接保留监控截图。」"
         }
       ],
       redactDetails: false
@@ -170,6 +257,35 @@ window.TIMELINE = {
           title: "重现截图 EXIF 差异记录（手册第 39 条）",
           clearance: 2,
           body: "清空备份 4 分钟后文件夹自行重生。对比两版照片：拍摄时间戳晚于官方通报整整四小时，黄色封锁带向右外渗一寸。"
+        }
+      ],
+      redactDetails: true
+    },
+    {
+      id: "D-03",
+      tier: "D",
+      kind: "expanded",
+      order: 115,
+      title: "越界窥探终端与错位储物柜案",
+      tierShown: "D",
+      tierActual: "D（涉现实治安刑事）",
+      mislabeled: false,
+      stampLv1: "待核实",
+      stamp: "未核销",
+      clearance: 2,
+      coverPlan: "涉案主体：前 SY-01 外包张哥（CASE-01 · 事发当夜即被除名切割）。敏感涉违法隐私物证已全部依法封存涂黑。",
+      chapters: "高危丑闻卷宗（敏感内容严格涂黑 · 决定除名切割案）",
+      cast: ["CASE-01", "DEPT-SY01", "DEPT-00"],
+      goal: "复盘并封存一起因临时混坐工位引发的严重侵犯隐私终端失窃及错位栽赃事件——直接导致真实警力（「天兵」）进场核查，并击穿当期社会静默率。",
+      resistance: "涉事者借分座混坐之机，擅自翻看一名女同事留在桌内的私人手机并截留极高隐私级别内容 ██████ [涉违法隐私影像 · 已依法封存涂黑]；下课/下班后更将手机随手塞入一名完全无关人员的储物柜企图嫁祸丢锅。失主报警后「天兵」直接介入清查。",
+      infoGain: "成为 SY-01（九班）与四司全面切割除名张哥的决定性案例；确立「严禁美化越界犯罪、绝不替触碰红线者擦屁股」的内部铁律。",
+      softHook: "张哥除名后仍流窜于临港灰区 EXT-ZONE A（参见暗线 F-10）；日后若有任何“无关储物柜里凭空冒出失窃终端或异常物证”的桥段，均系极佳的嫌疑引信。",
+      handouts: [
+        {
+          id: "H-D03-A",
+          title: "SY-01（磐固三号库）紧急除名与切割通告（摘要）",
+          clearance: 2,
+          body: "「鉴于原临时外包人员（代称：张哥 / CASE-01）在 ██████ 期间擅自翻窥他人私人终端、截留涉违法隐私内容 ██████ [已依法封存涂黑]，并恶意将失物错置他人储物柜企图转移视线，致使『天兵』进场、片区静默率跌破底线。即日起予以永久除名，一切法律责任由其个人承担，四司永不录用。」"
         }
       ],
       redactDetails: true
@@ -289,6 +405,41 @@ window.TIMELINE = {
         }
       ],
       redactDetails: true
+    },
+    {
+      id: "R-07",
+      tier: "R",
+      kind: "expanded",
+      order: 270,
+      title: "五分钟体面清算",
+      tierShown: "G-09",
+      tierActual: "R",
+      mislabeled: true,
+      stampLv1: "准予结案",
+      stamp: "未核销",
+      clearance: 3,
+      coverPlan: "马甲：AXCS「临港尾货清仓与样衣盘点组」（事发地位于 EXT-ZONE A 临港旧货黑市外缘废弃样衣直播间；仅档案立项，暂不接跑团模组）。",
+      chapters: "黑档归档条目（暂未开发模组 · 预留中立裁判 / 倒爷槽位）",
+      cast: ["SY04-01", "SY04-02", "SY04-03", "SY04-04"],
+      goal: "核查一间即将清退的废弃尾货样衣直播间，收回混入堆衣区的异常留存物，并在 5 分钟倒计时清算规则结束前完整脱身。",
+      resistance: "进场者一句「搬回去多费钱，直接往身上套算了」极易触发手册第 43 条口头契约，导致卷帘门落死、灯箱跳转 05:00 倒计时。规则判定「结束时身上衣物配饰件数最少者为不够体面」，必须留下一样原本属于自己的随身物或执念外壳；而每多套一件前主播/旧主留下的样衣，就会同步扛上该衣物附带的短暂羞耻感或焦虑执念（如剪不掉吊牌的讨好感、退货七次的账单焦灼）。",
+      infoGain: "沉余源头典型案例：由「死要面子不想显得寒酸」与「低价囤积、搬家清仓时哪件都舍不得扔」两股日常执念发酵而成，精准反讽世界观核心词「体面」。",
+      softHook: "规则现场可自然接入一名不站任何公司立场的「中立第三方尾货倒爷 / 退役主播」（待补设）：只认清场规矩与破损赔偿，不归沉余处理处管辖。",
+      handouts: [
+        {
+          id: "H-R07-A",
+          title: "废弃直播间灯箱提示牌（05:00 倒计时规则）",
+          clearance: 3,
+          body: "【清场大促 · 体面保卫战】\n一、倒计时 05:00 内，凡可穿戴于身之衣物、帽饰、鞋套、发卡均计为有效件数。\n二、钟停结算，件数最少者判定为「不够体面」，须当场抵押一件本人原生随身物（或一项体面外壳）方可离场。\n三、严禁撕毁吊牌；每损坏一件，顺带接管原主一笔未核销退货记录。"
+        },
+        {
+          id: "H-R07-B",
+          title: "样品风衣内侧未剪吊牌（背面手写字）",
+          clearance: 3,
+          body: "「退货第 7 次｜备注：穿着显得寒酸，还是不想出门。——如果真能把别人的壳全套在身上撑住场面，里头那个本来是谁，其实也没人在乎了吧？」"
+        }
+      ],
+      redactDetails: true
     }
   ],
 
@@ -299,6 +450,9 @@ window.TIMELINE = {
     { id: "F-04", kind: "hard", label: "《员工手册》第 14 / 27 / 39 / 43 条逐一应验", plantedIn: "G-01", payOffPhase: "D-01 / D-09 / R-04", minClearance: 3 },
     { id: "F-05", kind: "soft", label: "电表盒背面已划结清勾的旧欠条", plantedIn: "G-01", payOffPhase: "可选 G-xx", minClearance: 2 },
     { id: "F-06", kind: "soft", label: "安序对静默费大方却死卡打火机报销", plantedIn: "G-14", payOffPhase: "可选 DEPT 支线", minClearance: 1 },
-    { id: "F-07", kind: "soft", label: "失踪的印章盒底压着半年前涂黑津贴存根", plantedIn: "G-14", payOffPhase: "D-09 / R-04", minClearance: 3 }
+    { id: "F-07", kind: "soft", label: "失踪的印章盒底压着半年前涂黑津贴存根", plantedIn: "G-14", payOffPhase: "D-09 / R-04", minClearance: 3 },
+    { id: "F-08", kind: "soft", label: "临港尾货直播间背后的中立倒爷渠道（待补外部人物）", plantedIn: "R-07", payOffPhase: "EXT-ZONE A 支线", minClearance: 2 },
+    { id: "F-09", kind: "soft", label: "马哥（荣誉四组人）牵出的九班（SY-01）人脉与跨部缓冲口", plantedIn: "G-08", payOffPhase: "SY-01 支线", minClearance: 1 },
+    { id: "F-10", kind: "soft", label: "已除名的张哥（CASE-01）仍流窜临港灰区，随时可能引来「天兵」", plantedIn: "D-03", payOffPhase: "EXT-ZONE A 支线", minClearance: 2 }
   ]
 };

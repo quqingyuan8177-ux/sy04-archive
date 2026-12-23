@@ -1,0 +1,387 @@
+/* ==========================================================================
+   汐川市测绘与态势地图（#cityMap）
+   双态色板：Lv.1 典藏档案测绘图纸 ↔ Lv.2/3 暗房胶片态势图
+   ========================================================================== */
+.app[data-mode="map"] .archive-only {
+  display: none !important;
+}
+
+:root,
+[data-clearance="1"] {
+  --cm-water: #DFEAEF;
+  --cm-water-line: #8EA6B4;
+  --cm-road: #C8BFAF;
+  --cm-road-core: #FAF8F2;
+  --cm-rail: #536D84;
+  --cm-zone-tech: rgba(63, 88, 112, .065);
+  --cm-zone-cbd: rgba(154, 118, 56, .07);
+  --cm-zone-old: rgba(162, 59, 50, .065);
+  --cm-zone-port: rgba(93, 107, 79, .075);
+  --cm-zone-hub: rgba(154, 118, 56, .045);
+  --cm-zone-south: rgba(109, 80, 112, .06);
+}
+
+[data-clearance="2"],
+[data-clearance="3"] {
+  --cm-water: #131C26;
+  --cm-water-line: #344D66;
+  --cm-road: #2B313B;
+  --cm-road-core: #1A1E26;
+  --cm-rail: #7E96AE;
+  --cm-zone-tech: rgba(130, 153, 176, .08);
+  --cm-zone-cbd: rgba(194, 155, 86, .08);
+  --cm-zone-old: rgba(186, 59, 50, .085);
+  --cm-zone-port: rgba(145, 162, 133, .08);
+  --cm-zone-hub: rgba(194, 155, 86, .055);
+  --cm-zone-south: rgba(169, 139, 176, .07);
+}
+
+.city-map {
+  margin-top: 22px;
+  scroll-margin-top: 84px;
+}
+
+.cm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cm-head-main { min-width: 0; flex: 1 1 300px; }
+.cm-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cm-zoom-group {
+  display: inline-flex;
+  border: 1px solid var(--line);
+}
+.cm-z-btn {
+  margin-top: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  padding: 5px 9px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+}
+.cm-z-btn:last-child { border-right: 0; }
+.cm-z-btn[aria-pressed="true"] {
+  color: var(--accent);
+  background: rgba(162, 59, 50, .08);
+}
+.cm-exp-btn, .cm-back-btn {
+  margin-top: 0;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.cm-layer-bar {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.cm-layer-btn {
+  font-size: 12.5px;
+}
+.cm-layer-btn[aria-pressed="false"] {
+  opacity: .45;
+  text-decoration: line-through;
+}
+
+.cm-board {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+  align-items: start;
+}
+
+.cm-stage {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 76vh;
+}
+.cm-canvas {
+  width: 100%;
+  min-width: 720px;
+  transition: width .2s ease;
+}
+.cm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- SVG 测绘图元样式 ---------- */
+.cm-frame-bg { fill: var(--card); transition: fill var(--t-theme) ease; }
+.cm-frame-outer { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: .82; }
+.cm-frame-inner { fill: none; stroke: var(--line); stroke-width: .9; }
+.cm-border-block { fill: var(--ink-2); opacity: .28; }
+.cm-grid-line { stroke: var(--line); stroke-width: .65; opacity: .48; }
+.cm-grid-tick { font-family: var(--f-mono); font-size: 9.5px; fill: var(--ink-2); letter-spacing: .12em; }
+
+.cm-pat-water-line { stroke: var(--cm-water-line); stroke-width: .6; opacity: .38; }
+.cm-pat-gray-line { stroke: var(--brass); stroke-width: .7; opacity: .35; }
+.cm-arrow-head { fill: var(--accent); }
+.cm-arrow-dump { fill: var(--brass); }
+
+.cm-contour { fill: none; stroke: var(--line); stroke-width: .9; stroke-dasharray: 3 3; opacity: .85; }
+.cm-water { fill: var(--cm-water); stroke: var(--cm-water-line); stroke-width: 1.3; transition: fill var(--t-theme) ease, stroke var(--t-theme) ease; }
+.cm-bathy { fill: none; stroke: var(--cm-water-line); stroke-width: .75; stroke-dasharray: 4 4; opacity: .62; }
+.cm-pier { fill: var(--card); stroke: var(--cm-water-line); stroke-width: 1.1; }
+.cm-water-label {
+  fill: var(--cm-water-line);
+  font-family: var(--f-serif);
+  font-size: 12px;
+  letter-spacing: .32em;
+  pointer-events: none;
+}
+.cm-water-label.is-big { font-size: 16px; letter-spacing: .42em; font-weight: 600; }
+.cm-water-label.is-sub { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .18em; }
+
+.cm-dist-group { cursor: pointer; }
+.cm-dist {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  transition: stroke .2s ease, stroke-width .2s ease;
+}
+.cm-dist.tone-tech { fill: var(--cm-zone-tech); }
+.cm-dist.tone-cbd { fill: var(--cm-zone-cbd); }
+.cm-dist.tone-old { fill: var(--cm-zone-old); }
+.cm-dist.tone-port { fill: var(--cm-zone-port); }
+.cm-dist.tone-hub { fill: var(--cm-zone-hub); }
+.cm-dist.tone-south { fill: var(--cm-zone-south); }
+.cm-dist-group:hover .cm-dist,
+.cm-dist-group.is-selected .cm-dist {
+  stroke: var(--brass);
+  stroke-width: 1.6;
+}
+.cm-dist-label {
+  fill: var(--ink-2);
+  font-family: var(--f-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  opacity: .84;
+  pointer-events: none;
+}
+.cm-dist-code {
+  fill: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: .12em;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.cm-hwy-casing { fill: none; stroke: var(--cm-road); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.cm-hwy-core { fill: none; stroke: var(--cm-road-core); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cm-rail { fill: none; stroke: var(--cm-rail); stroke-width: 1.5; stroke-dasharray: 6 5; opacity: .82; }
+.cm-station { fill: var(--card); stroke: var(--cm-rail); stroke-width: 1.4; }
+.cm-station-label {
+  fill: var(--ink-2);
+  font-size: 9px;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+.cm-bridge-box { fill: var(--card); stroke: var(--ink-2); stroke-width: .85; opacity: .92; }
+.cm-bridge-label { fill: var(--ink-2); font-family: var(--f-mono); font-size: 8.5px; pointer-events: none; }
+
+.cm-clickable { cursor: pointer; }
+.cm-clickable:focus { outline: none; }
+
+.cm-gray-ring { fill: none; stroke: var(--brass); stroke-width: 1.1; stroke-dasharray: 3 3; transition: stroke-width .2s ease; }
+.cm-gz:hover .cm-gray-ring, .cm-gz.is-selected .cm-gray-ring { stroke: var(--accent); stroke-width: 1.8; }
+.cm-gray-label {
+  fill: var(--brass);
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3px;
+}
+.cm-gray-sub {
+  fill: var(--ink-2);
+  font-size: 9.5px;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3px;
+}
+
+.cm-riv-path { fill: none; stroke: var(--accent); stroke-width: 1.65; stroke-dasharray: 6 4; opacity: .78; transition: stroke-width .2s ease, opacity .2s ease; }
+.cm-riv-path.is-dump { stroke: var(--brass); stroke-dasharray: 3 4; }
+.cm-riv-hit { fill: none; stroke: transparent; stroke-width: 14; }
+.cm-riv:hover .cm-riv-path, .cm-riv.is-selected .cm-riv-path { stroke-width: 2.5; opacity: 1; }
+.cm-riv-pill { fill: var(--card); stroke: var(--accent); stroke-width: .9; }
+.cm-riv-pill.is-dump { stroke: var(--brass); }
+.cm-riv-text { fill: var(--accent); font-size: 9.5px; font-weight: 600; pointer-events: none; }
+.cm-riv-text.is-dump { fill: var(--brass); }
+
+.cm-lm-shape { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; transition: transform .2s ease, stroke .2s ease; }
+.cm-lm-shape.kind-intel { stroke: var(--brass); fill: rgba(194, 155, 86, .2); }
+.cm-lm-core-intel { fill: var(--brass); }
+.cm-lm-shape.kind-case { stroke: var(--accent); }
+.cm-lm:hover .cm-lm-shape, .cm-lm.is-selected .cm-lm-shape { stroke: var(--accent); stroke-width: 2; }
+.cm-lm-label {
+  fill: var(--ink);
+  font-size: 10.5px;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.cm-lm-label.is-muted { fill: var(--ink-2); }
+
+.cm-hq-halo { fill: var(--brass); fill-opacity: .12; stroke: var(--brass); stroke-width: 1; stroke-dasharray: 2 2; }
+.cm-hq-halo.is-primary { fill: var(--accent); fill-opacity: .14; stroke: var(--accent); }
+.cm-hq-cross { stroke: var(--ink-2); stroke-width: .8; opacity: .6; }
+.cm-hq-dot { fill: var(--card); stroke: var(--brass); stroke-width: 2.2; }
+.cm-hq-dot.is-primary { fill: var(--accent); stroke: var(--card); stroke-width: 2.2; }
+.cm-hq-tag { fill: var(--card); stroke: var(--brass); stroke-width: 1.1; transition: stroke .2s ease, stroke-width .2s ease; }
+.cm-hq-tag.is-primary { stroke: var(--accent); stroke-width: 1.4; }
+.cm-hq:hover .cm-hq-tag, .cm-hq.is-selected .cm-hq-tag { stroke: var(--accent); stroke-width: 2; }
+.cm-hq-code { fill: var(--ink); font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; }
+.cm-hq-sub { fill: var(--ink-2); font-size: 9.5px; }
+
+.cm-cartouche { fill: var(--card); stroke: var(--ink); stroke-width: 1; opacity: .94; }
+.cm-cart-title { fill: var(--ink); font-family: var(--f-serif); font-size: 14px; font-weight: 700; letter-spacing: .12em; }
+.cm-cart-sub { fill: var(--ink-2); font-family: var(--f-mono); font-size: 9px; letter-spacing: .1em; }
+.cm-compass-line { stroke: var(--ink-2); stroke-width: .9; fill: none; }
+.cm-compass-n { fill: var(--accent); }
+.cm-compass-text { fill: var(--ink-2); font-family: var(--f-mono); font-size: 9.5px; font-weight: 700; }
+.cm-scale-dark { fill: var(--ink); }
+.cm-scale-light { fill: var(--card); stroke: var(--ink); stroke-width: .8; }
+.cm-stamp-box { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.cm-stamp-text { fill: var(--accent); font-family: var(--f-serif); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+
+/* ---------- 右侧测绘详档卡 ---------- */
+.cm-inspector {
+  position: sticky;
+  top: 86px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-width: 0;
+}
+.cm-ins-empty { margin-top: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+.cm-ins-top {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cm-ins-title {
+  margin-top: 8px;
+  font-family: var(--f-serif);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cm-ins-en {
+  margin-top: 3px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+.cm-ins-dl {
+  margin-top: 14px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px 10px;
+  font-size: 12.5px;
+}
+.cm-ins-acts {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cm-ins-btn {
+  margin-top: 0;
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.cm-quick-list {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.cm-quick-title {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.cm-quick-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.cm-q-btn {
+  margin-top: 0;
+  padding: 5px 8px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.cm-q-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .08);
+}
+.cm-q-btn.is-primary {
+  border-color: var(--brass);
+}
+
+.cm-footnote {
+  margin-top: 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+/* 架构区新增：四司互嫌矩阵 & 外部势力区 */
+.org-open-map-btn { margin-top: 0; padding: 7px 14px; font-size: 12.5px; border-color: var(--accent); color: var(--accent); }
+.org-dept-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.org-dept-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.org-dept-en { margin-top: 2px; font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-2); }
+.org-dept-contact { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); line-height: 1.65; }
+.org-rivalry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.org-rivalry-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  background: var(--bg);
+}
+.org-rivalry-card.is-sy04 { border-left-color: var(--accent); }
+.org-rivalry-pair { font-family: var(--f-serif); font-size: 14px; color: var(--ink); }
+.org-rivalry-tag { display: inline-block; margin-top: 4px; font-family: var(--f-mono); font-size: 10.5px; color: var(--accent); }
+.org-rivalry-desc { margin-top: 6px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+
+@media (max-width: 1020px) {
+  .cm-board { grid-template-columns: minmax(0, 1fr); }
+  .cm-inspector { position: static; }
+}
+@media (max-width: 900px) {
+  .org-dept-grid--four, .org-rivalry-grid { grid-template-columns: minmax(0, 1fr); }
+  .cm-stage { max-height: 62vh; }
+}

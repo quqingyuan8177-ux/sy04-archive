@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720">
+  <defs>
+    <pattern id="cmPatWater" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="14" stroke="#7B98A8" stroke-width="0.6" opacity="0.38"/></pattern>
+    <pattern id="cmPatGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#9A7638" stroke-width="0.7" opacity="0.38"/></pattern>
+    <marker id="cmArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#A23B32"/></marker>
+    <marker id="cmArrowDump" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9A7638"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="720" fill="#FAF8F2"/>
+  <rect x="10" y="10" width="1100" height="700" fill="none" stroke="#1E2022" stroke-width="1.6" opacity="0.85"/>
+  <rect x="34" y="34" width="1052" height="652" fill="none" stroke="#CFC7B8" stroke-width="0.9"/>
+  <text x="99.8" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">A</text>
+  <text x="99.8" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">A</text>
+  <rect x="34.0" y="30" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <rect x="34.0" y="686" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <line x1="165.5" y1="34" x2="165.5" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="231.2" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">B</text>
+  <text x="231.2" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">B</text>
+  <line x1="297.0" y1="34" x2="297.0" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="362.8" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">C</text>
+  <text x="362.8" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">C</text>
+  <rect x="297.0" y="30" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <rect x="297.0" y="686" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <line x1="428.5" y1="34" x2="428.5" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="494.2" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">D</text>
+  <text x="494.2" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">D</text>
+  <line x1="560.0" y1="34" x2="560.0" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="625.8" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">E</text>
+  <text x="625.8" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">E</text>
+  <rect x="560.0" y="30" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <rect x="560.0" y="686" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <line x1="691.5" y1="34" x2="691.5" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="757.2" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">F</text>
+  <text x="757.2" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">F</text>
+  <line x1="823.0" y1="34" x2="823.0" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="888.8" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">G</text>
+  <text x="888.8" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">G</text>
+  <rect x="823.0" y="30" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <rect x="823.0" y="686" width="131.5" height="4" fill="#666158" opacity="0.28"/>
+  <line x1="954.5" y1="34" x2="954.5" y2="686" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="1020.2" y="25" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">H</text>
+  <text x="1020.2" y="705" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">H</text>
+  <text x="22" y="91.3" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">1</text>
+  <text x="1098" y="91.3" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">1</text>
+  <line x1="34" y1="142.7" x2="1086" y2="142.7" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="22" y="200.0" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">2</text>
+  <text x="1098" y="200.0" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">2</text>
+  <rect x="30" y="142.7" width="4" height="108.7" fill="#666158" opacity="0.28"/>
+  <rect x="1086" y="142.7" width="4" height="108.7" fill="#666158" opacity="0.28"/>
+  <line x1="34" y1="251.3" x2="1086" y2="251.3" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="22" y="308.7" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">3</text>
+  <text x="1098" y="308.7" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">3</text>
+  <line x1="34" y1="360.0" x2="1086" y2="360.0" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="22" y="417.3" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">4</text>
+  <text x="1098" y="417.3" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">4</text>
+  <rect x="30" y="360.0" width="4" height="108.7" fill="#666158" opacity="0.28"/>
+  <rect x="1086" y="360.0" width="4" height="108.7" fill="#666158" opacity="0.28"/>
+  <line x1="34" y1="468.7" x2="1086" y2="468.7" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="22" y="526.0" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">5</text>
+  <text x="1098" y="526.0" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">5</text>
+  <line x1="34" y1="577.3" x2="1086" y2="577.3" stroke="#CFC7B8" stroke-width="0.65" opacity="0.48"/>
+  <text x="22" y="634.7" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">6</text>
+  <text x="1098" y="634.7" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5">6</text>
+  <rect x="30" y="577.3" width="4" height="108.7" fill="#666158" opacity="0.28"/>
+  <rect x="1086" y="577.3" width="4" height="108.7" fill="#666158" opacity="0.28"/>
+  <path d="M 34 188 Q 76 178 104 148 T 160 104" fill="none" stroke="#CFC7B8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85"/>
+  <path d="M 34 162 Q 66 154 90 130 T 136 104" fill="none" stroke="#CFC7B8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85"/>
+  <path d="M 34 136 Q 56 128 74 114" fill="none" stroke="#CFC7B8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85"/>
+  <text x="46" y="120" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" opacity="0.72">西山余脉 142m</text>
+  <path d="M 484 34 C 492 108, 506 182, 536 242 C 566 300, 654 318, 744 356 C 836 394, 892 430, 962 448 L 1086 462 L 1086 686 L 716 686 C 746 636, 774 592, 784 544 C 794 494, 748 434, 664 392 C 580 350, 512 316, 474 254 C 440 194, 434 118, 428 34 Z" fill="#DFEAEF" stroke="#7B98A8" stroke-width="1.3"/>
+  <path d="M 484 34 C 492 108, 506 182, 536 242 C 566 300, 654 318, 744 356 C 836 394, 892 430, 962 448 L 1086 462 L 1086 686 L 716 686 C 746 636, 774 592, 784 544 C 794 494, 748 434, 664 392 C 580 350, 512 316, 474 254 C 440 194, 434 118, 428 34 Z" fill="url(#cmPatWater)" opacity="0.45"/>
+  <path d="M 34 616 C 122 620, 224 630, 318 650 C 368 660, 402 674, 432 686 L 34 686 Z" fill="#DFEAEF" stroke="#7B98A8" stroke-width="1.3"/>
+  <path d="M 34 616 C 122 620, 224 630, 318 650 C 368 660, 402 674, 432 686 L 34 686 Z" fill="url(#cmPatWater)" opacity="0.4"/>
+  <path d="M 778 686 C 818 628, 852 562, 868 518 C 884 472, 962 490, 1086 510" fill="none" stroke="#7B98A8" stroke-width="0.75" stroke-dasharray="4 4" opacity="0.62"/>
+  <path d="M 858 686 C 896 636, 928 582, 962 555 C 998 528, 1044 538, 1086 552" fill="none" stroke="#7B98A8" stroke-width="0.75" stroke-dasharray="4 4" opacity="0.62"/>
+  <path d="M 946 686 C 984 642, 1026 606, 1086 596" fill="none" stroke="#7B98A8" stroke-width="0.75" stroke-dasharray="4 4" opacity="0.62"/>
+  <path d="M 95 619 L 95 646 L 128 646 L 128 621" fill="#FAF8F2" stroke="#7B98A8" stroke-width="1.1"/>
+  <path d="M 155 624 L 155 652 L 188 652 L 188 627" fill="#FAF8F2" stroke="#7B98A8" stroke-width="1.1"/>
+  <path d="M 218 630 L 218 658 L 252 658 L 252 634" fill="#FAF8F2" stroke="#7B98A8" stroke-width="1.1"/>
+  <text x="472" y="150" text-anchor="middle" fill="#7B98A8" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12" letter-spacing="4" transform="rotate(74 472 150)">汐 江  XI RIVER</text>
+  <text x="942" y="552" text-anchor="middle" fill="#7B98A8" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="16" letter-spacing="6" font-weight="600">静 港 湾</text>
+  <text x="942" y="572" text-anchor="middle" fill="#7B98A8" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5" letter-spacing="2">JINGGANG BAY</text>
+  <text x="174" y="673" text-anchor="middle" fill="#7B98A8" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5" letter-spacing="2">临港货运航道 · 1–3 号泊位</text>
+  <polygon points="176,108 424,108 438,274 176,274" fill="rgba(63, 88, 112, 0.065)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="368" y="128" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">高新西区</text>
+  <text x="368" y="141" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">ZONE-02 // 904207</text>
+  <polygon points="524,62 992,62 1032,334 748,328 552,248" fill="rgba(154, 118, 56, 0.07)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="756" y="86" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">滨江 CBD</text>
+  <text x="756" y="99" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">ZONE-03 // 904319</text>
+  <polygon points="374,308 614,328 738,440 688,518 388,504" fill="rgba(162, 59, 50, 0.065)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="526" y="332" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">静港老城区</text>
+  <text x="526" y="345" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">ZONE-04 // 904044</text>
+  <polygon points="56,492 364,492 378,610 56,598" fill="rgba(93, 107, 79, 0.075)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="118" y="514" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">临港工业区</text>
+  <text x="118" y="527" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">ZONE-01 // 904108</text>
+  <polygon points="58,318 298,318 302,466 58,466" fill="rgba(154, 118, 56, 0.045)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="112" y="342" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">城西立交</text>
+  <text x="112" y="355" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">NODE-W3</text>
+  <polygon points="402,526 688,536 702,670 408,670" fill="rgba(109, 80, 112, 0.06)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="618" y="556" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">城南旧货区</text>
+  <text x="618" y="569" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">NODE-S7</text>
+  <path d="M 185 104 L 178 245 Q 174 340 164 415 L 158 595" fill="none" stroke="#C8BFAF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 185 104 L 178 245 Q 174 340 164 415 L 158 595" fill="none" stroke="#FAF8F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 164 415 L 408 408 Q 520 406 602 396 L 758 292 L 965 182 L 1086 156" fill="none" stroke="#C8BFAF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 164 415 L 408 408 Q 520 406 602 396 L 758 292 L 965 182 L 1086 156" fill="none" stroke="#FAF8F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 178 212 L 456 206 L 568 202 L 845 186 L 1086 186" fill="none" stroke="#C8BFAF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 178 212 L 456 206 L 568 202 L 845 186 L 1086 186" fill="none" stroke="#FAF8F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 158 536 L 368 530 L 562 548 L 692 612 L 732 686" fill="none" stroke="#C8BFAF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 158 536 L 368 530 L 562 548 L 692 612 L 732 686" fill="none" stroke="#FAF8F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 418 408 L 430 542 L 450 686" fill="none" stroke="#C8BFAF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 418 408 L 430 542 L 450 686" fill="none" stroke="#FAF8F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 85 376 L 176 376 L 346 416 L 558 468 L 664 338 L 832 218 L 992 126" fill="none" stroke="#536D84" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.84"/>
+  <circle cx="176" cy="376" r="3.2" fill="#FAF8F2" stroke="#536D84" stroke-width="1.4"/>
+  <text x="176" y="369" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">城西立交站</text>
+  <circle cx="346" cy="416" r="3.2" fill="#FAF8F2" stroke="#536D84" stroke-width="1.4"/>
+  <text x="346" y="409" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">康居北站</text>
+  <circle cx="558" cy="468" r="3.2" fill="#FAF8F2" stroke="#536D84" stroke-width="1.4"/>
+  <text x="558" y="461" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">东纬旧街站</text>
+  <circle cx="832" cy="218" r="3.2" fill="#FAF8F2" stroke="#536D84" stroke-width="1.4"/>
+  <text x="832" y="211" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">镜湖广场站</text>
+  <path d="M 318 110 L 318 246 L 346 416 L 266 526 L 210 572" fill="none" stroke="#536D84" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.84"/>
+  <circle cx="318" cy="246" r="3.2" fill="#FAF8F2" stroke="#536D84" stroke-width="1.4"/>
+  <text x="318" y="239" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">纬七园站</text>
+  <circle cx="266" cy="526" r="3.2" fill="#FAF8F2" stroke="#536D84" stroke-width="1.4"/>
+  <text x="266" y="519" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">铁西站</text>
+  <rect x="467.0" y="198" width="50" height="15" rx="1" fill="#FAF8F2" stroke="#666158" stroke-width="0.85" opacity="0.94"/>
+  <text x="492" y="209" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5">镜湖隧道</text>
+  <rect x="627.0" y="348" width="50" height="15" rx="1" fill="#FAF8F2" stroke="#666158" stroke-width="0.85" opacity="0.94"/>
+  <text x="652" y="359" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5">东纬大桥</text>
+  <rect x="346.0" y="522" width="60" height="15" rx="1" fill="#FAF8F2" stroke="#666158" stroke-width="0.85" opacity="0.94"/>
+  <text x="376" y="533" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5">铁西跨江桥</text>
+  <circle cx="344" cy="590" r="28" fill="url(#cmPatGray)"/>
+  <circle cx="344" cy="590" r="28" fill="none" stroke="#9A7638" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <text x="344" y="588" text-anchor="middle" fill="#9A7638" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" font-weight="600" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">EXT-ZONE // A</text>
+  <text x="344" y="601" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">临港旧货黑市灰区</text>
+  <circle cx="110" cy="238" r="28" fill="url(#cmPatGray)"/>
+  <circle cx="110" cy="238" r="28" fill="none" stroke="#9A7638" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <text x="110" y="236" text-anchor="middle" fill="#9A7638" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" font-weight="600" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">EXT-ZONE // B</text>
+  <text x="110" y="249" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">纬七外包与暗网灰区</text>
+  <circle cx="948" cy="262" r="32" fill="url(#cmPatGray)"/>
+  <circle cx="948" cy="262" r="32" fill="none" stroke="#9A7638" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <text x="948" y="260" text-anchor="middle" fill="#9A7638" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" font-weight="600" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">EXT-ZONE // C</text>
+  <text x="948" y="273" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">滨江竞品与资本暗线灰区</text>
+  <circle cx="452" cy="478" r="24" fill="url(#cmPatGray)"/>
+  <circle cx="452" cy="478" r="24" fill="none" stroke="#9A7638" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <text x="452" y="476" text-anchor="middle" fill="#9A7638" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" font-weight="600" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">EXT-ZONE // D</text>
+  <text x="452" y="489" text-anchor="middle" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5" stroke="#FAF8F2" stroke-width="3" paint-order="stroke">安序旧厦同楼未知租户</text>
+  <g transform="translate(176 418)">
+    <polygon points="0,-9 8,0 0,9 -8,0" fill="#9A7638" fill-opacity="0.2" stroke="#9A7638" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="2.5" fill="#9A7638"/>
+    <text x="12" y="14" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">城西立交三号桥洞</text>
+  </g>
+  <g transform="translate(418 374)">
+    <polygon points="0,-8 7,5 -7,5" fill="#FAF8F2" stroke="#A23B32" stroke-width="1.4"/>
+    <text x="-12" y="-6" text-anchor="end" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">康居小区 3 栋（无电梯）</text>
+  </g>
+  <g transform="translate(664 248)">
+    <rect x="-5.5" y="-5.5" width="11" height="11" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
+    <text x="12" y="4" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">正衡律师事务所</text>
+  </g>
+  <g transform="translate(636 472)">
+    <circle cx="0" cy="0" r="5.5" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
+    <text x="12" y="4" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">东纬街角清吧</text>
+  </g>
+  <g transform="translate(548 634)">
+    <polygon points="0,-8 7,5 -7,5" fill="#FAF8F2" stroke="#A23B32" stroke-width="1.4"/>
+    <text x="12" y="4" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">城南旧货街 B1-07</text>
+  </g>
+  <g transform="translate(236 146)">
+    <circle cx="0" cy="0" r="5.5" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
+    <text x="-12" y="4" text-anchor="end" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">城北老街网吧带</text>
+  </g>
+  <g transform="translate(318 474)">
+    <polygon points="0,-7 6.5,5 -6.5,5" fill="#FAF8F2" stroke="#A23B32" stroke-width="1.4"/>
+    <text x="-12" y="4" text-anchor="end" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">便利蜂（24h 便利店）</text>
+  </g>
+  <g transform="translate(438 598)">
+    <circle cx="0" cy="0" r="5.5" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
+    <text x="12" y="4" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">市体育馆南门驿站</text>
+  </g>
+  <g transform="translate(108 566)">
+    <circle cx="0" cy="0" r="14" fill="#9A7638" fill-opacity="0.13" stroke="#9A7638" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="-11" y1="0" x2="11" y2="0" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="-11" x2="0" y2="11" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <circle cx="0" cy="0" r="6" fill="#FAF8F2" stroke="#9A7638" stroke-width="2.2"/>
+    <rect x="22" y="-16" width="136" height="34" rx="2" fill="#FAF8F2" stroke="#9A7638" stroke-width="1.1"/>
+    <text x="30" y="-3" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">PGCL · 临港工业区</text>
+    <text x="30" y="11" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5">磐固旧物与仓储物流</text>
+  </g>
+  <g transform="translate(248 196)">
+    <circle cx="0" cy="0" r="14" fill="#9A7638" fill-opacity="0.13" stroke="#9A7638" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="-11" y1="0" x2="11" y2="0" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="-11" x2="0" y2="11" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <circle cx="0" cy="0" r="6" fill="#FAF8F2" stroke="#9A7638" stroke-width="2.2"/>
+    <rect x="22" y="-24" width="136" height="34" rx="2" fill="#FAF8F2" stroke="#9A7638" stroke-width="1.1"/>
+    <text x="30" y="-11" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">GMDT · 高新西区软件园</text>
+    <text x="30" y="3" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5">灰镜数据灾备与运维</text>
+  </g>
+  <g transform="translate(794 164)">
+    <circle cx="0" cy="0" r="14" fill="#9A7638" fill-opacity="0.13" stroke="#9A7638" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="-11" y1="0" x2="11" y2="0" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="-11" x2="0" y2="11" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <circle cx="0" cy="0" r="6" fill="#FAF8F2" stroke="#9A7638" stroke-width="2.2"/>
+    <rect x="22" y="-20" width="138" height="34" rx="2" fill="#FAF8F2" stroke="#9A7638" stroke-width="1.1"/>
+    <text x="30" y="-7" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">HDRA · 滨江商务区 CBD</text>
+    <text x="30" y="7" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5">衡度风控与合规事务所</text>
+  </g>
+  <g transform="translate(526 412)">
+    <circle cx="0" cy="0" r="18" fill="#A23B32" fill-opacity="0.13" stroke="#A23B32" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="-11" y1="0" x2="11" y2="0" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <line x1="0" y1="-11" x2="0" y2="11" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
+    <circle cx="0" cy="0" r="7.5" fill="#A23B32" stroke="#FAF8F2" stroke-width="2.2"/>
+    <rect x="24" y="-16" width="168" height="34" rx="2" fill="#FAF8F2" stroke="#A23B32" stroke-width="1.4"/>
+    <text x="32" y="-3" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">AXCS · 静港老城区（商住混用旧楼）</text>
+    <text x="32" y="11" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5">安序综合托管服务</text>
+  </g>
+  <rect x="46" y="46" width="296" height="54" rx="1" fill="#FAF8F2" stroke="#1E2022" stroke-width="1" opacity="0.95"/>
+  <line x1="52" y1="52" x2="336" y2="52" stroke="#CFC7B8" stroke-width="0.9"/>
+  <text x="58" y="72" fill="#1E2022" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="14" font-weight="700" letter-spacing="2">汐川市行政区划与合作网点图</text>
+  <text x="58" y="89" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9" letter-spacing="1">XICHUAN MUNICIPAL SURVEY // 0904</text>
+  <circle cx="1042" cy="84" r="24" fill="none" stroke="#666158" stroke-width="0.9"/>
+  <circle cx="1042" cy="84" r="19" fill="none" stroke="#666158" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <polygon points="1042,62 1047,84 1042,80 1037,84" fill="#A23B32"/>
+  <polygon points="1042,106 1046,84 1042,88 1038,84" fill="none" stroke="#666158" stroke-width="0.9"/>
+  <line x1="1024" y1="84" x2="1060" y2="84" stroke="#666158" stroke-width="0.9"/>
+  <text x="1042" y="57" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9.5" font-weight="700">N</text>
+  <rect x="846" y="628" width="226" height="48" rx="1" fill="#FAF8F2" stroke="#1E2022" stroke-width="1" opacity="0.95"/>
+  <text x="858" y="643" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9">比例尺 1 : 50,000</text>
+  <rect x="858" y="651" width="32" height="5" fill="#1E2022"/>
+  <rect x="890" y="651" width="32" height="5" fill="#FAF8F2" stroke="#1E2022" stroke-width="0.8"/>
+  <rect x="922" y="651" width="48" height="5" fill="#1E2022"/>
+  <text x="858" y="668" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9">0</text>
+  <text x="890" y="668" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9">2</text>
+  <text x="922" y="668" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9">5</text>
+  <text x="970" y="668" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="9">10 km</text>
+  <g transform="translate(1026 652) rotate(-7)">
+    <rect x="-34" y="-14" width="68" height="24" rx="1" fill="none" stroke="#A23B32" stroke-width="1.5"/>
+    <text x="0" y="2" text-anchor="middle" fill="#A23B32" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="11" font-weight="700" letter-spacing="2">常规测绘</text>
+  </g>
+</svg>

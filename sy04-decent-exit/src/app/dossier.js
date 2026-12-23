@@ -29,7 +29,7 @@
   }
   function haystack(c) {
     var parts = [];
-    collectText(parts, [c.id, c.name, c.nameNote, c.roleTag, c.coverIdentity, c.adjustNote, c.heightBody, c.appearance, c.outfit, c.alias, c.lifeTags, c.speech, c.darkQuotes]);
+    collectText(parts, [c.id, c.name, c.nameNote, c.roleTag, c.coverIdentity, c.personalStance, c.adjustNote, c.heightBody, c.appearance, c.outfit, c.alias, c.lifeTags, c.speech, c.darkQuotes]);
     var t = c.tiers || {};
     collectText(parts, t.lv1);
     if (state.clearance >= 2) collectText(parts, t.lv2);
@@ -352,6 +352,26 @@
       defRow(cdl, L.coverPitch, c.coverIdentity.pitch, c);
       cov.appendChild(cdl);
       box.appendChild(cov);
+    }
+
+    /* ---- 个人本位立场与中立属性 ---- */
+    if (c.personalStance) {
+      var st = c.personalStance;
+      var stCard = el('section', 'cover-card stance-card');
+      var stHead = el('div', 'stance-head');
+      stHead.appendChild(el('h3', 'sec-title stance-title', L.stanceTitle || '个人立场与中立属性'));
+      if (st.neutralityTag) stHead.appendChild(el('span', 'tl-badge stance-badge', st.neutralityTag));
+      stCard.appendChild(stHead);
+      var sdl = el('dl', 'def-dl cover-dl');
+      defRow(sdl, L.stanceAlignment || '个人立场', st.alignment, c);
+      defRow(sdl, L.stanceNeutrality || '中立判断', st.neutrality, c);
+      defRow(sdl, L.stanceCoreValues || '最在乎', st.coreValues, c);
+      defRow(sdl, L.stanceInterestHook || '利益切入点', st.interestHook, c);
+      defRow(sdl, L.stanceBoundary || '底线与雷区', st.boundary, c);
+      defRow(sdl, L.stanceReaction || '遇事反应', st.reaction, c);
+      defRow(sdl, L.stanceRoutingNote || '落位裁定', st.routingNote, c);
+      stCard.appendChild(sdl);
+      box.appendChild(stCard);
     }
 
     /* ---- 基本资料 + 五维图 ---- */
