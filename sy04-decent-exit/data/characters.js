@@ -77,7 +77,7 @@ window.CHARACTERS = [
         ],
         hrNote: [
           "外勤需提前两小时报备。",
-          "本月申请报销 11 个一次性打火机（已被 FIN-00 宋财务退回）。",
+          "本月申请报销 11 个一次性打火机（已被滨江 SY-03 衡度内审退回）。",
           "备忘：已通过日语 N2，遇境外旧档可优先派送。"
         ]
       },
@@ -621,7 +621,7 @@ window.CHARACTERS = [
       sampleLines: [
         "你已经没机会了，年纪太大了——我从小就练，练了好几年。",
         "当年考试题我都能起卦算出来，区区一个 G 级工单算什么。",
-        "打火机别报，报了也退，你命里缺火不代表财务给你报打火机。",
+        "打火机别报，报了也退，你命里缺火不代表衡度三部给你报打火机。",
         "这单我去桥洞起了一卦，今日宜静默、忌上热搜，弄体面点。"
       ]
     },
@@ -674,36 +674,36 @@ window.CHARACTERS = [
   },
 
   {
-    id: "DEPT-FIN",
+    id: "DEPT-SY01",
     group: "other_dept",
     playable: false,
-    name: "宋宁 [扩展示例]",
+    name: "待填人设 [SY-01 开放槽位]",
     tentative: true,
-    alias: ["宋财务"],
-    roleTag: "FIN-00 财务内审与封口津贴审核员",
+    alias: ["SY-01 磐固槽位", "临港一部"],
+    roleTag: "SY-01 第一现场封存组（开放人设槽位 · 待填入现实朋友）",
     coverIdentity: {
-      deptFake: "AXCS 安序托管 · 财务内审与报销审批处",
-      titleFake: "高级财务内审主管",
-      cardLine: "“无法界定「11 个一次性打火机」是否属合理消耗品，驳回。”",
-      pitch: "面对外界审计与税务，是个能把一切灰区封口费做成合法咨询费的冷血表格机器。"
+      deptFake: "磐固旧物与仓储物流有限公司（PGCL · PanGu Custody & Logistics）",
+      titleFake: "现场封存与重物清运负责人（岗位待认领）",
+      cardLine: "“临港铁西货场路 108 号三号库，搬不动的大件找我们——别把带烟味的纸箱往库里扔。”",
+      pitch: "对外注册在临港工业区的独立仓储清运公司，与东纬旧街 AXCS 表面无隶属关系；适合放入现实中动手能力强、脾气直、秋名山司机或囤积癖神人朋友。"
     },
-    heightBody: null,
-    appearance: "待定（可自由改写或替换为现实原型）。",
-    outfit: null,
+    heightBody: "待定（填入现实朋友人设后覆盖）",
+    appearance: "待定（开放槽位，尚未锁定具体人物）。",
+    outfit: "待定。",
     stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
     lifeTags: null,
     metrics: null,
-    speech: { style: "公文表格腔，擅长用标红批注折磨外勤。", catchphrases: ["重填", "退回", "缺原始小票"], sampleLines: [] },
-    darkQuotes: ["鬼压床不算工伤，打火机批量采购不算办公耗材。"],
+    speech: { style: "待补（建议：干脆利落、嫌二部码农手无缚鸡之力、嫌三部西装怪装腔作势）。", catchphrases: ["物理消磁", "别挡货梯", "自己来签收"], sampleLines: [] },
+    darkQuotes: ["嫌 D 级硬盘一直嗡嗡响？一铁锤下去比写脚本消磁快多了。"],
     trpg: {
-      position: "DEPT 兄弟部门 NPC（G-14 关键角色）",
-      passive: "【发票裁决】掌控队伍的报销额度与灰区经费审批。",
-      flaw: "只认单据不认鬼话，遇异常先问“损坏公物谁赔”。",
-      secretTask: "可选扩展：为何安序对「社会静默率」拨款极其大方，却死卡打火机与心理安抚费？"
+      position: "DEPT 兄弟部门 NPC 槽位（SY-01 磐固仓储 · 临港工业区）",
+      passive: "【重物与铅封支援】可提供面包车、撬棍、重型铅封箱与临港三号库暂存权限。",
+      flaw: "【厌烦文牍】极度讨厌三部来挑铅封角度，也烦二部通宵喊人跨半城搬报废服务器。",
+      secretTask: "开放扩展：等待填入现实朋友人设，并与临港地下旧货黑市 / 外部清运车队挂钩。"
     },
     tiers: {
-      lv1: { summary: "扩展示例角色：示范「兄弟部门」分组写法，可随时改名、替换或删除。", hrNote: ["常年卡死狼的打火机报销与心理安抚费。"] },
-      lv2: null,
+      lv1: { summary: "SY-01 磐固仓储开放槽位：驻地汐川市临港开发区铁西货场路 108 号（904108 / 0904-5550-0108）。后续可直接替换为现实朋友人设，不写死固定角色。", hrNote: ["常年与高新 SY-02、滨江 SY-03 互相嫌弃；可接受狼递烟换车。"] },
+      lv2: { redacted: true, note: "曾因嫌三部视察时挑剔铅封贴歪，次日早高峰把渗黑水的异常老冰箱直接拉去衡度中心地库卸货口请三部签收。" },
       lv3: { unfiled: true }
     },
     easterEgg: null,
@@ -711,36 +711,73 @@ window.CHARACTERS = [
   },
 
   {
-    id: "DEPT-IT",
+    id: "DEPT-SY02",
     group: "other_dept",
     playable: false,
-    name: "周工 [扩展示例]",
+    name: "待填人设 [SY-02 开放槽位]",
     tentative: true,
-    alias: ["B2 周工"],
-    roleTag: "IT-02 企业灾备与镜像清洗工程师",
+    alias: ["SY-02 灰镜槽位", "高新二部"],
+    roleTag: "SY-02 第二信息清洗组（原机房与舆情岗 · 待填入现实朋友）",
     coverIdentity: {
-      deptFake: "AXCS 安序托管 · 企业灾备与数字化运维组（B2 机房）",
-      titleFake: "高级系统运维工程师",
-      cardLine: "“别再把带异常缓存的硬盘直接往我内网里插了。”",
-      pitch: "对外自称帮客户做“老旧系统迁移与数据恢复”，常年在地下室机房顶着黑眼圈加班。"
+      deptFake: "灰镜数据灾备与运维有限公司（GMDT · GreyMirror Data & Tech）",
+      titleFake: "数字遗骸清洗与舆情静默工程师（岗位待认领）",
+      cardLine: "“高新西区纬七软件园 C 栋 B2–2F；别把带异常缓存的硬盘直接往内网插。”",
+      pitch: "对外注册在高新软件园的独立灾备运维公司，吸纳原机房与舆情静默职能；适合放入现实中熬夜阴间作息、社恐毒舌技术宅或冲浪百科神人朋友。"
     },
-    heightBody: null,
-    appearance: "待定（可自由改写或替换）。",
-    outfit: null,
+    heightBody: "待定（填入现实朋友人设后覆盖）",
+    appearance: "待定（开放槽位，尚未锁定具体人物）。",
+    outfit: "待定。",
     stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
     lifeTags: null,
     metrics: null,
-    speech: { style: "烦躁但靠谱的机房吐槽流。", catchphrases: ["重启试过没", "别格式化", "镜像发我"], sampleLines: [] },
-    darkQuotes: ["听说地狱 Wi-Fi 最快，估计全是像我一样被叫来修缓存的。"],
+    speech: { style: "待补（建议：烦躁但靠谱的机房吐槽流，表面顺从三部、背地卡死 19F 网络）。", catchphrases: ["重启试过没", "别格式化", "镜像发我", "网络波动"], sampleLines: [] },
+    darkQuotes: ["听说地狱 Wi-Fi 最快，估计全是像我们一样通宵帮人修缓存压热搜的。"],
     trpg: {
-      position: "DEPT 兄弟部门 NPC（D 级案件技术外援）",
-      passive: "【EXIF 取证】可协助 PL 解析异常照片、删不掉的外卖单与老旧日志。",
-      flaw: "极度怕现场人员违背手册第 39 条直接格式化硬盘。",
-      secretTask: "可选扩展：机房里似乎还存着半年前未清空的旧镜像。"
+      position: "DEPT 兄弟部门 NPC 槽位（SY-02 灰镜数据 · 高新西区 · D 级技术外援）",
+      passive: "【EXIF 取证与热搜压盖】可协助解析异常照片、删不掉的外卖幽灵单、老旧日志与挽回社会静默率。",
+      flaw: "【厌烦物理莽夫与空调甲方】恨一部乱砸硬盘，更恨三部用三家比价卡死夜宵和服务器扩容报销。",
+      secretTask: "开放扩展：等待填入现实朋友人设；地下机房似乎还存着半年前未清空的旧镜像。"
     },
     tiers: {
-      lv1: { summary: "扩展示例角色：专门在 D 级数字遗骸事件里跟 SY-04 互甩锅。", hrNote: ["联络前先确认 B2 机房是否停电。"] },
-      lv2: null,
+      lv1: { summary: "SY-02 灰镜数据开放槽位：驻地汐川市高新西区纬七软件园 C 栋 B2–2F（904207 / 0904-5550-0207）。统筹原机房与舆情清洗职责，后续直接替换为现实朋友人设。", hrNote: ["触发手册第 39 条时第一时间截图传本部门。"] },
+      lv2: { redacted: true, note: "每当三部驳回服务器预算，衡度中心 19F 的现磨咖啡机和演示投影总会在大甲方到场前十分钟出现精准网络波动。" },
+      lv3: { unfiled: true }
+    },
+    easterEgg: null,
+    easterEggData: null
+  },
+
+  {
+    id: "DEPT-SY03",
+    group: "other_dept",
+    playable: false,
+    name: "待填人设 [SY-03 开放槽位]",
+    tentative: true,
+    alias: ["SY-03 衡度槽位", "滨江三部"],
+    roleTag: "SY-03 第三契约审计组（原财务内审与风控岗 · 待填入现实朋友）",
+    coverIdentity: {
+      deptFake: "衡度风控与合规事务所有限公司（HDRA · HengDu Risk & Audit）",
+      titleFake: "商事风控与内审合规主管（岗位待认领）",
+      cardLine: "“滨江镜湖大道 88 号衡度中心 19F；无法界定 11 个打火机属合理消耗品，驳回。”",
+      pitch: "对外注册在滨江 CBD 的高端商事风控顾问公司，吸纳全处财务卡报销、封口协议签发与心理评估职能；适合放入现实中精致装逼怪、铁公鸡抠门大师或死抠字眼杠精朋友。"
+    },
+    heightBody: "待定（填入现实朋友人设后覆盖）",
+    appearance: "待定（开放槽位，尚未锁定具体人物）。",
+    outfit: "待定。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
+    lifeTags: null,
+    metrics: null,
+    speech: { style: "待补（建议：公文表格腔 + CBD 精英架子，擅长拿红字批注与三家比价折磨另外三部）。", catchphrases: ["重填", "退回", "缺三家比价", "按流程走"], sampleLines: [] },
+    darkQuotes: ["鬼压床不算工伤，打火机批量采购不算办公耗材，没开全称的发票一律退回。"],
+    trpg: {
+      position: "DEPT 兄弟部门 NPC 槽位（SY-03 衡度风控 · 滨江 CBD · 报销与协议终极甲方）",
+      passive: "【发票裁决与封口协议】掌控四司报销额度、高净值 R 级大单流转与标准清档封口协议签发。",
+      flaw: "【体面洁癖】只认单据不认鬼话，最爱把没油水的烂尾单虚标成 G 级甩给静港四部。",
+      secretTask: "开放扩展：等待填入现实朋友人设；为何沉余对「社会静默率」拨款极其大方，却死卡打火机与心理安抚费？"
+    },
+    tiers: {
+      lv1: { summary: "SY-03 衡度风控开放槽位：驻地汐川市滨江商务区镜湖大道 88 号衡度中心 19F（904319 / 0904-5550-0319）。统筹全处内审与高危契约，后续直接替换为现实朋友人设。", hrNote: ["常年卡死狼的 11 个打火机报销与心理安抚费，也是二部和一部的共同吐槽靶子。"] },
+      lv2: { redacted: true, note: "名义上与静港 AXCS 毫无股权关联，暗地里手握包括半年前空工位封存协议在内的全部高密备案。" },
       lv3: { unfiled: true }
     },
     easterEgg: null,
@@ -752,7 +789,7 @@ window.CHARACTERS = [
     id: "CIV-01",
     group: "liaison",
     playable: false,
-    name: "王建国 [扩展示例]",
+    name: "王建国 [可替换普通人槽位]",
     tentative: true,
     alias: ["王主管"],
     roleTag: "城西老小区物业主管（外界普通人）",
@@ -789,7 +826,7 @@ window.CHARACTERS = [
     id: "CIV-02",
     group: "liaison",
     playable: false,
-    name: "许静 [扩展示例]",
+    name: "许静 [可替换普通人槽位]",
     tentative: true,
     alias: ["许律师"],
     roleTag: "合作律所 / 公证协办人（外界普通人）",

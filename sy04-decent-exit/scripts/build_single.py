@@ -26,6 +26,7 @@ CSS_ORDER = [
     "src/styles/trpg.css",
     "src/styles/kp.css",
     "src/styles/larp.css",
+    "src/styles/map.css",
     "src/styles/mobile.css",
 ]
 
@@ -35,6 +36,7 @@ DATA_ORDER = [
     "data/relationships.js",
     "data/incidents.js",
     "data/kp_rules.js",
+    "data/city_map.js",
 ]
 
 APP_ORDER = [
@@ -48,14 +50,15 @@ APP_ORDER = [
     "src/app/ledger.js",
     "src/app/handbook.js",
     "src/app/larp_stage.js",
+    "src/app/city_map.js",
 ]
 
 REQUIRED_DOM_IDS = [
     "gate", "gateTitle", "gateBtn", "app", "brandTitle", "modeSwitch",
-    "archiveNavBtn", "kpNavBtn", "larpNavBtn", "clearanceSwitch",
+    "archiveNavBtn", "mapNavBtn", "kpNavBtn", "larpNavBtn", "clearanceSwitch",
     "handbookBtn", "backGateBtn", "rosterList", "searchInput", "dept",
     "dossier", "orgMap", "relations", "timeline", "outing",
-    "kpConsole", "larpStage", "handbook", "hbBody"
+    "cityMap", "kpConsole", "larpStage", "handbook", "hbBody"
 ]
 
 

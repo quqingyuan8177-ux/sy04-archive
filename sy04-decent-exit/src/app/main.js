@@ -58,7 +58,7 @@ window.SY04 = window.SY04 || {};
   var KEY_MODE = 'sy04.appMode';
 
   function clampLv(n) { return n >= 3 ? 3 : (n === 2 ? 2 : 1); }
-  function clampMode(m) { return (m === 'trpg' || m === 'larp') ? m : 'archive'; }
+  function clampMode(m) { return (m === 'map' || m === 'trpg' || m === 'larp') ? m : 'archive'; }
   function $(id) { return document.getElementById(id); }
   function txt(v) { return v == null ? '' : String(v); }
   function asList(v) {
@@ -204,8 +204,10 @@ window.SY04 = window.SY04 || {};
       app.classList.toggle('is-larp-active', mode === 'larp');
       app.classList.toggle('is-trpg-active', mode === 'trpg');
     }
+    var cm = $('cityMap');
     var kp = $('kpConsole');
     var larp = $('larpStage');
+    if (cm) cm.hidden = (mode !== 'map');
     if (kp) kp.hidden = (mode !== 'trpg');
     if (larp) larp.hidden = (mode !== 'larp');
 
@@ -215,6 +217,7 @@ window.SY04 = window.SY04 || {};
         b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode));
       });
     }
+    if (mode === 'map' && S.renderCityMap) S.renderCityMap();
     if (mode === 'trpg' && S.renderKpConsole) S.renderKpConsole();
     if (mode === 'larp' && S.renderLarpStage) S.renderLarpStage();
   }
@@ -314,6 +317,7 @@ window.SY04 = window.SY04 || {};
   }
 
   function renderStaticCopy() {
+    if ($('mapNavBtn')) $('mapNavBtn').textContent = txt(UC.mapNavBtn || '汐川地图');
     if ($('kpNavBtn')) $('kpNavBtn').textContent = txt(KP.navBtnLabel || '跑团台');
     if ($('larpNavBtn')) $('larpNavBtn').textContent = '剧本杀';
     $('handbookBtn').textContent = txt(UC.handbookBtn);

@@ -1,6 +1,6 @@
 /*
  * data/world.js
- * 单一数据源：双层标题、马甲集团与跨部门架构、登录门禁、全站微文案、跑团语料、员工手册、团建预设。
+ * 单一数据源：双层标题、一处四司（四区散落）架构、四部互嫌生态、登录门禁、全站微文案、跑团语料、员工手册、团建预设。
  */
 window.WORLD_DATA = {
   meta: {
@@ -10,7 +10,7 @@ window.WORLD_DATA = {
     lv3Code: "UNRECONCILED // SY-04 越界收束卷宗",
     companyAbbrFake: "AXCS",
     companyEnglishFake: "AnXu Custody & Services Co., Ltd.",
-    departmentFake: "安序综合托管服务有限公司（AXCS · AnXu Custody & Services）· 特殊遗留与旧档收尾科",
+    departmentFake: "安序综合托管服务有限公司（AXCS · AnXu Custody & Services）· 第四外勤收尾科",
     departmentTrue: "沉余处理处 · 第四外勤收束组（SY-04）",
     boss: "俞科长（俞sir / 外号大仙）",
     officeSite: "汐川市 静港区 东纬旧街 404 号 安序旧厦 4F 东侧（4F-E 常闭消防门内）",
@@ -22,62 +22,100 @@ window.WORLD_DATA = {
     coreLaw: "沉余定律：未消解的丑陋、荒谬与遗憾会从人情渗进信息，最终烂成扭曲局部常识的规则。"
   },
 
-  /* 对外伪装主体与跨部门挂点（方便后续新增其他部门与外界普通人 NPC） */
+  /* 对外伪装体系：一处四司 · 四区散落（对外拆分为四家独立壳公司，预留外部第三方组织空间） */
   coverOrg: {
-    companyFake: "安序综合托管服务有限公司（简称：安序托管 / AXCS）",
-    companyEnglish: "AnXu Custody & Services Co., Ltd.",
-    companyTrue: "沉余处理处（隐秘善后与异常收束体系）",
-    businessScope: "对外工商范围：家庭遗留资产清点、老旧档案数字化归档、物业法务协理、设备回收、社区舆情沟通外包。",
-    coverPitch: "对普通委托人的统一口径：“我们干的是帮家属、物业和公司擦屁股的杂活，不抢报警、不占热搜，事办完开正规发票。”",
+    companyFake: "四家独立注册壳公司（PGCL / GMDT / HDRA / AXCS · 散落汐川市四大片区，对外互不隶属）",
+    companyEnglish: "AXCS · AnXu Custody & Services Co., Ltd.（第四部门专属壳公司）",
+    companyTrue: "沉余处理处（SY-01 ~ SY-04 四组并行架构；共用加密派单系统与跨区大群）",
+    businessScope: "对外工商口径：四家公司分别承接工业旧物清运仓储、企业数据灾备运维、商事风控合规内审与民生遗留托管，名义上仅存在偶发外包合作。",
+    coverPitch: "AXCS 对普通委托人的统一口径：“我们干的是帮家属、物业和公司擦屁股的杂活，不抢报警、不占热搜，事办完开正规发票；安序旧厦只租了 4 楼东侧，楼上楼下别家公司跟我们没关系。”",
     departments: [
       {
-        code: "SY-04",
-        nameFake: "特殊遗留与旧档收尾科（4F 东侧）",
-        nameTrue: "第四外勤收束组",
-        duty: "一线外勤：G 级现实收尾、D 级现场初勘及异常接盘。",
-        linkHint: "核心 4 名 PL（狼 / 菜刀 / 青椒 / 航哥）+ 科长俞sir（大仙）"
-      },
-      {
         code: "SY-01",
-        nameFake: "仓储与资产清点部（城南旧库）",
-        nameTrue: "物证收缴与封存科",
-        duty: "接收、铅封、保管高风险遗物与不便流入二手市场的旧物件。",
-        linkHint: "预留分组：DEPT（其他部门）"
+        abbr: "PGCL",
+        nameFake: "磐固旧物与仓储物流有限公司",
+        englishFake: "PanGu Custody & Logistics Co., Ltd.",
+        nameTrue: "第一现场封存组（硬封存与实体清运）",
+        district: "临港工业区",
+        address: "汐川市 临港开发区 铁西货场路 108 号 磐固三号库配楼",
+        postal: "904108",
+        phone: "0904-5550-0108",
+        duty: "负责实体大件硬封存、危房查封、异常旧物铅封入库与物理清运；全处最糙、也最讲江湖义气。",
+        slotHint: "人设槽位开放（DEPT-SY01）：适合塞入动手怪、囤积癖、健身狂魔、秋名山司机或直脾气糙汉型现实朋友。"
       },
       {
-        code: "IT-02",
-        nameFake: "企业灾备与数字化运维组（B2 机房）",
-        nameTrue: "数据清洗与镜像监控室",
-        duty: "查杀删不掉的缓存、模仿死者的残留账号与自重生空镜照片。",
-        linkHint: "示例人物：周工（DEPT-IT）"
+        code: "SY-02",
+        abbr: "GMDT",
+        nameFake: "灰镜数据灾备与运维有限公司",
+        englishFake: "GreyMirror Data & Tech Co., Ltd.",
+        nameTrue: "第二信息清洗组（D 级数字遗骸与舆情静默）",
+        district: "高新西区软件园",
+        address: "汐川市 高新西区 纬七软件园 C 栋 B2–2F",
+        postal: "904207",
+        phone: "0904-5550-0207",
+        duty: "统筹全处 EXIF 取证、删不掉的异常缓存、死者残留幽灵号清洗与热搜压盖（吸纳原机房与舆情职能）。",
+        slotHint: "人设槽位开放（DEPT-SY02）：适合塞入阴间作息技术宅、毒舌冲浪百科、靠冰美式吊命的电脑神人。"
       },
       {
-        code: "PR-03",
-        nameFake: "品牌合规与对外事务部",
-        nameTrue: "静默评估与舆情对接处",
-        duty: "改写通报措辞、压下群聊流言，维护「社会静默率」KPI。",
-        linkHint: "预留分组：DEPT（其他部门）"
+        code: "SY-03",
+        abbr: "HDRA",
+        nameFake: "衡度风控与合规事务所有限公司",
+        englishFake: "HengDu Risk & Audit Co., Ltd.",
+        nameTrue: "第三契约审计组（高危规则、财务内审与心理评估）",
+        district: "滨江商务区 CBD",
+        address: "汐川市 滨江商务区 镜湖大道 88 号 衡度中心 19F",
+        postal: "904319",
+        phone: "0904-5550-0319",
+        duty: "专接高净值商事 R 级大单、签发封口协议，并统筹全处财务报销审计与心理脱敏评估（常年卡死打火机与心理安抚费）。",
+        slotHint: "人设槽位开放（DEPT-SY03）：适合塞入铁公鸡抠门大师、死抠字眼杠精、爱画大饼做表的精致装逼怪。"
       },
       {
-        code: "MED-01",
-        nameFake: "员工健康与 EAP 外包中心",
-        nameTrue: "善后与心理脱敏室",
-        duty: "发放安抚手册、跟踪越界后遗症，实际审批预算常年吃紧。",
-        linkHint: "预留分组：DEPT（其他部门）"
-      },
-      {
-        code: "FIN-00",
-        nameFake: "财务内审与报销审批处",
-        nameTrue: "封口津贴与审计科",
-        duty: "卡死「心理安抚费」与「11 个一次性打火机」报销的终极部门。",
-        linkHint: "示例人物：宋宁（DEPT-FIN）"
+        code: "SY-04",
+        abbr: "AXCS",
+        nameFake: "安序综合托管服务有限公司",
+        englishFake: "AnXu Custody & Services Co., Ltd.",
+        nameTrue: "第四外勤收束组（民生烂账与混合虚标兜底）",
+        district: "静港老城区（商住混用旧楼）",
+        address: "汐川市 静港区 东纬旧街 404 号 安序旧厦 4F 东侧（4F-E 常闭消防门内）",
+        postal: "904044",
+        phone: "0904-5550-0414",
+        duty: "全处最穷的一线收尾组，专接前三部踢下来的边角料、跨级虚标单与历史未核销遗留；靠性格缺口与文字拆条硬刚怪谈。",
+        slotHint: "已锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 科长俞sir（城西桥洞大仙）+ 陈延空工位（SY04-00）。"
       }
     ],
+    rivalries: [
+      {
+        pair: "SY-01（磐固·临港）↔ SY-02（灰镜·高新）",
+        tag: "物理莽夫 vs 赛博吸血鬼",
+        desc: "二部要拉 D 级旧服务器必须叫一部开货车跨半城来扛；一部嫌不给装卸补贴直接一锤砸盘物理消磁，二部反手远程给一部货车定位与三号库门禁加上三分钟玄学延迟。"
+      },
+      {
+        pair: "SY-02（灰镜·高新）↔ SY-03（衡度·滨江）",
+        tag: "通宵牛马 vs 19F 空调甲方",
+        desc: "二部凌晨三点替全处压热搜、抢修崩掉的监控，天亮报销个夜宵和硬盘扩容，三部吹着江景冷气以「缺三家比价单」退回；二部表面回收到，转头在三部给大甲方放 PPT 前十分钟精准断网。"
+      },
+      {
+        pair: "SY-01（磐固·临港）↔ SY-03（衡度·滨江）",
+        tag: "糙汉实干派 vs 精致体面怪",
+        desc: "三部穿西装坐专车去铁西货场视察，捏着鼻子嫌铅封贴歪了要扣季度奖金；一部当场不吭声，第二天早高峰直接把渗黑水的异常老冰箱拉到衡度中心写字楼地库卸货口「请三部现场签收」。"
+      },
+      {
+        pair: "SY-04（安序·静港）的夹缝生态",
+        tag: "老城枢纽 · 垃圾桶兼借刀大师",
+        desc: "前三部踢皮球踢到谁都兜不住时，虚标单就会掉进 4F 消防门；反过来，四部也常借三家矛盾互相制衡——拿三部条款吓甲方、拿烟跟一部换面包车和撬棍、混进二部机房套取证顺手把三部报错单塞丢。"
+      }
+    ],
+    externalZones: [
+      { district: "临港工业区外缘", factions: "地下旧货与典当黑市、野路子清运车队、异常物走私贩（极易与 SY-01 撞车）。" },
+      { district: "高新西区软件园外缘", factions: "暗网信息贩子、野生怪谈爬网论坛、科技大厂灰区项目组（极易与 SY-02 交火）。" },
+      { district: "滨江商务区 CBD 外缘", factions: "私营商业善后竞品公司、官方神秘对口暗线、权贵私人俱乐部与资本律所（SY-03 博弈场）。" },
+      { district: "静港老城与城西桥洞", factions: "城西立交民间术士圈、安序旧厦同楼陌生租户与第三方中立据点（SY-04 贴身生态）。" }
+    ],
     liaisons: [
-      { kind: "物业管理处", desc: "老小区门禁、停车泊位、电梯故障与夜半噪音投诉对接（例：CIV-01 王主管）。" },
-      { kind: "律所与公证处", desc: "无遗嘱纠纷、封口协议模板与资产交接文书背书（例：CIV-02 许律师）。" },
+      { kind: "物业管理处", desc: "老小区门禁、停车泊位、电梯故障与夜半噪音投诉对接（例：CIV-01 王主管，可替换）。" },
+      { kind: "律所与公证处", desc: "无遗嘱纠纷、封口协议模板与资产交接文书背书（例：CIV-02 许律师，可替换）。" },
       { kind: "殡仪与移交点", desc: "追悼会场秩序协理，高发触发手册第 27 条憋笑危机。" },
-      { kind: "二手旧货与典当", desc: "消化不便见光的藏品、老光盘与旧办公设备（常联动 EXT-01 老林）。" },
+      { kind: "二手旧货与典当", desc: "消化不便见光的藏品、老光盘与旧办公设备（常联动 EXT-01 老林或临港黑市）。" },
       { kind: "社区网格 / 居委", desc: "守住「别闹到派出所门口」的基层缓冲带。" },
       { kind: "外卖 / IT 外包商", desc: "异常订单、旧服务器报废与楼宇监控调取的普通人入口。" }
     ]
@@ -94,22 +132,22 @@ window.WORLD_DATA = {
       topLeft: "AXCS // 4F-E 消防门终端",
       topRight: "通道：常闭（非公开办公区）",
       title: "别在消防门外谈正事",
-      subtitle: "安序综合托管服务有限公司（AXCS · AnXu Custody & Services）· 特殊遗留与旧档收尾科",
+      subtitle: "安序综合托管服务有限公司（AXCS · AnXu Custody & Services）· 静港 4F 东侧",
       notice: [
-        "本终端仅收录常规遗留事务与对外马甲人员台账。",
+        "本终端仅收录 AXCS 常规遗留事务、汐川市协作网点与对外马甲人员台账。",
         "若在缓步台闻到纸烟味，属正常排风误差；若门内正在争论，请等对方讲完再敲。",
         "推门即视为已知晓并自愿忽略本页未列明的全部条款。"
       ],
       contact: [
-        { label: "驻地地址", value: "汐川市静港区东纬旧街 404 号 安序旧厦 4F 东侧（常闭消防门内）" },
+        { label: "驻地地址", value: "汐川市静港区东纬旧街 404 号 安序旧厦 4F 东侧（商住混用旧楼 · 常闭消防门内）" },
         { label: "邮政编码", value: "904044" },
         { label: "联系电话", value: "0904-5550-0414（工作日 09:30–18:00 · 响铃超三声转休整）" }
       ],
       buttonText: "推门核验",
       hoverHint: "确认本人非无辜访客",
-      verifySequence: ["正在核对工牌与对外马甲……", "异常记录：暂不披露", "准予通行"],
-      footerLeft: "AXCS 内部留档 · 差旅与打火机报销请附原始票据",
-      footerRight: "AXCS ·《体面收尾指南》· 跑团档案台账"
+      verifySequence: ["正在核对工牌与对外马甲……", "跨区协作状态：正常", "准予通行"],
+      footerLeft: "AXCS 内部留档 · 差旅与打火机报销请附原始票据提交 SY-03 内审",
+      footerRight: "AXCS ·《体面收尾指南》· 跑团与剧本杀档案"
     },
     lv3: {
       topLeft: "SY-04 // 越界档案入口",
@@ -129,7 +167,7 @@ window.WORLD_DATA = {
       ],
       buttonText: "再次拆封",
       hoverHint: "已记录本次查阅行为",
-      verifySequence: ["正在比对残存指纹……", "历史日期校验：已忽略冲突", "封条已解除"],
+      verifySequence: ["正在比对残存指纹……", "四司散落节点同步完成", "封条已解除"],
       footerLeft: "沉余处理处内部留档 · 禁止外传与口头转述",
       footerRight: "《未核销》· 越界收束卷宗"
     }
@@ -141,12 +179,13 @@ window.WORLD_DATA = {
       lv2Label: "Lv.2 灰区备注",
       lv3Label: "Lv.3 绝密卷宗",
       switchHintLv1: "已切回 PL 公开台账视图。眼不见为净。",
-      switchHintLv2: "正在调取线索灰区备注。以下内容仅限车队内部传阅。",
+      switchHintLv2: "正在调取线索灰区备注与四司暗线。以下内容仅限车队内部传阅。",
       switchHintLv3: "KP / DM 绝密视角已解锁。阅读记录已归档，请保持体面。",
       lv3FooterGhostDate: "上次核对日期：半年前 · ████/██/██（已划除）",
       backToGateBtn: "退回消防门外",
-      orgNavBtn: "马甲架构",
-      trpgNavBtn: "跑团检定",
+      orgNavBtn: "四司架构",
+      mapNavBtn: "汐川地图",
+      trpgNavBtn: "跑团台",
       timelineNavBtn: "事件台账",
       handbookBtn: "员工须知"
     },
@@ -165,10 +204,10 @@ window.WORLD_DATA = {
       formalNote: "本组 4 名同事为跑团唯一可选 PL 角色；每人均配有对外普通职场马甲。",
       anchorNote: "4F 靠门第五张空工位（方案 A 定版背景锚点，不入 4 PL 可选池）：陈延半年前休学/离职后失联，仅留旧帆布包与划掉的日期单。",
       externalNote: "编外人员不参与跑团 PL 代入，仅作场外顾问 / 远程 NPC 轻量建档。",
-      otherDeptNote: "同属安序体系的其他处室与中后台接口人员（含科长俞sir及扩展示例），方便跨部门踢皮球与领道具。",
-      liaisonNote: "与安序马甲日常对接的普通社会人员（物业、律所、公证、殡仪、IT 外包等），默认不知晓里层异常。",
-      guestNote: "外围共友与旧识好友独立建档，不隶属公司也不一定知情，随时可往任意独立事件里插。",
-      caseLinkedNote: "委托人、前任等涉案 / 旧缘人物独立归档，不强绑主线，按事件编号挂接即可。"
+      otherDeptNote: "含 SY-04 上司俞sir 以及 SY-01（磐固）/ SY-02（灰镜）/ SY-03（衡度）开放人设槽位，后续可直接替换为现实朋友人设。",
+      liaisonNote: "与四家壳公司日常对接的普通社会人员（物业、律所、公证、殡仪、旧货贩等），默认不知晓里层异常，可随时替换。",
+      guestNote: "外围共友与旧识好友独立建档，不隶属四司也不一定知情，随时可往任意独立跑团/剧本杀里插。",
+      caseLinkedNote: "委托人、前任、第三方组织成员等涉案 / 旧缘人物独立归档，按事件编号挂接即可。"
     },
     emptyState: {
       lv1: {
@@ -186,19 +225,19 @@ window.WORLD_DATA = {
       guest: {
         lv1: {
           title: "共友 / 旧识槽位已就绪",
-          body: "暂未录入新角色。后续在 data/characters.js 复制 templates 区段，填 group: \"guest\" 即可自动归入此栏。",
+          body: "暂未录入新角色。后续把现实里的神人朋友按 data/characters.js 模板填 group: \"guest\" 即可自动归入此栏。",
           actionLabel: "返回全部留档"
         },
         lv3: {
           title: "外围留档槽位为空",
-          body: "无关普通人原则上不纳入越界监控。如需建档，仅填公开档与马甲关系，Lv.3 保持未建档即可。",
+          body: "无关普通人原则上不纳入越界监控。如需建档，仅填公开档与社交关系，Lv.3 保持未建档即可。",
           actionLabel: "返回全部留档"
         }
       },
       case_linked: {
         lv1: {
           title: "涉案 / 旧缘槽位已就绪",
-          body: "暂未录入委托人、前任等旧缘人物。后续新增 group: \"case_linked\" 即可挂接至任意事件编号。",
+          body: "暂未录入委托人、前任或第三方势力人物。后续新增 group: \"case_linked\" 即可挂接至任意事件或地图片区。",
           actionLabel: "返回全部留档"
         },
         lv3: {
@@ -209,20 +248,20 @@ window.WORLD_DATA = {
       },
       other_dept: {
         lv1: {
-          title: "其他部门槽位为空",
-          body: "可在 data/characters.js 新增 group: \"other_dept\" 并关联 coverOrg.departments 的部门代码。",
+          title: "兄弟部门检索为空",
+          body: "当前搜索词未命中兄弟部门条目，可清空筛选查看 SY-01 ~ SY-03 开放槽位。",
           actionLabel: "返回全部留档"
         },
         lv3: {
           title: "跨处室密档为空",
-          body: "兄弟部门未登记其他越界联系人。",
+          body: "未检索到匹配的跨部记录。",
           actionLabel: "返回全部留档"
         }
       },
       liaison: {
         lv1: {
-          title: "对外对接普通人槽位为空",
-          body: "可在 data/characters.js 新增 group: \"liaison\"（物业、律所、公证、居委、殡仪等）。",
+          title: "对外对接普通人检索为空",
+          body: "可在 data/characters.js 替换或新增 group: \"liaison\"（物业、律所、公证、居委、殡仪等）。",
           actionLabel: "返回全部留档"
         },
         lv3: {
@@ -258,7 +297,7 @@ window.WORLD_DATA = {
     charts: {
       metricsTitleLv1: "常规评估维度",
       metricsTitleLv3: "非战力收束评估（表层 / 里层对照）",
-      metricsDisclaimer: "注：可直接作为跑团 D100 检定参考阈值；「跑团检定」栏仅开放 4 名正式同事 PL 一键带入。",
+      metricsDisclaimer: "注：可直接作为跑团 D100 检定参考阈值；「跑团台」仅开放 4 名正式同事 PL 一键带入。",
       relationsTitle: "核心人员交叉连线图",
       relationsSubtitle: "同一组人换个场景便会重新洗牌。点选下列维度以高亮对应关系：",
       relationsDimensions: {
@@ -271,32 +310,37 @@ window.WORLD_DATA = {
       },
       relationsHintLv1: "部分灰色虚线需提高权限后显示。",
       relationsHintLv3: "虚线所标关系请勿在办公室公开场合提及。",
-      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 PL、第五张空工位（虚框背景锚点）及 EXT 长期编外；其他部门、对接普通人、共友及涉案人物不占主图。"
+      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 PL、第五张空工位（虚框背景锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友及涉案人物不占主图。"
     },
     org: {
-      kicker: "COVER CORPORATION // DEPARTMENTS",
-      titleLv1: "对外马甲与跨部门架构",
-      titleLv3: "安序托管马甲 ↔ 沉余处理处里层映射",
-      subLv1: "为方便向外界解释业务并预留「其他部门 / 普通人对接」角色挂点，对外统一以安序托管名义开展工作。",
-      subLv3: "每个马甲部门均对应一个实际收束职能；新角色只需挂载 deptCode 或对应社会接口即可落地。",
-      companyFakeLabel: "对外马甲主体",
-      companyEnglishLabel: "对外英文全称",
-      companyTrueLabel: "内部真实归属",
-      addressLabel: "登记地址与邮编",
-      phoneLabel: "总机与外勤专线",
-      scopeLabel: "工商经营范围",
-      pitchLabel: "对外统一口径",
-      deptHeading: "内部 ↔ 马甲部门表（预留 DEPT 扩展位）",
+      kicker: "FOUR SHELL COMPANIES // XICHUAN DISTRICTS",
+      titleLv1: "汐川市四区协作网点与马甲架构",
+      titleLv3: "沉余处理处「一处四司 · 四区散落」总架构",
+      subLv1: "对外注册为四家分属临港、高新、滨江、静港的独立民营公司，互不隶属，仅在业务边缘互走外包。",
+      subLv3: "四组物理分散、共用暗线派单群；既互为兄弟部门又常年互相嫌弃，同时为外部第三方组织预留了充足的城市留白。",
+      openMapBtn: "打开汐川市态势地图 →",
+      companyFakeLabel: "对外壳公司格局",
+      companyEnglishLabel: "第四部门专属马甲",
+      companyTrueLabel: "内部真实体系",
+      addressLabel: "SY-04 登记地址",
+      phoneLabel: "SY-04 外勤专线",
+      scopeLabel: "工商经营口径",
+      pitchLabel: "对外统一话术",
+      deptHeading: "一处四司对照表（SY-01 ~ SY-03 人设槽位开放待填）",
+      rivalryHeading: "四司跨区互嫌生态（独立于主角团的内部食物链）",
+      externalZoneHeading: "四大片区外部势力预留切入点",
       liaisonHeading: "外界常态对接接口（预留 CIV 普通人扩展位）",
-      deptTrueTag: "里：",
-      deptLockedTag: "（里层职能需 Lv.2 及以上权限查看）"
+      deptTrueTag: "里层：",
+      deptLockedTag: "（里层代号与收束职能需 Lv.2 及以上权限查看）",
+      deptAddrTag: "驻地：",
+      deptPhoneTag: "专线："
     },
     outingSimulator: {
       title: "团建与外勤后去向推演",
       subtitle: "人员兼容性测算（非强制，但建议出勤前看一眼）",
       intro: "本组正式员工在烟瘾、酒量、体能与噪音耐受上几乎不存在交集。点选拟前往的场地，可预演分房方案、潜在吐槽点及触发事件。",
       promptEmpty: "请点选上方任意场地以查看推演结果。",
-      disclaimer: "注：清吧与 KTV 系目前实测唯一兼容全部正式成员的场地。若强行安排其他去向，由此产生的打火机损耗、低气压抱怨及合照纠纷，FIN-00 概不报销。",
+      disclaimer: "注：清吧与 KTV 系目前实测唯一兼容全部正式成员的场地。若强行安排其他去向，由此产生的打火机损耗、低气压抱怨及合照纠纷，SY-03 衡度内审概不报销。",
       lv3Footnote: "补充备注：聚餐并非浪费经费。只要这几个人还在抱怨啤酒太贵、走路太累或别人太吵，通常说明他们暂时还没滑向另一边。",
       triggerLabel: "预计触发事项",
       roomSplitLabel: "人员分流",
@@ -355,7 +399,7 @@ window.WORLD_DATA = {
     trpg: {
       titleLv1: "跑团检定终端（4 PL 专用）",
       titleLv3: "KP / DM 暗骰与检定终端",
-      subtitleLv1: "零外链轻量桌游助手：可选角色仅保留 SY-04 核心 4 名同事（狼 / 菜刀 / 青椒 / 航哥）；第五张空工位、编外、其他部门与普通人不入 PL 池。",
+      subtitleLv1: "零外链轻量桌游助手：可选角色仅保留 SY-04 核心 4 名同事（狼 / 菜刀 / 青椒 / 航哥）；第五张空工位、编外、兄弟部门与普通人不入 PL 池。",
       subtitleLv3: "暗房模式已开启：投骰默认切至里层阈值（v3），并附按人设重新检索扩充的 2026 流行梗与地狱冷笑话语料库。",
       playableOnlyHint: "切换 PL 席位不会打断上方阅读其他 NPC 档案：",
       activeCharLabel: "当前检定 PL",
@@ -379,7 +423,7 @@ window.WORLD_DATA = {
         fumble: "大失败"
       },
       outcomeNotes: {
-        crit: "体面到财务甚至愿意给你报一张打车票。",
+        crit: "体面到衡度内审甚至愿意给你报一张打车票。",
         extreme: "没惊动任何人，社会静默率 +1。",
         hard: "勉强兜住，记得开发票。",
         ok: "过了，但别问细节。",
@@ -401,12 +445,12 @@ window.WORLD_DATA = {
       },
       banterCards: [
         { tag: "wolf", speaker: "狼", line: "地狱有没有吸烟区？有的，整个地狱都是。", ctx: "退回 4F 缓步台抽纸烟时的标准开场。" },
-        { tag: "wolf", speaker: "狼", line: "天堂和地狱哪边 Wi-Fi 快？地狱，修网的工程师全在那加班呢。", ctx: "D 级机房断网 / 遇到 B2 周工抓狂时使用。" },
+        { tag: "wolf", speaker: "狼", line: "天堂和地狱哪边 Wi-Fi 快？地狱，修网的工程师全在那加班呢。", ctx: "D 级机房断网 / 跑高新西区 SY-02 灰镜机房送硬盘时使用。" },
         { tag: "wolf", speaker: "狼", line: "如果明天世界末日，我就把今天的工单拖到明天。", ctx: "践行「邪修」低能耗法与曾毅式回复，能不回绝不多打字。" },
         { tag: "wolf", speaker: "狼", line: "这周连轴转，我就是那只背手负鼠。", ctx: "累到微驼但不倒，嘴上摆烂却默默把泊位和发票算齐。" },
         { tag: "caidao", speaker: "菜刀", line: "听说十八层地狱至今没装电梯，阎王爷还在回那封客诉信。", ctx: "无电梯老小区爬上六楼时的低气压爆裂吐槽。" },
         { tag: "caidao", speaker: "菜刀", line: "死神为什么天天穿黑的？因为出席正式场合最不出错。", ctx: "解释自己为什么出外勤也要把浅色衬衫扣到最顶一颗。" },
-        { tag: "caidao", speaker: "菜刀", line: "与其内耗自己，不如外耗甲方。", ctx: "把“反驳型死轴”升级成 2026 外耗护体哲学。" },
+        { tag: "caidao", speaker: "菜刀", line: "与其内耗自己，不如外耗甲方。", ctx: "把“反驳型死轴”升级成 2026 外耗护体哲学，尤其适用于怼滨江 19F 衡度三部。" },
         { tag: "caidao", speaker: "菜刀", line: "能不能干？能干。想不想干？不想。——这单不烧心才怪。", ctx: "牛马三行诗接审计投诉，推完眼镜照样甩出七条清单。" },
         { tag: "qingjiao", speaker: "青椒", line: "行，当个事儿办。", ctx: "嘴上承诺最痛快，转头把门禁卡和凭证塞进第十个口袋。" },
         { tag: "qingjiao", speaker: "青椒", line: "孟婆汤记得给我无糖去冰，反正喝完你也不记得甜不甜。", ctx: "调侃留不住东西和前任的「奥德赛时期」漂泊感。" },
@@ -415,12 +459,12 @@ window.WORLD_DATA = {
         { tag: "hang", speaker: "航哥 / 航航", line: "人身上一切精神内耗都是缺水，来，大水理论启动——1.5L 凉白水。", ctx: "清醒团建或出勤前强行给自己降血压的真信仰。" },
         { tag: "hang", speaker: "航哥 / 航航", line: "不是熬夜，是「晚间意识活跃」；这活急？问题不大，轻松绷住。", ctx: "戴口罩憋笑或通宵肝实况后的嘴硬辩解。" },
         { tag: "hang", speaker: "航哥 / 航航", line: "人为什么怕死？因为从来没人回来写过评价，一颗星都没有。", ctx: "气氛稍微发凉时，他突然甩出一句让人接不住的冷吐槽。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "跟这几位共事前额叶友好——就是早高峰赶场主打一个「中国人能飞」。", ctx: "全组最强社交粘合剂的体面夸奖。" },
-        { tag: "work", speaker: "安序马甲通用", line: "上班如上坟，唯一区别是坟里的人不用回微信。", ctx: "俞sir 深夜在桥洞收完摊弹语音派单时，全员脑内的统一弹幕。" },
+        { tag: "hang", speaker: "航哥 / 航航", line: "跟这几位共事前额叶友好——就是跨区跑临港赶场主打一个「中国人能飞」。", ctx: "全组最强社交粘合剂的体面夸奖。" },
+        { tag: "work", speaker: "AXCS 马甲通用", line: "上班如上坟，唯一区别是坟里的人不用回微信。", ctx: "俞sir 深夜在桥洞收完摊弹语音派单时，全员脑内的统一弹幕。" },
         { tag: "work", speaker: "俞sir（大仙）", line: "你已经没机会了，年纪太大了——我从小就练，练了好几年。", ctx: "航航一本正经请教“能不能教我算命”时，俞sir 顶着高智商玄学脸的冷酷回绝。" },
         { tag: "work", speaker: "俞sir（大仙）", line: "明天的考题我都起卦算好了，别问准不准，心诚则灵，不准是你八字太冲。", ctx: "大仙早年流传最广的玄学战绩，如今用来解释为什么派单经常虚标。" },
-        { tag: "gallows", speaker: "俞sir（大仙）", line: "你命里缺火不代表 FIN-00 给你报销十一个打火机。", ctx: "一边在桥洞摇三枚铜钱、一边语音驳回外勤杂费的经典名场面。" },
-        { tag: "gallows", speaker: "通用 / 档案页脚", line: "如果人有九条命，三条早就用掉了：一条在考试，一条在面试，一条在看财务驳回的打火机报销单。", ctx: "适合印在 FIN-00 报销退回通知单背面。" },
+        { tag: "gallows", speaker: "俞sir（大仙）", line: "你命里缺火不代表 SY-03 衡度内审给你报销十一个打火机。", ctx: "一边在桥洞摇三枚铜钱、一边语音驳回外勤杂费的经典名场面。" },
+        { tag: "gallows", speaker: "通用 / 档案页脚", line: "如果人有九条命，三条早就用掉了：一条在考试，一条在面试，一条在看 SY-03 驳回的打火机报销单。", ctx: "适合印在衡度内审报销退回通知单背面。" },
         { tag: "ext", speaker: "老林（博士）", line: "阎王翻开生死簿，第一句肯定是：「你『稍后观看』里还有三千部番，可惜了。」", ctx: "顶着高冷学者脸一本正经说地狱笑话。" },
         { tag: "ext", speaker: "老林（博士）", line: "不喝孟婆汤的话，下辈子还得接着还这辈子的学贷。——行吧，那这事不吃压力，当纯过日子。", ctx: "极度冷静且扎心的省电点评，常配曾毅式复读末尾两字。" },
         { tag: "ext", speaker: "鱼哥", line: "人生苦短，苦是真的，短是骗人的，每个周一都长得要命。", ctx: "澳洲跨时差上线第一句话，紧接一个慢半拍表情包。" },
@@ -468,7 +512,7 @@ window.WORLD_DATA = {
       npcBadge: "NPC / 非可选",
       adjustableTitle: "空工位锚点说明（方案 A 定版 · 非 DMPC）",
       coverTitle: "对外工作身份（马甲）",
-      coverDeptFake: "挂名部门",
+      coverDeptFake: "挂名壳公司",
       coverTitleFake: "对外职务",
       coverCardLine: "名片话术",
       coverPitch: "对普通人解释口径",
@@ -544,15 +588,15 @@ window.WORLD_DATA = {
   handbook: {
     lv1: {
       docTitle: "《体面收尾指南》· 新员工试用版前言",
-      version: "修订号 v4.2 // 仅限 4F 东侧办公区传阅",
+      version: "修订号 v4.3 // 仅限 4F 东侧办公区传阅",
       paragraphs: [
-        "欢迎加入安序综合托管服务有限公司（AXCS · AnXu Custody & Services）特殊遗留与旧档收尾科。你大概是在正经招聘网站上没找着更合适的去处，才点开了那条写得语焉不详、但薪资莫名高出三成的岗位信息。不必尴尬，坐在这间屋子里的其他人，大多也是这么进来的。",
+        "欢迎加入安序综合托管服务有限公司（AXCS · AnXu Custody & Services）。你大概是在正经招聘网站上没找着更合适的去处，才点开了那条写得语焉不详、但薪资莫名高出三成的岗位信息。不必尴尬，坐在这间屋子里的其他人，大多也是这么进来的。",
         "我们不拯救世界，也不参与表彰。日常业务只有一件：当某段人生结束得不够体面、留下的东西既不便报警又没法直接扔进垃圾桶时，由我们替活着的人把门掩上、把账平掉、把多余的废话吞回肚子里。",
         "读这本手册时请放轻松。同事们偶尔会讲些不太适合饭点听的笑话，会为了半个打火机或一张照片争执半小时，也会推开走廊尽头的消防门抽掉一整包烟。只要他们还愿意互相拆台、还在盘算下班去哪家清吧，这间破部门就还在正常运转。",
         "至于附录里那几条听起来不太像常规行政规定的条款——不必追问来由，照着做就行。能按时领到工资、平安走到下一个发薪日，本身就是一种了不起的体面。"
       ],
-      signature: "—— 收尾科科长 俞sir",
-      postscript: "附：外勤回来记得留好停车票，月底统一贴交 FIN-00。一次性打火机批量采购依然不予报销；另，下班后城西立交桥洞算卦另收费，同事不打折。",
+      signature: "—— 第四组科长 俞sir",
+      postscript: "附：外勤回来记得留好停车票，月底统一贴交滨江 SY-03（衡度内审）。一次性打火机批量采购依然不予报销；另，下班后城西立交桥洞算卦另收费，同事不打折。",
       statusStamp: "准予结案"
     },
     lv3: {
@@ -562,7 +606,7 @@ window.WORLD_DATA = {
       annotations: [
         {
           original: "我们不拯救世界，也不参与表彰。",
-          revision: "不参与表彰属实；至于另一半，我们至少替它擦过不少不方便写进年报的屁股。"
+          revision: "不参与表彰属实；至于另一半，我们至少替它擦过不少前三部不肯接、也不方便写进年报的屁股。"
         },
         {
           original: "把多余的废话吞回肚子里。",
@@ -589,7 +633,7 @@ window.WORLD_DATA = {
       },
       {
         no: "第 39 条",
-        text: "若已清空的旧档案在电脑桌面自行重新生成，请勿直接格式化——截图上传给 IT-02 后，请立刻离开工位去门口透气十分钟。",
+        text: "若已清空的旧档案在电脑桌面自行重新生成，请勿直接格式化——截图上传给高新西区 SY-02（灰镜运维）后，请立刻离开工位去门口透气十分钟。",
         lv3Note: "不要在原地确认文件内容。它未必只是你想删掉的那一版。"
       },
       {

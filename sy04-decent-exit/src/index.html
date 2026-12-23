@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles/trpg.css">
   <link rel="stylesheet" href="styles/kp.css">
   <link rel="stylesheet" href="styles/larp.css">
+  <link rel="stylesheet" href="styles/map.css">
   <link rel="stylesheet" href="styles/mobile.css">
 </head>
 <body>
@@ -49,7 +50,7 @@
     <p class="gate-corner gate-corner--br" id="gateFootRight"></p>
   </div>
 
-  <!-- ===== 主界面（三模式：档案总览 / 跑团台 / 剧本杀） ===== -->
+  <!-- ===== 主界面（四模式：档案总览 / 汐川地图 / 跑团台 / 剧本杀） ===== -->
   <div id="app" class="app" data-mode="archive" hidden>
     <header class="topbar">
       <div class="brand">
@@ -59,6 +60,7 @@
       <div class="top-actions">
         <div class="mode-switch" id="modeSwitch" role="group" aria-label="工作模式切换">
           <button id="archiveNavBtn" class="mode-btn" type="button" data-mode="archive" aria-pressed="true">档案总览</button>
+          <button id="mapNavBtn" class="mode-btn" type="button" data-mode="map" aria-pressed="false">汐川地图</button>
           <button id="kpNavBtn" class="mode-btn" type="button" data-mode="trpg" aria-pressed="false">跑团台</button>
           <button id="larpNavBtn" class="mode-btn" type="button" data-mode="larp" aria-pressed="false">剧本杀</button>
         </div>
@@ -95,10 +97,13 @@
     <section class="panel wide timeline archive-only" id="timeline"></section>
     <section class="panel wide outing archive-only" id="outing"></section>
 
-    <!-- 模式二：精简一体化跑团台（KP 主持幕布 + 4-PL 检定骰盘 + 桌边梗库） -->
+    <!-- 模式二：汐川市测绘与态势地图 -->
+    <section class="panel wide city-map" id="cityMap" hidden></section>
+
+    <!-- 模式三：精简一体化跑团台（KP 主持幕布 + 4-PL 检定骰盘 + 桌边梗库） -->
     <section class="panel wide kp-console" id="kpConsole" hidden></section>
 
-    <!-- 模式三：剧本杀分幕防剧透工作台 -->
+    <!-- 模式四：剧本杀分幕防剧透工作台 -->
     <section class="panel wide larp-stage" id="larpStage" hidden></section>
 
     <footer class="site-footer">
@@ -122,6 +127,7 @@
   <script src="../data/relationships.js"></script>
   <script src="../data/incidents.js"></script>
   <script src="../data/kp_rules.js"></script>
+  <script src="../data/city_map.js"></script>
   <script src="../modules/G-01.js"></script>
   <script src="../modules/R-01.js"></script>
   <script src="../modules/larp_R04.js"></script>
@@ -135,5 +141,6 @@
   <script src="app/ledger.js"></script>
   <script src="app/handbook.js"></script>
   <script src="app/larp_stage.js"></script>
+  <script src="app/city_map.js"></script>
 </body>
 </html>

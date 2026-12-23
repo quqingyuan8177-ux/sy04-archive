@@ -1,22 +1,11 @@
 (function (S) {
   'use strict';
-  var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
-  var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
-  var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
-  var SVGNS = S.SVGNS, root = S.root;
-  var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;
-  var KEY_CLEAR = S.KEY_CLEAR, KEY_ENTERED = S.KEY_ENTERED;
-  var reduced = S.reduced, store = S.store, clampLv = S.clampLv, $ = S.$, txt = S.txt, asList = S.asList;
-  var el = S.el, sv = S.sv, clear = S.clear, later = S.later, rand = S.rand, each = S.each, keys = S.keys;
-  var restart = S.restart, byId = S.byId, displayName = S.displayName, playableChars = S.playableChars;
-  var tierByStamp = S.tierByStamp, tierByClearance = S.tierByClearance, hasEgg = S.hasEgg;
-  var isDark = S.isDark, gateKey = S.gateKey, orderedKeys = S.orderedKeys;
-  var state = S.state, timers = S.timers, clearRedactTimers = S.clearRedactTimers;
-  var makeStamp = S.makeStamp, landStamp = S.landStamp;
+  var META = S.META, UORG = S.UORG, CORG = S.CORG;
+  var $ = S.$, txt = S.txt, asList = S.asList, el = S.el, clear = S.clear, each = S.each;
+  var isDark = S.isDark;
 
   /* ======================================================================
-     对外马甲与跨部门架构（#orgMap）
+     一处四司（四区散落）架构、跨区互嫌矩阵与外部势力预留（#orgMap）
      ====================================================================== */
   function renderOrgMap() {
     var sec = $('orgMap');
@@ -30,6 +19,13 @@
     hl.appendChild(el('h2', 'panel-title', dark ? UORG.titleLv3 : UORG.titleLv1));
     hl.appendChild(el('p', 'panel-sub', dark ? UORG.subLv3 : UORG.subLv1));
     head.appendChild(hl);
+
+    var mapBtn = el('button', 'btn-line org-open-map-btn', UORG.openMapBtn || '打开汐川市态势地图 →');
+    mapBtn.type = 'button';
+    mapBtn.addEventListener('click', function () {
+      if (S.setAppMode) S.setAppMode('map');
+    });
+    head.appendChild(mapBtn);
     sec.appendChild(head);
 
     var meta = el('dl', 'def-dl org-meta');
@@ -45,20 +41,59 @@
     var depts = asList(CORG.departments);
     if (depts.length) {
       sec.appendChild(el('h3', 'sec-title org-subhead', UORG.deptHeading));
-      var dg = el('div', 'org-dept-grid');
+      var dg = el('div', 'org-dept-grid org-dept-grid--four');
       each(depts, function (dp) {
-        var card = el('article', 'org-dept-card' + (dp.code === 'SY-04' ? ' is-core' : ''));
+        var isCore = dp.code === 'SY-04';
+        var card = el('article', 'org-dept-card' + (isCore ? ' is-core' : ''));
         var top = el('div', 'org-dept-top');
-        top.appendChild(el('span', 'org-dept-code', dp.code));
+        top.appendChild(el('span', 'org-dept-code', (dark ? (dp.code + ' · ') : '') + txt(dp.abbr || dp.code)));
+        if (dp.district) top.appendChild(el('span', 'tl-badge', dp.district));
         card.appendChild(top);
+
         card.appendChild(el('h4', 'org-dept-fake', dp.nameFake));
+        if (dp.englishFake) card.appendChild(el('p', 'org-dept-en', dp.englishFake));
+
         if (dark) card.appendChild(el('p', 'org-dept-true', txt(UORG.deptTrueTag) + dp.nameTrue));
         else card.appendChild(el('p', 'org-dept-true is-locked', UORG.deptLockedTag));
+
         card.appendChild(el('p', 'org-dept-duty', dp.duty));
-        card.appendChild(el('p', 'org-dept-hint', dp.linkHint));
+        if (dp.address || dp.phone) {
+          var ct = el('p', 'org-dept-contact');
+          ct.textContent = txt(UORG.deptAddrTag) + txt(dp.address) + (dp.postal ? (' [' + dp.postal + ']') : '') + '\n' + txt(UORG.deptPhoneTag) + txt(dp.phone);
+          ct.style.whiteSpace = 'pre-line';
+          card.appendChild(ct);
+        }
+        if (dp.slotHint || dp.linkHint) card.appendChild(el('p', 'org-dept-hint', dp.slotHint || dp.linkHint));
         dg.appendChild(card);
       });
       sec.appendChild(dg);
+    }
+
+    var rivalries = asList(CORG.rivalries);
+    if (rivalries.length) {
+      sec.appendChild(el('h3', 'sec-title org-subhead', UORG.rivalryHeading));
+      var rg = el('div', 'org-rivalry-grid');
+      each(rivalries, function (rv) {
+        var card = el('article', 'org-rivalry-card' + (txt(rv.pair).indexOf('SY-04') !== -1 ? ' is-sy04' : ''));
+        card.appendChild(el('h4', 'org-rivalry-pair', rv.pair));
+        if (rv.tag) card.appendChild(el('span', 'org-rivalry-tag', rv.tag));
+        card.appendChild(el('p', 'org-rivalry-desc', rv.desc));
+        rg.appendChild(card);
+      });
+      sec.appendChild(rg);
+    }
+
+    var extZones = asList(CORG.externalZones);
+    if (extZones.length && dark) {
+      sec.appendChild(el('h3', 'sec-title org-subhead', UORG.externalZoneHeading));
+      var eg = el('ul', 'org-liaison-list');
+      each(extZones, function (ez) {
+        var li = el('li', 'org-liaison-item');
+        li.appendChild(el('span', 'org-liaison-kind', ez.district));
+        li.appendChild(el('span', 'org-liaison-desc', ez.factions));
+        eg.appendChild(li);
+      });
+      sec.appendChild(eg);
     }
 
     var liaisons = asList(CORG.liaisons);
@@ -74,7 +109,6 @@
       sec.appendChild(lg);
     }
   }
-
 
   S.renderOrgMap = renderOrgMap;
 })(window.SY04);

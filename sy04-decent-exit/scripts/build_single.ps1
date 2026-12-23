@@ -18,6 +18,7 @@ $CssOrder = @(
   "src\styles\trpg.css",
   "src\styles\kp.css",
   "src\styles\larp.css",
+  "src\styles\map.css",
   "src\styles\mobile.css"
 )
 
@@ -26,7 +27,8 @@ $DataOrder = @(
   "data\characters.js",
   "data\relationships.js",
   "data\incidents.js",
-  "data\kp_rules.js"
+  "data\kp_rules.js",
+  "data\city_map.js"
 )
 
 $ModDir = Join-Path $Root "modules"
@@ -45,15 +47,16 @@ $AppOrder = @(
   "src\app\kp_console.js",
   "src\app\ledger.js",
   "src\app\handbook.js",
-  "src\app\larp_stage.js"
+  "src\app\larp_stage.js",
+  "src\app\city_map.js"
 )
 
 $RequiredDomIds = @(
   "gate", "gateTitle", "gateBtn", "app", "brandTitle", "modeSwitch",
-  "archiveNavBtn", "kpNavBtn", "larpNavBtn", "clearanceSwitch",
+  "archiveNavBtn", "mapNavBtn", "kpNavBtn", "larpNavBtn", "clearanceSwitch",
   "handbookBtn", "backGateBtn", "rosterList", "searchInput", "dept",
   "dossier", "orgMap", "relations", "timeline", "outing",
-  "kpConsole", "larpStage", "handbook", "hbBody"
+  "cityMap", "kpConsole", "larpStage", "handbook", "hbBody"
 )
 
 function Read-Utf8($path) {
