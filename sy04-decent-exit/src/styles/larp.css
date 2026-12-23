@@ -1,0 +1,762 @@
+/* ==========================================================================
+   剧本杀分幕防剧透系统（#larpStage）· 浅色纸感 Lv.1 / 暗房胶片 Lv.2-3
+   ========================================================================== */
+.app.is-larp-active .layout,
+.app.is-larp-active .panel.wide:not(.larp-stage) {
+  display: none !important;
+}
+
+.larp-stage {
+  margin-top: 24px;
+  scroll-margin-top: 84px;
+}
+
+.larp-topbar-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.larp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.larp-head-main { min-width: 0; flex: 1 1 320px; }
+.larp-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.larp-head-actions .btn-line,
+.larp-head-actions .btn-quiet {
+  margin-top: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.larp-meta-strip {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.larp-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.larp-select {
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-serif);
+  font-size: 13.5px;
+}
+
+/* ---------- 席位选择页与 4 位口令门禁 ---------- */
+.larp-seat-wrap {
+  margin-top: 22px;
+}
+.larp-seat-tip {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.larp-seat-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.larp-seat-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, background-color .2s ease;
+}
+.larp-seat-card:hover,
+.larp-seat-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--card);
+  transform: translateY(-2px);
+}
+.larp-seat-card.is-dm {
+  border-top: 3px solid var(--accent);
+}
+.larp-seat-card.is-pl {
+  border-top: 3px solid var(--brass);
+}
+.larp-seat-card.is-pending {
+  border-color: var(--accent);
+  background: var(--card);
+}
+.larp-seat-code {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: var(--ink-2);
+}
+.larp-seat-name {
+  font-family: var(--f-serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.larp-seat-role {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.larp-seat-enter {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.larp-pin-box {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  max-width: 460px;
+}
+.larp-pin-title {
+  font-family: var(--f-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+.larp-pin-sub {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.larp-pin-form {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.larp-pin-input {
+  width: 140px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 16px;
+  letter-spacing: .25em;
+  text-align: center;
+}
+.larp-pin-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.larp-pin-form .btn-line,
+.larp-pin-form .btn-quiet {
+  margin-top: 0;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+.larp-error {
+  margin-top: 8px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+.larp-ok-msg {
+  margin-top: 8px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--brass);
+}
+
+/* ---------- 席位内顶部安全条 ---------- */
+.larp-session-bar {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.larp-session-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.larp-session-name {
+  font-family: var(--f-serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.larp-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.larp-session-actions .btn-line {
+  margin-top: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ---------- 玩家视角：暗码输入 / 分幕剧本 / 秘密 / 笔记 / 线索 ---------- */
+.larp-code-bar {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--brass);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.larp-code-info {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.larp-code-title {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--brass);
+}
+.larp-code-desc {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.larp-code-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.larp-code-input {
+  width: 170px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 13.5px;
+  text-transform: uppercase;
+}
+.larp-code-form .btn-line {
+  margin-top: 0;
+  padding: 7px 14px;
+  font-size: 12px;
+}
+
+.larp-act-tabs {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.larp-act-tab {
+  margin-top: 0;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+.larp-act-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .08);
+}
+.larp-act-tab.is-locked {
+  opacity: .65;
+  border-style: dashed;
+}
+
+.larp-pl-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.larp-script-card,
+.larp-side-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-width: 0;
+}
+.larp-script-title {
+  font-family: var(--f-serif);
+  font-size: 18px;
+  color: var(--ink);
+}
+.larp-script-obj {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--brass);
+  background: var(--card);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.larp-script-body {
+  margin-top: 14px;
+  font-family: var(--f-serif);
+  font-size: 14.5px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+.larp-script-tips {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.larp-locked-box {
+  padding: 36px 20px;
+  border: 1px dashed var(--line);
+  background: var(--card);
+  text-align: center;
+}
+.larp-locked-title {
+  font-family: var(--f-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+.larp-locked-desc {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.larp-side-stack {
+  display: grid;
+  gap: 14px;
+}
+.larp-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.larp-block-head h3 {
+  font-family: var(--f-serif);
+  font-size: 15px;
+  color: var(--ink);
+}
+.larp-shield-btn {
+  margin-top: 0;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+
+.larp-secret-item {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  background: var(--card);
+}
+.larp-secret-item.is-wound {
+  border-left-color: var(--accent);
+}
+.larp-secret-kicker {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--brass);
+}
+.larp-secret-item.is-wound .larp-secret-kicker {
+  color: var(--accent);
+}
+.larp-secret-title {
+  margin-top: 3px;
+  font-family: var(--f-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.larp-secret-text {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.larp-timeline-list {
+  display: grid;
+  gap: 8px;
+}
+.larp-tl-row {
+  padding: 8px 10px;
+  border-left: 2px solid var(--line);
+  background: var(--card);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.larp-tl-time {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--brass);
+  display: block;
+}
+
+.larp-notes-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 13px;
+  line-height: 1.7;
+  resize: vertical;
+}
+.larp-notes-status {
+  margin-top: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+/* ---------- 线索展示区（PL & DM 共用卡片结构） ---------- */
+.larp-sec-head {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.larp-sec-head .sec-title { margin-bottom: 0; }
+
+.larp-loc-group {
+  margin-top: 16px;
+}
+.larp-loc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.larp-loc-name {
+  font-family: var(--f-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.larp-loc-desc {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.larp-clue-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.larp-clue-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.larp-clue-card.is-public {
+  border-left: 3px solid var(--brass);
+}
+.larp-clue-card.is-targeted {
+  border-left: 3px solid var(--accent);
+}
+.larp-clue-card.is-hidden-clue {
+  border-style: dashed;
+  opacity: .84;
+}
+.larp-clue-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.larp-clue-title {
+  font-family: var(--f-serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+.larp-clue-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+.larp-clue-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.larp-clue-actions .btn-line,
+.larp-clue-actions .btn-quiet {
+  margin-top: 0;
+  padding: 4px 9px;
+  font-size: 11px;
+}
+.larp-clue-actions .is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .08);
+}
+.larp-clue-select {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+/* ---------- DM 总控台 ---------- */
+.larp-dm-tabs {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.larp-dm-tab {
+  margin-top: 0;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+.larp-dm-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .08);
+}
+
+.larp-passcode-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.larp-pass-item {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.larp-pass-label {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.larp-pass-val {
+  margin-top: 3px;
+  font-family: var(--f-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--accent);
+}
+
+.larp-act-ctrl-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.larp-act-ctrl-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.larp-act-ctrl-card.is-open {
+  border-left: 3px solid var(--accent);
+  background: var(--card);
+}
+.larp-act-ctrl-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.larp-act-ctrl-acts {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.larp-act-ctrl-acts .btn-line {
+  margin-top: 0;
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.larp-export-bar {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.larp-export-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.larp-export-btns .btn-line {
+  margin-top: 0;
+  padding: 6px 11px;
+  font-size: 11.5px;
+}
+
+.larp-truth-grid {
+  margin-top: 14px;
+  display: grid;
+  gap: 14px;
+}
+.larp-truth-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  background: var(--bg);
+}
+.larp-truth-card.is-accent {
+  border-left-color: var(--accent);
+}
+.larp-truth-card h4 {
+  font-family: var(--f-serif);
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.larp-truth-text {
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+.larp-check-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.larp-choice-row {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.larp-choice-card {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.larp-choice-card label {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.larp-choice-card select {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.larp-endings-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1020px) {
+  .larp-seat-grid,
+  .larp-passcode-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .larp-act-ctrl-grid,
+  .larp-endings-grid,
+  .larp-choice-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .larp-pl-grid,
+  .larp-clue-grid,
+  .larp-check-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .larp-seat-grid,
+  .larp-passcode-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .larp-pin-input,
+  .larp-code-input {
+    font-size: 16px;
+    width: 100%;
+  }
+  .larp-script-card,
+  .larp-side-card {
+    padding: 14px;
+  }
+}

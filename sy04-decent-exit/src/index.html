@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-clearance="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>体面收尾指南</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/gate.css">
+  <link rel="stylesheet" href="styles/dossier.css">
+  <link rel="stylesheet" href="styles/trpg.css">
+  <link rel="stylesheet" href="styles/kp.css">
+  <link rel="stylesheet" href="styles/larp.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+</head>
+<body>
+
+  <!-- ===== 4F 消防门登录页 ===== -->
+  <div id="gate" class="gate" hidden>
+    <div class="gate-door gate-door--left" aria-hidden="true"><span class="door-panel"></span><span class="door-bar"></span></div>
+    <div class="gate-door gate-door--right" aria-hidden="true"><span class="door-panel"></span><span class="door-bar"></span></div>
+    <div class="gate-seam" aria-hidden="true"></div>
+    <div class="gate-ember" aria-hidden="true">
+      <svg class="ember-smoke" viewBox="0 0 60 240" focusable="false">
+        <path class="smoke-a" d="M30 236 C 16 200, 44 168, 28 130 S 42 66, 24 8"/>
+        <path class="smoke-b" d="M33 236 C 48 196, 20 160, 38 118 S 22 56, 38 2"/>
+      </svg>
+      <span class="ember-glow"></span>
+      <span class="ember-dot"></span>
+    </div>
+
+    <p class="gate-corner gate-corner--tl" id="gateTopLeft"></p>
+    <p class="gate-corner gate-corner--tr" id="gateTopRight"></p>
+
+    <section class="gate-card" aria-labelledby="gateTitle">
+      <div class="gate-stamp" id="gateStamp"></div>
+      <h1 class="gate-title" id="gateTitle"></h1>
+      <p class="gate-sub" id="gateSubtitle"></p>
+      <ul class="gate-notice" id="gateNotice"></ul>
+      <dl class="gate-contact" id="gateContact"></dl>
+      <div class="gate-action">
+        <button id="gateBtn" class="gate-btn" type="button"></button>
+        <p class="gate-hint" id="gateHint"></p>
+      </div>
+      <ol class="gate-verify" id="gateVerify" aria-live="polite"></ol>
+    </section>
+
+    <p class="gate-corner gate-corner--bl" id="gateFootLeft"></p>
+    <p class="gate-corner gate-corner--br" id="gateFootRight"></p>
+  </div>
+
+  <!-- ===== 主界面（三模式：档案总览 / 跑团台 / 剧本杀） ===== -->
+  <div id="app" class="app" data-mode="archive" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="title-flip" id="brandTitle"></h1>
+        <p class="brand-code" id="brandCode"></p>
+      </div>
+      <div class="top-actions">
+        <div class="mode-switch" id="modeSwitch" role="group" aria-label="工作模式切换">
+          <button id="archiveNavBtn" class="mode-btn" type="button" data-mode="archive" aria-pressed="true">档案总览</button>
+          <button id="kpNavBtn" class="mode-btn" type="button" data-mode="trpg" aria-pressed="false">跑团台</button>
+          <button id="larpNavBtn" class="mode-btn" type="button" data-mode="larp" aria-pressed="false">剧本杀</button>
+        </div>
+        <div class="clearance" id="clearanceSwitch" role="group"></div>
+        <button id="handbookBtn" class="btn-quiet" type="button" aria-haspopup="dialog"></button>
+        <button id="backGateBtn" class="btn-quiet" type="button"></button>
+      </div>
+    </header>
+    <div id="switchHint" class="switch-hint" role="status" aria-live="polite"></div>
+
+    <!-- 模式一：档案总览 -->
+    <main class="layout archive-only">
+      <aside class="side-col">
+        <section class="panel roster">
+          <p class="kicker" id="rosterKicker"></p>
+          <h2 class="panel-title" id="rosterTitle"></h2>
+          <div class="search">
+            <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false">
+            <button id="searchClear" class="search-clear" type="button" hidden></button>
+          </div>
+          <div class="tabs" id="rosterFilters" role="group"></div>
+          <p class="external-note" id="externalNote" hidden></p>
+          <ul class="roster-list" id="rosterList"></ul>
+          <div class="empty-state" id="rosterEmpty" hidden></div>
+        </section>
+        <section class="panel dept" id="dept"></section>
+      </aside>
+
+      <section class="panel dossier" id="dossier" aria-live="polite"></section>
+    </main>
+
+    <section class="panel wide org-map archive-only" id="orgMap"></section>
+    <section class="panel wide relations archive-only" id="relations"></section>
+    <section class="panel wide timeline archive-only" id="timeline"></section>
+    <section class="panel wide outing archive-only" id="outing"></section>
+
+    <!-- 模式二：精简一体化跑团台（KP 主持幕布 + 4-PL 检定骰盘 + 桌边梗库） -->
+    <section class="panel wide kp-console" id="kpConsole" hidden></section>
+
+    <!-- 模式三：剧本杀分幕防剧透工作台 -->
+    <section class="panel wide larp-stage" id="larpStage" hidden></section>
+
+    <footer class="site-footer">
+      <span id="footLeft"></span>
+      <span id="ghostDate" class="ghost-date" aria-hidden="true"></span>
+      <span id="footRight"></span>
+    </footer>
+  </div>
+
+  <!-- ===== 《员工手册》模态弹窗 ===== -->
+  <div id="handbook" class="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <article class="modal-sheet" id="hbSheet" role="dialog" aria-modal="true" aria-labelledby="hbTitle" tabindex="-1">
+      <button class="modal-close" id="hbClose" type="button" data-close="1"></button>
+      <div id="hbBody"></div>
+    </article>
+  </div>
+
+  <script src="../data/world.js"></script>
+  <script src="../data/characters.js"></script>
+  <script src="../data/relationships.js"></script>
+  <script src="../data/incidents.js"></script>
+  <script src="../data/kp_rules.js"></script>
+  <script src="../modules/G-01.js"></script>
+  <script src="../modules/R-01.js"></script>
+  <script src="../modules/larp_R04.js"></script>
+  <script src="app/main.js"></script>
+  <script src="app/gate.js"></script>
+  <script src="app/dossier.js"></script>
+  <script src="app/relations.js"></script>
+  <script src="app/org.js"></script>
+  <script src="app/trpg.js"></script>
+  <script src="app/kp_console.js"></script>
+  <script src="app/ledger.js"></script>
+  <script src="app/handbook.js"></script>
+  <script src="app/larp_stage.js"></script>
+</body>
+</html>

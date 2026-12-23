@@ -1,0 +1,241 @@
+/* ==========================================================================
+   登录页 · 4F 消防门
+   ========================================================================== */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0b0c0f;
+  color: #E8E3D8;
+  transition: opacity .55s ease;
+}
+.gate.is-leaving { opacity: 0; pointer-events: none; }
+
+.gate-door {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.018), rgba(0,0,0,.18)),
+    #14161a;
+  transition: transform .9s cubic-bezier(.6, .05, .3, 1);
+}
+.gate-door--left { left: 0; border-right: 1px solid #050608; }
+.gate-door--right { right: 0; border-left: 1px solid #1f2228; }
+.door-panel {
+  position: absolute;
+  inset: 8% 14%;
+  border: 1px solid rgba(232, 227, 216, .035);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .35);
+}
+.door-bar {
+  position: absolute;
+  top: 56%;
+  height: 10px;
+  width: 46%;
+  border: 1px solid rgba(232, 227, 216, .06);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.2));
+}
+.gate-door--left .door-bar { right: 6%; }
+.gate-door--right .door-bar { left: 6%; }
+
+.gate-seam {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 150, 80, .025) 45%, rgba(255, 140, 60, .09) 82%, transparent 100%);
+  filter: blur(.6px);
+}
+
+.gate.is-opening .gate-door--left { transform: translateX(-7%); }
+.gate.is-opening .gate-door--right { transform: translateX(7%); }
+
+/* 余烬微光 */
+.gate-ember {
+  position: absolute;
+  left: calc(50% + 3px);
+  bottom: 11%;
+  width: 60px;
+  height: 260px;
+  pointer-events: none;
+}
+.ember-dot {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #ffb070;
+  box-shadow: 0 0 6px 2px rgba(255, 128, 48, .45);
+  opacity: .5;
+  animation: ember-breathe 5.6s ease-in-out infinite;
+}
+.ember-glow {
+  position: absolute;
+  left: -22px; bottom: -22px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 130, 50, .16), rgba(255, 130, 50, 0) 70%);
+  animation: ember-breathe 5.6s ease-in-out infinite;
+}
+.ember-smoke {
+  position: absolute;
+  left: -28px; bottom: 4px;
+  width: 60px; height: 240px;
+  overflow: visible;
+}
+.ember-smoke path {
+  fill: none;
+  stroke: rgba(220, 214, 204, .07);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: blur(3px);
+}
+.smoke-a { animation: smoke-drift 13s ease-in-out infinite; }
+.smoke-b { animation: smoke-drift 17s ease-in-out infinite -6s; }
+
+@keyframes ember-breathe {
+  0%, 100% { opacity: .22; transform: scale(.85); }
+  50% { opacity: .78; transform: scale(1.08); }
+}
+@keyframes smoke-drift {
+  0% { transform: translate(0, 12px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(6px, -46px); opacity: 0; }
+}
+
+.gate-corner {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: #6f6a61;
+}
+.gate-corner--tl { top: 22px; left: 28px; }
+.gate-corner--tr { top: 22px; right: 28px; text-align: right; }
+.gate-corner--bl { bottom: 22px; left: 28px; }
+.gate-corner--br { bottom: 22px; right: 28px; text-align: right; }
+
+.gate-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 88vw);
+  padding: 52px 48px 40px;
+  background: rgba(14, 16, 19, .62);
+  border: 1px solid rgba(232, 227, 216, .06);
+  -webkit-backdrop-filter: blur(14px) saturate(.8);
+  backdrop-filter: blur(14px) saturate(.8);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  transition: opacity .5s ease .15s, transform .5s ease .15s;
+}
+.gate.is-opening .gate-card { opacity: 0; transform: scale(.985); }
+.gate.is-stamping .gate-card { animation: card-thud .32s ease .18s; }
+
+.gate-title {
+  font-family: var(--f-serif);
+  font-size: clamp(24px, 4.2vw, 34px);
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.35;
+  color: #EDE8DC;
+}
+.gate-sub {
+  margin-top: 14px;
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  color: #8C867A;
+}
+.gate-struck {
+  margin-right: .8em;
+  color: #6f6a61;
+  text-decoration: none;
+  background-image: linear-gradient(#BA3B32, #BA3B32);
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 100% 1.5px;
+}
+.gate[data-variant="lv3"] .gate-sub-text { color: #C29B56; }
+.gate[data-variant="lv3"] .gate-title { color: #E8E3D8; }
+.gate[data-variant="lv3"] .ember-dot { background: #ff8a5c; }
+
+.gate-notice {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(232, 227, 216, .08);
+}
+.gate-notice li {
+  position: relative;
+  padding-left: 16px;
+  margin: 6px 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #a39d90;
+}
+.gate-notice li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .9em;
+  width: 6px; height: 1px;
+  background: #5a564f;
+}
+
+.gate-action { position: relative; margin-top: 30px; }
+.gate-btn {
+  padding: 11px 34px;
+  background: transparent;
+  border: 1px solid rgba(232, 227, 216, .3);
+  border-radius: 1px;
+  color: #E8E3D8;
+  font-family: var(--f-serif);
+  font-size: 14px;
+  letter-spacing: .32em;
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, background-color .3s ease;
+}
+.gate-btn:hover, .gate-btn:focus-visible { border-color: #C29B56; color: #C29B56; background: rgba(194, 155, 86, .04); }
+.gate-btn:disabled { cursor: default; opacity: .5; }
+.gate-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: #6f6a61;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.gate-btn:hover + .gate-hint, .gate-btn:focus-visible + .gate-hint { opacity: 1; }
+
+.gate-verify {
+  min-height: 66px;
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #8C867A;
+}
+.verify-line { animation: verify-flash .32s steps(4) both; }
+.verify-line.is-final { color: #C29B56; }
+@keyframes verify-flash {
+  0% { opacity: 0; }
+  40% { opacity: .9; }
+  60% { opacity: .2; }
+  100% { opacity: 1; }
+}
+
+.gate-stamp {
+  position: absolute;
+  top: 26px; right: 28px;
+  opacity: 0;
+}
+.gate.is-stamping .gate-stamp { opacity: 1; }
+@keyframes card-thud {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(2px); }
+  70% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+

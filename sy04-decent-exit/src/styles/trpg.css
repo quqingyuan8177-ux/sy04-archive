@@ -1,0 +1,648 @@
+/* ==========================================================================
+   卷宗台账与开放时间线（#timeline）
+   ========================================================================== */
+.rel-hint--core { margin-top: 2px; opacity: .82; }
+.timeline { scroll-margin-top: 90px; }
+.tl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.tl-subhead { margin-top: 28px; margin-bottom: 12px; }
+
+.tl-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tl-phase {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: transparent;
+  transition: border-color var(--t-theme) ease;
+}
+.tl-phase.is-active {
+  border-color: var(--accent);
+  border-left-width: 3px;
+}
+.tl-phase-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: var(--ink-2);
+}
+.tl-phase-id { color: var(--ink); font-weight: 600; }
+.tl-phase.is-active .tl-phase-status { color: var(--accent); }
+.tl-phase-title {
+  margin-top: 8px;
+  font-family: var(--f-serif);
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+.tl-phase-range {
+  margin-top: 4px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--brass);
+}
+.tl-phase-desc {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.tl-phase-desc.is-locked { font-family: var(--f-mono); opacity: .75; }
+
+.tl-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.tl-filters { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.tl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-act-btn { margin-top: 0; padding: 5px 10px; font-size: 11.5px; }
+
+.tl-flow {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+.tl-empty { color: var(--ink-2); font-size: 13px; padding: 18px 0; }
+
+/* 留白开放插槽 */
+.tl-slot {
+  padding: 16px 20px;
+  border: 1px dashed var(--line);
+  background: rgba(127, 120, 108, .035);
+}
+.tl-slot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.tl-slot-pos {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--ink-2);
+}
+.tl-slot-tone {
+  margin-top: 8px;
+  font-family: var(--f-serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+.tl-slot-note, .tl-slot-fit {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.tl-slot-fit { font-family: var(--f-mono); font-size: 11px; opacity: .88; }
+
+/* 卷宗卡片 */
+.tl-case {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  padding: 18px 20px;
+  background: var(--card);
+  transition: border-color var(--t-theme) ease, background-color var(--t-theme) ease;
+}
+.tl-case--anchor { border-left-color: var(--accent); }
+.tl-case--module { border-left-color: var(--brass); }
+.tl-case.is-locked { opacity: .82; }
+
+.tl-case-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+.tl-case-main { min-width: 0; flex: 1; }
+.tl-case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.tl-case-id { color: var(--ink); font-weight: 600; letter-spacing: .08em; }
+.tl-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tl-badge--anchor { border-color: var(--accent); color: var(--accent); }
+.tl-badge--module { border-color: var(--brass); color: var(--brass); }
+.tl-badge--slot { border-style: dashed; color: var(--ink-2); }
+.tl-badge--fs-hard { border-color: var(--accent); color: var(--accent); }
+.tl-badge--fs-soft { border-color: var(--brass); color: var(--brass); }
+
+.tl-tier-struck {
+  margin-right: 8px;
+  color: var(--ink-2);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 100% 1.5px;
+}
+.tl-tier-actual { color: var(--accent); }
+.tl-case-title {
+  margin-top: 8px;
+  font-family: var(--f-serif);
+  font-size: 18px;
+  letter-spacing: .06em;
+  line-height: 1.4;
+}
+.tl-case-goal {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.tl-case-lock {
+  margin-top: 6px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.tl-case-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-width: 96px;
+}
+.tl-tog { margin-top: 0; padding: 4px 10px; font-size: 11.5px; white-space: nowrap; }
+
+.stamp--mini.stamp--G { width: 62px; height: 62px; font-size: 10.5px; letter-spacing: .08em; }
+.stamp--mini.stamp--D { padding: 5px 10px; font-size: 12px; letter-spacing: .12em; }
+.stamp--mini.stamp--R { padding: 4px 10px; border-width: 2px; font-size: 13px; letter-spacing: .14em; }
+
+.tl-case-body {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.tl-dl { margin: 0; display: grid; gap: 10px; }
+.tl-field { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 14px; }
+.tl-field dt {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: var(--ink-2);
+  padding-top: 3px;
+}
+.tl-field dd { margin: 0; font-size: 13px; line-height: 1.8; }
+
+.tl-cast {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.tl-cast-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--ink-2); }
+.tl-cast-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.tl-cast-btn {
+  background: transparent;
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease;
+}
+.tl-cast-btn:hover, .tl-cast-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+/* 留白三原则 */
+.tl-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tl-prin {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+}
+.tl-prin-title {
+  font-family: var(--f-serif);
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+.tl-prin-desc {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* 伏笔追踪表 */
+.tl-fs-list { border-top: 1px solid var(--line); }
+.tl-fs-item {
+  display: grid;
+  grid-template-columns: 46px 88px minmax(0, 1fr) auto;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.tl-fs-id { font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); }
+.tl-fs-body { min-width: 0; }
+.tl-fs-locked { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2); }
+.tl-fs-meta { display: flex; gap: 12px; align-items: center; font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.tl-fs-jump {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  padding: 0 2px;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tl-fs-jump:hover, .tl-fs-jump:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 900px) {
+  .tl-phases, .tl-principles { grid-template-columns: minmax(0, 1fr); }
+  .tl-case-head { flex-direction: column; gap: 12px; }
+  .tl-case-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .tl-field { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tl-fs-item { grid-template-columns: 46px auto minmax(0, 1fr); gap: 6px 10px; }
+  .tl-fs-body { grid-column: 1 / -1; }
+  .tl-fs-meta { grid-column: 1 / -1; flex-wrap: wrap; }
+}
+
+
+/* ==========================================================================
+   跑团 / 剧本杀检定终端、角色卡、线索卡与黑幽默语料库
+   ========================================================================== */
+.trpg-desk { scroll-margin-top: 90px; }
+.trpg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.trpg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  margin-top: 22px;
+}
+.trpg-roller, .trpg-banter { min-width: 0; }
+.trpg-roller {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.trpg-active-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.trpg-meta-label {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+}
+.trpg-active-name { font-family: var(--f-serif); font-size: 16px; letter-spacing: .06em; }
+.trpg-skills { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 14px; }
+.trpg-skill-btn {
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+}
+.trpg-skill-btn:hover, .trpg-skill-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .06);
+}
+.trpg-hint { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+.trpg-target-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.trpg-num-input {
+  width: 78px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 15px;
+  text-align: center;
+}
+.trpg-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.trpg-roll-btn { margin-top: 0; padding: 7px 14px; font-size: 12px; }
+.trpg-roll-btn.is-primary { border-color: var(--accent); color: var(--accent); }
+.trpg-clr-btn { margin-left: auto; font-size: 11.5px; }
+.trpg-clr-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+.trpg-logs { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.trpg-empty { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
+.trpg-log-list { margin-top: 8px; display: grid; gap: 8px; }
+.trpg-log-item {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  background: var(--card);
+}
+.trpg-log-item.is-latest { border-left-color: var(--accent); }
+.trpg-log-item.is-crit, .trpg-log-item.is-extreme { border-left-color: var(--brass); }
+.trpg-log-item.is-fumble { border-left-color: var(--accent); }
+.trpg-log-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+}
+.trpg-log-who { color: var(--ink-2); }
+.trpg-log-val { font-size: 15px; font-weight: 600; color: var(--ink); }
+.trpg-outcome {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+}
+.trpg-outcome.is-crit, .trpg-outcome.is-extreme { border-color: var(--brass); color: var(--brass); }
+.trpg-outcome.is-hard, .trpg-outcome.is-ok { color: var(--ink); }
+.trpg-outcome.is-fail, .trpg-outcome.is-fumble { border-color: var(--accent); color: var(--accent); }
+.trpg-log-note { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+
+.trpg-b-filters { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
+.trpg-b-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.trpg-b-card {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.trpg-b-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trpg-b-speaker { font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); }
+.trpg-b-line { margin-top: 5px; font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); line-height: 1.7; }
+.trpg-b-ctx { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
+
+/* 单人档案内的跑团角色卡与黑幽默块 */
+.dark-quote-list li::before { background: var(--brass); opacity: .75; }
+.trpg-char-card {
+  margin-top: 30px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  background: rgba(127, 120, 108, .035);
+}
+.trpg-char-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.trpg-char-title { margin-bottom: 0; }
+.trpg-jump-btn { margin-top: 0; padding: 4px 10px; font-size: 11.5px; }
+.trpg-dl { grid-template-columns: 84px minmax(0, 1fr); }
+.trpg-char-card .field { margin-top: 14px; }
+
+/* 卷宗卡片内的线索卡（Handout） */
+.tl-handouts {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.tl-ho-heading {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+.tl-ho-card {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+}
+.tl-ho-card:last-child { margin-bottom: 0; }
+.tl-ho-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+.tl-ho-id {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--accent);
+  letter-spacing: .08em;
+}
+.tl-ho-title { font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); }
+.tl-ho-body {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--f-sans);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.tl-ho-locked { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .trpg-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .trpg-roller { padding: 14px; }
+  .trpg-num-input { font-size: 16px; }
+  .trpg-b-list { max-height: 360px; }
+  .trpg-dl { grid-template-columns: 72px minmax(0, 1fr); }
+  .trpg-char-card { padding: 14px; }
+}
+
+
+/* ==========================================================================
+   v6 新增：对外马甲架构、角色对外身份卡、可调席位提示、4-PL 快速切换栏
+   ========================================================================== */
+.org-map { scroll-margin-top: 90px; }
+.org-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.org-meta { margin-top: 18px; grid-template-columns: 112px minmax(0, 1fr); }
+.org-subhead { margin-top: 26px; margin-bottom: 12px; }
+.org-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.org-dept-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.org-dept-card.is-core {
+  border-color: var(--accent);
+  border-left-width: 3px;
+}
+.org-dept-code {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brass);
+  letter-spacing: .12em;
+}
+.org-dept-card.is-core .org-dept-code { color: var(--accent); }
+.org-dept-fake {
+  margin-top: 6px;
+  font-family: var(--f-serif);
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.org-dept-true {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.org-dept-true.is-locked {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  opacity: .75;
+}
+.org-dept-duty { margin-top: 8px; font-size: 12px; line-height: 1.7; color: var(--ink); }
+.org-dept-hint { margin-top: 6px; font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-2); }
+
+.org-liaison-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.org-liaison-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12.5px;
+}
+.org-liaison-kind { font-family: var(--f-serif); color: var(--ink); }
+.org-liaison-desc { color: var(--ink-2); line-height: 1.7; }
+
+/* 单人档：可调席位提示 & 对外马甲卡 */
+.adj-banner {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px dashed var(--brass);
+  background: rgba(154, 118, 56, .06);
+}
+.adj-title {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  color: var(--brass);
+}
+.adj-body { margin-top: 4px; font-size: 12.5px; line-height: 1.8; color: var(--ink); }
+
+.cover-card {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-2);
+  background: var(--bg);
+}
+.cover-title { margin-bottom: 10px; }
+.cover-dl { grid-template-columns: 118px minmax(0, 1fr); }
+
+/* 4-PL 快速切换栏 */
+.trpg-pl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.trpg-pl-btn {
+  margin-top: 0;
+  padding: 6px 14px;
+  font-family: var(--f-serif);
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+.trpg-pl-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .07);
+}
+.rel-node.is-anchor-slot circle { opacity: .65; stroke-dasharray: 4 3; }
+
+@media (max-width: 900px) {
+  .org-dept-grid, .org-liaison-list { grid-template-columns: minmax(0, 1fr); }
+  .org-meta, .cover-dl, .org-liaison-item { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+
+/* 登录页：虚构部门地址、邮编与联系电话 */
+.gate-contact {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px dashed rgba(232, 227, 216, .14);
+  background: rgba(8, 10, 13, .42);
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 5px 12px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+.gate-contact dt {
+  color: #8C867A;
+  letter-spacing: .12em;
+}
+.gate-contact dd {
+  margin: 0;
+  color: #D8D2C5;
+  word-break: break-word;
+}
+.gate[data-variant="lv3"] .gate-contact {
+  border-color: rgba(194, 155, 86, .28);
+}
+.gate[data-variant="lv3"] .gate-contact dd {
+  color: #E8E3D8;
+}
+@media (max-width: 900px) {
+  .gate-contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+  .gate-contact dd { margin-bottom: 6px; }
+  .gate-contact dd:last-child { margin-bottom: 0; }
+}
+
