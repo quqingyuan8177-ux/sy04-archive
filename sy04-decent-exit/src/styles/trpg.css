@@ -366,6 +366,44 @@
   color: var(--ink-2);
 }
 
+/* 可折叠暗线追踪块 */
+.tl-fs-box {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  background: var(--bg);
+  transition: border-color var(--t-theme) ease, background-color var(--t-theme) ease;
+}
+.tl-fs-box.is-open > .tl-fs-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.tl-fs-code {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--brass);
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--brass);
+}
+.tl-fs-panel {
+  border-top: 0;
+  padding: 6px 16px 10px;
+}
+.tl-fs-panel .tl-fs-item:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 900px) {
+  .tl-fs-panel { padding: 4px 12px 8px; }
+}
+
 /* 伏笔追踪表 */
 .tl-fs-list { border-top: 1px solid var(--line); }
 .tl-fs-item {
@@ -404,132 +442,8 @@
 
 
 /* ==========================================================================
-   跑团 / 剧本杀检定终端、角色卡、线索卡与黑幽默语料库
+   单人档案机制卡与卷宗线索卡
    ========================================================================== */
-.trpg-desk { scroll-margin-top: 90px; }
-.trpg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
-.trpg-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 28px;
-  margin-top: 22px;
-}
-.trpg-roller, .trpg-banter { min-width: 0; }
-.trpg-roller {
-  padding: 20px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.trpg-active-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-.trpg-meta-label {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .14em;
-  color: var(--ink-2);
-}
-.trpg-active-name { font-family: var(--f-serif); font-size: 16px; letter-spacing: .06em; }
-.trpg-skills { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 14px; }
-.trpg-skill-btn {
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--f-mono);
-  font-size: 11.5px;
-  transition: border-color .25s ease, color .25s ease, background-color .25s ease;
-}
-.trpg-skill-btn:hover, .trpg-skill-btn.is-active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(162, 59, 50, .06);
-}
-.trpg-hint { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
-.trpg-target-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-.trpg-num-input {
-  width: 78px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 1px;
-  background: var(--card);
-  color: var(--ink);
-  font-family: var(--f-mono);
-  font-size: 15px;
-  text-align: center;
-}
-.trpg-btns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-.trpg-roll-btn { margin-top: 0; padding: 7px 14px; font-size: 12px; }
-.trpg-roll-btn.is-primary { border-color: var(--accent); color: var(--accent); }
-.trpg-clr-btn { margin-left: auto; font-size: 11.5px; }
-.trpg-clr-btn:disabled { opacity: .35; cursor: not-allowed; }
-
-.trpg-logs { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
-.trpg-empty { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
-.trpg-log-list { margin-top: 8px; display: grid; gap: 8px; }
-.trpg-log-item {
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--line);
-  background: var(--card);
-}
-.trpg-log-item.is-latest { border-left-color: var(--accent); }
-.trpg-log-item.is-crit, .trpg-log-item.is-extreme { border-left-color: var(--brass); }
-.trpg-log-item.is-fumble { border-left-color: var(--accent); }
-.trpg-log-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 12px;
-  font-family: var(--f-mono);
-  font-size: 12px;
-}
-.trpg-log-who { color: var(--ink-2); }
-.trpg-log-val { font-size: 15px; font-weight: 600; color: var(--ink); }
-.trpg-outcome {
-  margin-left: auto;
-  padding: 0 6px;
-  border: 1px solid var(--line);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-}
-.trpg-outcome.is-crit, .trpg-outcome.is-extreme { border-color: var(--brass); color: var(--brass); }
-.trpg-outcome.is-hard, .trpg-outcome.is-ok { color: var(--ink); }
-.trpg-outcome.is-fail, .trpg-outcome.is-fumble { border-color: var(--accent); color: var(--accent); }
-.trpg-log-note { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
-
-.trpg-b-filters { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
-.trpg-b-list {
-  margin-top: 14px;
-  display: grid;
-  gap: 10px;
-  max-height: 410px;
-  overflow-y: auto;
-  padding-right: 4px;
-  -webkit-overflow-scrolling: touch;
-}
-.trpg-b-card {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.trpg-b-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.trpg-b-speaker { font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); }
-.trpg-b-line { margin-top: 5px; font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); line-height: 1.7; }
-.trpg-b-ctx { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
-
 /* 单人档案内的跑团角色卡与黑幽默块 */
 .dark-quote-list li::before { background: var(--brass); opacity: .75; }
 .trpg-char-card {
@@ -548,7 +462,6 @@
   margin-bottom: 12px;
 }
 .trpg-char-title { margin-bottom: 0; }
-.trpg-jump-btn { margin-top: 0; padding: 4px 10px; font-size: 11.5px; }
 .trpg-dl { grid-template-columns: 84px minmax(0, 1fr); }
 .trpg-char-card .field { margin-top: 14px; }
 
@@ -598,10 +511,6 @@
 .tl-ho-locked { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2); }
 
 @media (max-width: 900px) {
-  .trpg-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .trpg-roller { padding: 14px; }
-  .trpg-num-input { font-size: 16px; }
-  .trpg-b-list { max-height: 360px; }
   .trpg-dl { grid-template-columns: 72px minmax(0, 1fr); }
   .trpg-char-card { padding: 14px; }
 }
@@ -703,25 +612,6 @@
 .stance-title { margin-bottom: 0; }
 .stance-badge { border-color: var(--brass); color: var(--brass); }
 
-/* 4-PL 快速切换栏 */
-.trpg-pl-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0 14px;
-}
-.trpg-pl-btn {
-  margin-top: 0;
-  padding: 6px 14px;
-  font-family: var(--f-serif);
-  font-size: 13px;
-  letter-spacing: .06em;
-}
-.trpg-pl-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(162, 59, 50, .07);
-}
 .rel-node.is-anchor-slot circle { opacity: .65; stroke-dasharray: 4 3; }
 
 @media (max-width: 900px) {
@@ -769,3 +659,16 @@
   .gate-contact dd:last-child { margin-bottom: 0; }
 }
 
+.tl-fs-plain {
+  display: block;
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.org-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

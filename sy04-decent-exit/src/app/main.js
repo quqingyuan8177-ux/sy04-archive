@@ -23,7 +23,6 @@ window.SY04 = window.SY04 || {};
   var UEG = U.easterEggs || {};
   var UEGG = U.emptyStateGroup || {};
   var UTL = U.timeline || {};
-  var UTR = U.trpg || {};
   var UORG = U.org || {};
   var CORG = W.coverOrg || {};
   var L = U.labels || {};
@@ -130,7 +129,9 @@ window.SY04 = window.SY04 || {};
     query: '',
     filter: 'all',
     dim: 'all',
+    orgOpen: false,
     relOpen: false,
+    outingOpen: false,
     rosterCollapsed: false,
     openRosterGroups: { formal: true },
     openGlossaryGroups: {},
@@ -139,6 +140,7 @@ window.SY04 = window.SY04 || {};
     tlFilter: 'all',
     openTiers: {},
     openCases: {},
+    fsOpen: false,
     kpHighlightClause: '',
     larpMode: false
   };
@@ -409,7 +411,7 @@ window.SY04 = window.SY04 || {};
 
   S.W = W; S.CHARS = CHARS; S.RELS = RELS; S.LAYOUT = LAYOUT; S.TL = TL;
   S.META = META; S.GATE = GATE; S.U = U; S.UC = UC; S.US = US; S.UE = UE; S.UR = UR;
-  S.UCH = UCH; S.UO = UO; S.UEG = UEG; S.UEGG = UEGG; S.UTL = UTL; S.UTR = UTR; S.UORG = UORG;
+  S.UCH = UCH; S.UO = UO; S.UEG = UEG; S.UEGG = UEGG; S.UTL = UTL; S.UORG = UORG;
   S.CORG = CORG; S.L = L; S.F = F; S.LD = LD; S.HB = HB; S.PRESETS = PRESETS;
   S.SVGNS = SVGNS; S.root = root;
   S.LIFE_KEYS = LIFE_KEYS; S.LV2_KEYS = LV2_KEYS; S.LV3_KEYS = LV3_KEYS; S.SKIP_KEYS = SKIP_KEYS; S.FILTER_KEYS = FILTER_KEYS;

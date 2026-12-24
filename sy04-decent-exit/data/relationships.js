@@ -18,8 +18,8 @@ window.RELATIONSHIPS = [
   { source: "SY04-01", target: "SY04-02", dimension: "stamina", label: "残血队尾：掉队低气压骂人 → 晚上恢复要照片", minClearance: 1, dashed: false },
 
   /* ---- 二次元与隐藏爱好 ---- */
-  { source: "SY04-02", target: "SY04-03", dimension: "acg", label: "明装“二次元皇帝” ↔ 暗藏恋游", minClearance: 2, dashed: true, curve: 70 },
-  { source: "SY04-03", target: "EXT-01", dimension: "acg", label: "暗藏恋游 ↔ 编外动漫博士", minClearance: 2, dashed: true, curve: 56 },
+  { source: "SY04-02", target: "SY04-03", dimension: "acg", label: "明装“二次元皇帝” ↔ 暗藏 Galgame", minClearance: 2, dashed: true, curve: 70 },
+  { source: "SY04-03", target: "EXT-01", dimension: "acg", label: "暗藏 Galgame ↔ 编外动漫博士", minClearance: 2, dashed: true, curve: 56 },
   { source: "SY04-02", target: "EXT-01", dimension: "acg", label: "番剧安利 ↔ 动漫博士远程连线考据", minClearance: 2, dashed: true },
   { source: "SY04-03", target: "SY04-01", dimension: "acg", label: "“认罪选手”与“冷面拍板人”（滑跪 ↔ 兜底）", minClearance: 1, dashed: false },
 
@@ -32,7 +32,7 @@ window.RELATIONSHIPS = [
   { source: "SY04-02", target: "SY04-00", dimension: "secrets", label: "帮铁哥们鱼哥挡保洁，实防抽屉里的旧档涂黑签字", minClearance: 3, dashed: true },
   { source: "SY04-03", target: "SY04-00", dimension: "secrets", label: "对第五张桌深处遗物有既视感", minClearance: 3, dashed: true },
   { source: "SY04-04", target: "SY04-00", dimension: "secrets", label: "0% 不知情 · 只当是鱼哥留守桌", minClearance: 3, dashed: true },
-  { source: "EXT-02", target: "SY04-00", dimension: "secrets", label: "名义现主（在南洲）· 跨时差否认旧帆布包", minClearance: 2, dashed: true }
+  { source: "EXT-02", target: "SY04-00", dimension: "secrets", label: "名义现主（在澳洲）· 跨时差否认旧帆布包", minClearance: 2, dashed: true }
 ];
 
 window.RELATIONSHIP_LAYOUT = {

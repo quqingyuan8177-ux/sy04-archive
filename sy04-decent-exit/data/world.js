@@ -1,6 +1,6 @@
 /*
  * data/world.js
- * 单一数据源：双层标题、一处四司（四区散落）架构、四部互嫌生态、登录门禁、全站微文案、跑团语料、员工手册、团建预设。
+ * 单一数据源：双层标题、一处四司（四区散落）架构、四部互嫌生态、登录门禁、全站微文案、员工手册、团建预设。
  */
 window.WORLD_DATA = {
   meta: {
@@ -62,7 +62,7 @@ window.WORLD_DATA = {
         nameFake: "衡度风控与合规事务所有限公司",
         englishFake: "HengDu Risk & Audit Co., Ltd.",
         nameTrue: "第三契约审计组（高危规则、财务内审与心理评估）",
-        district: "滨江核心商务区",
+        district: "滨江商务区 CBD",
         address: "汐川市 滨江商务区 镜湖大道 88 号 衡度中心 19F",
         postal: "904319",
         phone: "0904-5550-0319",
@@ -80,7 +80,7 @@ window.WORLD_DATA = {
         postal: "904044",
         phone: "0904-5550-0414",
         duty: "全处最穷的一线收尾组，专接前三部踢下来的边角料、跨级虚标单与历史未核销遗留；靠性格缺口与文字拆条硬刚怪谈。",
-        slotHint: "静港四部：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 第五张桌（SY04-00，表层鱼哥南洲留守位 / 暗层前任残档）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
+        slotHint: "静港四部：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 第五张桌（SY04-00，表层鱼哥澳洲留守位 / 暗层前任残档）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
       }
     ],
     rivalries: [
@@ -147,7 +147,7 @@ window.WORLD_DATA = {
       hoverHint: "确认本人非无辜访客",
       verifySequence: ["正在核对工牌与对外马甲……", "跨区协作状态：正常", "准予通行"],
       footerLeft: "AXCS 内部留档 · 差旅与打火机报销请附原始票据提交 SY-03 内审",
-      footerRight: "AXCS ·《体面收尾指南》· 内部档案与剧本杀"
+      footerRight: "AXCS ·《体面收尾指南》· 世界观交互档案"
     },
     lv3: {
       topLeft: "SY-04 // 越界档案入口",
@@ -178,9 +178,9 @@ window.WORLD_DATA = {
       lv1Label: "Lv.1 公开台账",
       lv2Label: "Lv.2 灰区备注",
       lv3Label: "Lv.3 绝密卷宗",
-      switchHintLv1: "已切回 PL 公开台账视图。眼不见为净。",
+      switchHintLv1: "已切回公开台账视图。眼不见为净。",
       switchHintLv2: "正在调取线索灰区备注与四司暗线。以下内容仅限车队内部传阅。",
-      switchHintLv3: "KP / DM 绝密视角已解锁。阅读记录已归档，请保持体面。",
+      switchHintLv3: "绝密卷宗与开发对照视角已解锁。阅读记录已归档，请保持体面。",
       lv3FooterGhostDate: "上次核对日期：半年前 · ████/██/██（已划除）",
       backToGateBtn: "退回消防门外",
       orgNavBtn: "四司架构",
@@ -202,7 +202,7 @@ window.WORLD_DATA = {
       filterGuest: "GUEST 共友 / 旧识",
       filterCaseLinked: "CASE 涉案 / 旧缘",
       formalNote: "本组 4 名同事为常驻核心成员及剧本杀固定 4 席；每人均配有对外普通职场马甲。",
-      anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴南洲留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
+      anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴澳留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
       externalNote: "编外人员不占核心 4 席，仅作场外顾问 / 远程 NPC 轻量建档。",
       otherDeptNote: "含 SY-04 上司俞sir 以及 SY-01（磐固）/ SY-02（灰镜）/ SY-03（衡度）开放人设槽位，后续可直接替换为现实朋友人设。",
       liaisonNote: "与四家壳公司日常对接的普通社会人员（物业、律所、公证、殡仪、旧货贩等），默认不知晓里层异常，可随时替换。",
@@ -322,6 +322,9 @@ window.WORLD_DATA = {
       subLv1: "对外注册为四家分属临港、高新、滨江、静港的独立民营公司，互不隶属，仅在业务边缘互走外包。",
       subLv3: "四组物理分散、共用暗线派单群；既互为兄弟部门又常年互相嫌弃，同时为外部第三方组织预留了充足的城市留白。",
       openMapBtn: "打开汐川市态势地图 →",
+      expandBtn: "展开四司架构",
+      collapseBtn: "收起四司架构",
+      collapsedHint: "默认折叠以保持页面简洁；点右侧按钮可展开查看一处四司对照、跨区互嫌生态与外界对接接口，或直接进入汐川地图。",
       companyFakeLabel: "对外壳公司格局",
       companyEnglishLabel: "第四部门专属马甲",
       companyTrueLabel: "内部真实体系",
@@ -340,27 +343,30 @@ window.WORLD_DATA = {
     },
     outingSimulator: {
       title: "常去地点与团建去向备忘录",
-      subtitle: "内部只读备忘（出勤收尾 / 聚餐选址速查，无互动推演）",
+      subtitle: "内部只读备忘（出勤收尾 / 聚餐选址速查）",
+      expandBtn: "展开备忘录",
+      collapseBtn: "收起备忘录",
+      collapsedHint: "默认折叠；点击右侧按钮可展开查看清吧、KTV、大排档等 6 类常去地点的分流与雷区备忘。",
       intro: "本组在烟瘾、酒量、体能与噪音耐受上几乎不存在交集，外加共友聚餐偶发酒后事故，现将大家常去或可能前往的去向汇总为只读备忘录供日常查阅。",
       promptEmpty: "暂无备忘条目。",
-      disclaimer: "注：清吧与 量贩歌房 系目前实测唯一 100% 兼容全部正式成员的安全去向；若约上共友大倪（GUEST-01）吃宵夜，切记严格控酒。",
+      disclaimer: "注：清吧与KTV系目前实测唯一 100% 兼容全部正式成员的安全去向；若约上共友大倪（GUEST-01）吃宵夜，切记严格控酒。",
       lv3Footnote: "补充备注：聚餐并非浪费经费。只要这几个人还在抱怨啤酒太贵、走路太累或别人太吵，通常说明他们暂时还没滑向另一边。",
       triggerLabel: "常见状况 / 注意事项",
       roomSplitLabel: "人员分流",
       venues: {
         clearbar: "清吧",
-        ktv: "量贩歌房",
+        ktv: "KTV",
         nightstall: "大排档 / 厚切炭烤与便利店路边喝",
         netcafe: "网吧",
         club: "夜店",
-        akiba: "动漫街 / 东町旧漫巷"
+        akiba: "动漫街 / 秋叶原"
       }
     },
     timeline: {
       titleLv1: "事件编号台账（模组池）",
-      titleLv3: "事件编号台账（KP 主持 / 暗线视图）",
+      titleLv3: "事件编号台账（全量暗线 / 开发视图）",
       subtitleLv1: "取消分卷束缚，全部事件仅以跳号编号（G / D / R）独立管理；每单自带马甲入场方式，随时可插新事件与新人物。",
-      subtitleLv3: "KP 视图：虚标分级、线索卡（Handout）与半年前残留均已开放；可按编号自由调序开团。",
+      subtitleLv3: "全量开发视图：虚标分级、线索卡（Handout）与半年前残留均已开放；可按编号自由扩展与调用。",
       specTitle: "编号规则与扩写规范",
       filters: {
         all: "全部编号",
@@ -404,86 +410,14 @@ window.WORLD_DATA = {
       caseJumpHint: "点击人员标签可跳转至上方人物档案",
       emptyFiltered: "当前筛选条件下没有对应事件。",
       foreshadowTitle: "跨事件呼应与暗线追踪",
+      foreshadowSub: "收录跨工单埋设的硬暗线与可选呼应，默认折叠以保持台账简洁",
+      foreshadowExpand: "展开暗线",
+      foreshadowCollapse: "收起暗线",
+      foreshadowCountTpl: "共 {n} 条",
       foreshadowKind: { hard: "硬暗线", soft: "可选呼应" },
       foreshadowPlanted: "触发号",
       foreshadowPayoff: "关联号",
       foreshadowLocked: "权限不足（需 Lv.{lv}）"
-    },
-    trpg: {
-      titleLv1: "跑团检定终端（4 PL 专用）",
-      titleLv3: "KP / DM 暗骰与检定终端",
-      subtitleLv1: "零外链轻量桌游助手：可选角色仅保留 SY-04 核心 4 名同事（狼 / 菜刀 / 青椒 / 航哥）；第五张留守桌、编外、兄弟部门与普通人不入 PL 池。",
-      subtitleLv3: "暗房模式已开启：投骰默认切至里层阈值（v3），并附按人设重新检索扩充的 2026 流行梗与地狱冷笑话语料库。",
-      playableOnlyHint: "切换 PL 席位不会打断上方阅读其他 NPC 档案：",
-      activeCharLabel: "当前检定 PL",
-      tierSurfaceTag: "表层阈值",
-      tierDeepTag: "里层阈值",
-      targetLabel: "检定目标值（≤ 成功）",
-      skillCustomLabel: "手动自定义",
-      rollD100Btn: "投掷 D100",
-      rollD6Btn: "投掷 1D6",
-      roll2D6Btn: "投掷 2D6",
-      rollQuietBtn: "静默 / 憋笑检定",
-      clearLogBtn: "清空骰录",
-      emptyLog: "尚未掷骰。在上方点选 4 名同事之一及五维阈值即可开检。",
-      logPrefix: "最近记录",
-      outcomes: {
-        crit: "大成功",
-        extreme: "极难成功",
-        hard: "困难成功",
-        ok: "成功",
-        fail: "失败",
-        fumble: "大失败"
-      },
-      outcomeNotes: {
-        crit: "体面到衡度内审甚至愿意给你报一张打车票。",
-        extreme: "没惊动任何人，社会静默率 +1。",
-        hard: "勉强兜住，记得开发票。",
-        ok: "过了，但别问细节。",
-        fail: "场面开始往「烧心」方向滑。",
-        fumble: "建议立刻退回 4F 消防门外当背手负鼠。"
-      },
-      quietRollLabel: "静默检定",
-      banterTitle: "拓展梗库与黑色幽默（按人设重配 · 2026）",
-      banterSub: "结合网文、二游、职场牛马与经典地狱笑话重新配给各人设（不再照搬原始聊天记录），可按标签筛选：",
-      banterFilters: {
-        all: "全部",
-        gallows: "地狱冷笑话",
-        work: "职场马甲梗",
-        wolf: "狼 / 邪修省电",
-        caidao: "菜刀 / 外耗拆条",
-        qingjiao: "青椒 / 抽象漂泊",
-        hang: "航哥 / 大水绷住",
-        ext: "编外 / 冷面百科"
-      },
-      banterCards: [
-        { tag: "wolf", speaker: "狼", line: "地狱有没有吸烟区？有的，整个地狱都是。", ctx: "退回 4F 缓步台抽纸烟时的标准开场。" },
-        { tag: "wolf", speaker: "狼", line: "天堂和地狱哪边 Wi-Fi 快？地狱，修网的工程师全在那加班呢。", ctx: "D 级机房断网 / 跑高新西区 SY-02 灰镜机房送硬盘时使用。" },
-        { tag: "wolf", speaker: "狼", line: "如果明天世界末日，我就把今天的工单拖到明天。", ctx: "践行「邪修」低能耗法与两字省电回复，能不回绝不多打字。" },
-        { tag: "wolf", speaker: "狼", line: "这周连轴转，我就是那只背手负鼠。", ctx: "累到微驼但不倒，嘴上摆烂却默默把泊位和发票算齐。" },
-        { tag: "caidao", speaker: "菜刀", line: "听说十八层地狱至今没装电梯，阎王爷还在回那封客诉信。", ctx: "无电梯老小区爬上六楼时的低气压爆裂吐槽。" },
-        { tag: "caidao", speaker: "菜刀", line: "死神为什么天天穿黑的？因为出席正式场合最不出错。", ctx: "解释自己为什么出外勤也要把浅色衬衫扣到最顶一颗。" },
-        { tag: "caidao", speaker: "菜刀", line: "与其内耗自己，不如外耗甲方。", ctx: "把“反驳型死轴”升级成 2026 外耗护体哲学，尤其适用于怼滨江 19F 衡度三部。" },
-        { tag: "caidao", speaker: "菜刀", line: "能不能干？能干。想不想干？不想。——这单不烧心才怪。", ctx: "牛马三行诗接审计投诉，推完眼镜照样甩出七条清单。" },
-        { tag: "qingjiao", speaker: "青椒", line: "行，当个事儿办。", ctx: "嘴上承诺最痛快，转头把门禁卡和凭证塞进第十个口袋。" },
-        { tag: "qingjiao", speaker: "青椒", line: "孟婆汤记得给我无糖去冰，反正喝完你也不记得甜不甜。", ctx: "调侃留不住东西和前任的「长航期」漂泊感。" },
-        { tag: "qingjiao", speaker: "青椒", line: "投胎名额就跟抢演唱会票一样，好人家的三秒就没了。如何呢又能怎，爱你老己，明天见。", ctx: "晚上推完恋游 / 打完排位后的孤单自我安慰。" },
-        { tag: "qingjiao", speaker: "青椒", line: "你这胆子真是肥嘟嘟的，敢跟咱们玩「我要验牌」？", ctx: "外勤套话被对方耍滑头时的短剧抽象反击。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "人身上一切精神内耗都是缺水，来，大水理论启动——1.5L 凉白水。", ctx: "清醒团建或出勤前强行给自己降血压的真信仰。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "不是熬夜，是「晚间意识活跃」；这活急？问题不大，轻松绷住。", ctx: "戴口罩憋笑或通宵肝绿茵后的嘴硬辩解。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "人为什么怕死？因为从来没人回来写过评价，一颗星都没有。", ctx: "气氛稍微发凉时，他突然甩出一句让人接不住的冷吐槽。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "跟这几位共事前额叶友好——就是跨区跑临港赶场主打一个「本埠人能飞」。", ctx: "全组最强社交粘合剂的体面夸奖。" },
-        { tag: "work", speaker: "AXCS 马甲通用", line: "上班如上坟，唯一区别是坟里的人不用回信通。", ctx: "俞sir 深夜在桥洞收完摊弹语音派单时，全员脑内的统一弹幕。" },
-        { tag: "work", speaker: "俞sir（大仙）", line: "你已经没机会了，年纪太大了——我从小就练，练了好几年。", ctx: "航航一本正经请教“能不能教我算命”时，俞sir 顶着高智商玄学脸的冷酷回绝。" },
-        { tag: "work", speaker: "俞sir（大仙）", line: "明天的考题我都起卦算好了，别问准不准，心诚则灵，不准是你八字太冲。", ctx: "大仙早年流传最广的玄学战绩，如今用来解释为什么派单经常虚标。" },
-        { tag: "gallows", speaker: "俞sir（大仙）", line: "你命里缺火不代表 SY-03 衡度内审给你报销十一个打火机。", ctx: "一边在桥洞摇三枚铜钱、一边语音驳回外勤杂费的经典名场面。" },
-        { tag: "work", speaker: "俞sir（大仙）", line: "都说消防门外别乱弹烟灰——我年少烧过一次枯叶，到现在看见红蓝闪灯还觉得跟今日卦象犯冲。", ctx: "提及 G-02《秋日聚叶火攻误报案》时的嘴硬托词；顺带解释了为何死盯社会静默率与明火报销。" },
-        { tag: "gallows", speaker: "通用 / 档案页脚", line: "如果人有九条命，三条早就用掉了：一条在考试，一条在面试，一条在看 SY-03 驳回的打火机报销单。", ctx: "适合印在衡度内审报销退回通知单背面。" },
-        { tag: "ext", speaker: "林夜 / 老林（博士）", line: "阎王翻开生死簿，第一句肯定是：「你『稍后观看』里还有三千部番，可惜了。」", ctx: "顶着高冷学者脸一本正经说地狱笑话。" },
-        { tag: "ext", speaker: "林夜 / 老林（博士）", line: "不喝孟婆汤的话，下辈子还得接着还这辈子的学贷。——行吧，那这事不吃压力，当纯过日子。", ctx: "极度冷静且扎心的省电点评，常配两字省电复读末尾两字。" },
-        { tag: "ext", speaker: "鱼哥", line: "人生苦短，苦是真的，短是骗人的，每个周一都长得要命。", ctx: "南洲跨时差上线第一句话，紧接一个慢半拍表情包。" },
-        { tag: "ext", speaker: "鱼哥", line: "我为什么投胎成这样？估计那天排队网络太卡，按了下刷新。", ctx: "解释自己永远慢半拍背锅的终极原因。" }
-      ]
     },
     easterEggs: {
       qingjiaoLostLabel: "累计遗失登记",
@@ -491,7 +425,7 @@ window.WORLD_DATA = {
       caidaoAlertTag: "气压预警",
       caidaoPhotoPrompt: "触发后续动作：休息充足后可能私聊索要今日合照。",
       hangStatusHint: "监测到面部肌肉临界状态：似绷非绷。",
-      chenyanPhantomHint: "该条时间戳早于鱼哥赴南洲接手这张桌之前半年，系统已默认忽略。",
+      chenyanPhantomHint: "该条时间戳早于鱼哥赴澳接手这张桌之前半年，系统已默认忽略。",
       caidaoStates: {
         normal: "常态",
         drained: "低体力掉电",
@@ -546,8 +480,7 @@ window.WORLD_DATA = {
       relationsKicker: "CROSS-REFERENCE",
       outingKicker: "VENUE MEMO // READ-ONLY",
       timelineKicker: "INCIDENT LEDGER // G / D / R",
-      trpgKicker: "4-PL TERMINAL // D100",
-      trpgCardTitle: "剧本杀 / 角色参考卡（4 人常驻）",
+            trpgCardTitle: "游戏 / 剧本杀角色机制卡（4 人常驻）",
       trpgNpcCardTitle: "NPC / 场外功能定位",
       trpgPosition: "职能位",
       trpgPassive: "固有被动",
@@ -555,8 +488,7 @@ window.WORLD_DATA = {
       trpgSecretTask: "私密底牌 / 暗线参考（DM / Lv.3）",
       trpgHandoutTitle: "线索卡 / 现场残档（Handout）",
       trpgHandoutLocked: "线索卡封存中（需 Lv.{lv} 解锁）",
-      trpgRollShortcut: "带入该 PL 数值检定",
-      fields: {
+            fields: {
         id: "档案编号",
         name: "姓名",
         nameNote: "姓名备注",
@@ -675,7 +607,7 @@ window.WORLD_DATA = {
     netcafe: {
       compatibility: "中等（需分房）",
       split: "狼 + 青椒：单独开双人抽烟包间（否则狼会频繁推门进出） | 菜刀 + 航哥：禁烟大厅连坐",
-      events: "青椒嘴上喊「当个事儿办」转头把卡塞丢；航哥抱 1.5L 凉白水贯彻大水理论；狼回长消息一律启用两字省电复读省电，打火机再度蒸发；若摇来大倪开黑跳伞排位，大概率被橘色破联机启动器卡死气到刷「闹麻了」。"
+      events: "青椒嘴上喊「当个事儿办」转头把卡塞丢；航哥抱 1.5L 凉白水贯彻大水理论；狼回长消息一律启用曾毅式复读，打火机再度蒸发；若摇来大倪开黑跳伞排位，大概率被橘色破联机启动器卡死气到刷「闹麻了」。"
     },
     clearbar: {
       compatibility: "极高（全员唯一 100% 兼容安全屋之一）",
@@ -695,7 +627,7 @@ window.WORLD_DATA = {
     akiba: {
       compatibility: "高危（队形必散）",
       split: "菜刀（彻底解除封印单飞） | 狼 + 青椒 + 航哥原地发懵",
-      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下队友自己去单摸，触发黄色气压预警；可远程摇来编外“博士”林夜（老林）连线考据；青椒严防恋游 兴趣暴露；若带大倪顺路扫货，谨防其一转身扫回十只限量消音黄铜火机加两件天价机能软壳（顺便让狼盯紧自己的打火机别混进去）。"
+      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下队友自己去单摸，触发黄色气压预警；可远程摇来编外“博士”林夜（老林）连线考据；青椒严防 Galgame 兴趣暴露；若带大倪顺路扫货，谨防其一转身扫回十只限量消音黄铜火机加两件天价机能软壳（顺便让狼盯紧自己的打火机别混进去）。"
     }
   }
 };

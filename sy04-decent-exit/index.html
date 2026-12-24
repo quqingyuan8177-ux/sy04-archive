@@ -1987,6 +1987,44 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   color: var(--ink-2);
 }
 
+/* 可折叠暗线追踪块 */
+.tl-fs-box {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  background: var(--bg);
+  transition: border-color var(--t-theme) ease, background-color var(--t-theme) ease;
+}
+.tl-fs-box.is-open > .tl-fs-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.tl-fs-code {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--brass);
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--brass);
+}
+.tl-fs-panel {
+  border-top: 0;
+  padding: 6px 16px 10px;
+}
+.tl-fs-panel .tl-fs-item:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 900px) {
+  .tl-fs-panel { padding: 4px 12px 8px; }
+}
+
 /* 伏笔追踪表 */
 .tl-fs-list { border-top: 1px solid var(--line); }
 .tl-fs-item {
@@ -2025,132 +2063,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 
 
 /* ==========================================================================
-   跑团 / 剧本杀检定终端、角色卡、线索卡与黑幽默语料库
+   单人档案机制卡与卷宗线索卡
    ========================================================================== */
-.trpg-desk { scroll-margin-top: 90px; }
-.trpg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
-.trpg-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 28px;
-  margin-top: 22px;
-}
-.trpg-roller, .trpg-banter { min-width: 0; }
-.trpg-roller {
-  padding: 20px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.trpg-active-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-.trpg-meta-label {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .14em;
-  color: var(--ink-2);
-}
-.trpg-active-name { font-family: var(--f-serif); font-size: 16px; letter-spacing: .06em; }
-.trpg-skills { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 14px; }
-.trpg-skill-btn {
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--f-mono);
-  font-size: 11.5px;
-  transition: border-color .25s ease, color .25s ease, background-color .25s ease;
-}
-.trpg-skill-btn:hover, .trpg-skill-btn.is-active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(162, 59, 50, .06);
-}
-.trpg-hint { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
-.trpg-target-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-.trpg-num-input {
-  width: 78px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 1px;
-  background: var(--card);
-  color: var(--ink);
-  font-family: var(--f-mono);
-  font-size: 15px;
-  text-align: center;
-}
-.trpg-btns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-.trpg-roll-btn { margin-top: 0; padding: 7px 14px; font-size: 12px; }
-.trpg-roll-btn.is-primary { border-color: var(--accent); color: var(--accent); }
-.trpg-clr-btn { margin-left: auto; font-size: 11.5px; }
-.trpg-clr-btn:disabled { opacity: .35; cursor: not-allowed; }
-
-.trpg-logs { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
-.trpg-empty { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
-.trpg-log-list { margin-top: 8px; display: grid; gap: 8px; }
-.trpg-log-item {
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--line);
-  background: var(--card);
-}
-.trpg-log-item.is-latest { border-left-color: var(--accent); }
-.trpg-log-item.is-crit, .trpg-log-item.is-extreme { border-left-color: var(--brass); }
-.trpg-log-item.is-fumble { border-left-color: var(--accent); }
-.trpg-log-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 12px;
-  font-family: var(--f-mono);
-  font-size: 12px;
-}
-.trpg-log-who { color: var(--ink-2); }
-.trpg-log-val { font-size: 15px; font-weight: 600; color: var(--ink); }
-.trpg-outcome {
-  margin-left: auto;
-  padding: 0 6px;
-  border: 1px solid var(--line);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-}
-.trpg-outcome.is-crit, .trpg-outcome.is-extreme { border-color: var(--brass); color: var(--brass); }
-.trpg-outcome.is-hard, .trpg-outcome.is-ok { color: var(--ink); }
-.trpg-outcome.is-fail, .trpg-outcome.is-fumble { border-color: var(--accent); color: var(--accent); }
-.trpg-log-note { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
-
-.trpg-b-filters { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
-.trpg-b-list {
-  margin-top: 14px;
-  display: grid;
-  gap: 10px;
-  max-height: 410px;
-  overflow-y: auto;
-  padding-right: 4px;
-  -webkit-overflow-scrolling: touch;
-}
-.trpg-b-card {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.trpg-b-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.trpg-b-speaker { font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); }
-.trpg-b-line { margin-top: 5px; font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); line-height: 1.7; }
-.trpg-b-ctx { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
-
 /* 单人档案内的跑团角色卡与黑幽默块 */
 .dark-quote-list li::before { background: var(--brass); opacity: .75; }
 .trpg-char-card {
@@ -2169,7 +2083,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   margin-bottom: 12px;
 }
 .trpg-char-title { margin-bottom: 0; }
-.trpg-jump-btn { margin-top: 0; padding: 4px 10px; font-size: 11.5px; }
 .trpg-dl { grid-template-columns: 84px minmax(0, 1fr); }
 .trpg-char-card .field { margin-top: 14px; }
 
@@ -2219,10 +2132,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .tl-ho-locked { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-2); }
 
 @media (max-width: 900px) {
-  .trpg-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .trpg-roller { padding: 14px; }
-  .trpg-num-input { font-size: 16px; }
-  .trpg-b-list { max-height: 360px; }
   .trpg-dl { grid-template-columns: 72px minmax(0, 1fr); }
   .trpg-char-card { padding: 14px; }
 }
@@ -2324,25 +2233,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .stance-title { margin-bottom: 0; }
 .stance-badge { border-color: var(--brass); color: var(--brass); }
 
-/* 4-PL 快速切换栏 */
-.trpg-pl-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0 14px;
-}
-.trpg-pl-btn {
-  margin-top: 0;
-  padding: 6px 14px;
-  font-family: var(--f-serif);
-  font-size: 13px;
-  letter-spacing: .06em;
-}
-.trpg-pl-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(162, 59, 50, .07);
-}
 .rel-node.is-anchor-slot circle { opacity: .65; stroke-dasharray: 4 3; }
 
 @media (max-width: 900px) {
@@ -2388,6 +2278,20 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   }
   .gate-contact dd { margin-bottom: 6px; }
   .gate-contact dd:last-child { margin-bottom: 0; }
+}
+
+.tl-fs-plain {
+  display: block;
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.org-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ==========================================================================
@@ -3905,7 +3809,7 @@ body {
   <script>
 /*
  * data/world.js
- * 单一数据源：双层标题、一处四司（四区散落）架构、四部互嫌生态、登录门禁、全站微文案、跑团语料、员工手册、团建预设。
+ * 单一数据源：双层标题、一处四司（四区散落）架构、四部互嫌生态、登录门禁、全站微文案、员工手册、团建预设。
  */
 window.WORLD_DATA = {
   meta: {
@@ -3967,7 +3871,7 @@ window.WORLD_DATA = {
         nameFake: "衡度风控与合规事务所有限公司",
         englishFake: "HengDu Risk & Audit Co., Ltd.",
         nameTrue: "第三契约审计组（高危规则、财务内审与心理评估）",
-        district: "滨江核心商务区",
+        district: "滨江商务区 CBD",
         address: "汐川市 滨江商务区 镜湖大道 88 号 衡度中心 19F",
         postal: "904319",
         phone: "0904-5550-0319",
@@ -3985,7 +3889,7 @@ window.WORLD_DATA = {
         postal: "904044",
         phone: "0904-5550-0414",
         duty: "全处最穷的一线收尾组，专接前三部踢下来的边角料、跨级虚标单与历史未核销遗留；靠性格缺口与文字拆条硬刚怪谈。",
-        slotHint: "静港四部：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 第五张桌（SY04-00，表层鱼哥南洲留守位 / 暗层前任残档）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
+        slotHint: "静港四部：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 第五张桌（SY04-00，表层鱼哥澳洲留守位 / 暗层前任残档）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
       }
     ],
     rivalries: [
@@ -4052,7 +3956,7 @@ window.WORLD_DATA = {
       hoverHint: "确认本人非无辜访客",
       verifySequence: ["正在核对工牌与对外马甲……", "跨区协作状态：正常", "准予通行"],
       footerLeft: "AXCS 内部留档 · 差旅与打火机报销请附原始票据提交 SY-03 内审",
-      footerRight: "AXCS ·《体面收尾指南》· 内部档案与剧本杀"
+      footerRight: "AXCS ·《体面收尾指南》· 世界观交互档案"
     },
     lv3: {
       topLeft: "SY-04 // 越界档案入口",
@@ -4083,9 +3987,9 @@ window.WORLD_DATA = {
       lv1Label: "Lv.1 公开台账",
       lv2Label: "Lv.2 灰区备注",
       lv3Label: "Lv.3 绝密卷宗",
-      switchHintLv1: "已切回 PL 公开台账视图。眼不见为净。",
+      switchHintLv1: "已切回公开台账视图。眼不见为净。",
       switchHintLv2: "正在调取线索灰区备注与四司暗线。以下内容仅限车队内部传阅。",
-      switchHintLv3: "KP / DM 绝密视角已解锁。阅读记录已归档，请保持体面。",
+      switchHintLv3: "绝密卷宗与开发对照视角已解锁。阅读记录已归档，请保持体面。",
       lv3FooterGhostDate: "上次核对日期：半年前 · ████/██/██（已划除）",
       backToGateBtn: "退回消防门外",
       orgNavBtn: "四司架构",
@@ -4107,7 +4011,7 @@ window.WORLD_DATA = {
       filterGuest: "GUEST 共友 / 旧识",
       filterCaseLinked: "CASE 涉案 / 旧缘",
       formalNote: "本组 4 名同事为常驻核心成员及剧本杀固定 4 席；每人均配有对外普通职场马甲。",
-      anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴南洲留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
+      anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴澳留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
       externalNote: "编外人员不占核心 4 席，仅作场外顾问 / 远程 NPC 轻量建档。",
       otherDeptNote: "含 SY-04 上司俞sir 以及 SY-01（磐固）/ SY-02（灰镜）/ SY-03（衡度）开放人设槽位，后续可直接替换为现实朋友人设。",
       liaisonNote: "与四家壳公司日常对接的普通社会人员（物业、律所、公证、殡仪、旧货贩等），默认不知晓里层异常，可随时替换。",
@@ -4227,6 +4131,9 @@ window.WORLD_DATA = {
       subLv1: "对外注册为四家分属临港、高新、滨江、静港的独立民营公司，互不隶属，仅在业务边缘互走外包。",
       subLv3: "四组物理分散、共用暗线派单群；既互为兄弟部门又常年互相嫌弃，同时为外部第三方组织预留了充足的城市留白。",
       openMapBtn: "打开汐川市态势地图 →",
+      expandBtn: "展开四司架构",
+      collapseBtn: "收起四司架构",
+      collapsedHint: "默认折叠以保持页面简洁；点右侧按钮可展开查看一处四司对照、跨区互嫌生态与外界对接接口，或直接进入汐川地图。",
       companyFakeLabel: "对外壳公司格局",
       companyEnglishLabel: "第四部门专属马甲",
       companyTrueLabel: "内部真实体系",
@@ -4245,27 +4152,30 @@ window.WORLD_DATA = {
     },
     outingSimulator: {
       title: "常去地点与团建去向备忘录",
-      subtitle: "内部只读备忘（出勤收尾 / 聚餐选址速查，无互动推演）",
+      subtitle: "内部只读备忘（出勤收尾 / 聚餐选址速查）",
+      expandBtn: "展开备忘录",
+      collapseBtn: "收起备忘录",
+      collapsedHint: "默认折叠；点击右侧按钮可展开查看清吧、KTV、大排档等 6 类常去地点的分流与雷区备忘。",
       intro: "本组在烟瘾、酒量、体能与噪音耐受上几乎不存在交集，外加共友聚餐偶发酒后事故，现将大家常去或可能前往的去向汇总为只读备忘录供日常查阅。",
       promptEmpty: "暂无备忘条目。",
-      disclaimer: "注：清吧与 量贩歌房 系目前实测唯一 100% 兼容全部正式成员的安全去向；若约上共友大倪（GUEST-01）吃宵夜，切记严格控酒。",
+      disclaimer: "注：清吧与KTV系目前实测唯一 100% 兼容全部正式成员的安全去向；若约上共友大倪（GUEST-01）吃宵夜，切记严格控酒。",
       lv3Footnote: "补充备注：聚餐并非浪费经费。只要这几个人还在抱怨啤酒太贵、走路太累或别人太吵，通常说明他们暂时还没滑向另一边。",
       triggerLabel: "常见状况 / 注意事项",
       roomSplitLabel: "人员分流",
       venues: {
         clearbar: "清吧",
-        ktv: "量贩歌房",
+        ktv: "KTV",
         nightstall: "大排档 / 厚切炭烤与便利店路边喝",
         netcafe: "网吧",
         club: "夜店",
-        akiba: "动漫街 / 东町旧漫巷"
+        akiba: "动漫街 / 秋叶原"
       }
     },
     timeline: {
       titleLv1: "事件编号台账（模组池）",
-      titleLv3: "事件编号台账（KP 主持 / 暗线视图）",
+      titleLv3: "事件编号台账（全量暗线 / 开发视图）",
       subtitleLv1: "取消分卷束缚，全部事件仅以跳号编号（G / D / R）独立管理；每单自带马甲入场方式，随时可插新事件与新人物。",
-      subtitleLv3: "KP 视图：虚标分级、线索卡（Handout）与半年前残留均已开放；可按编号自由调序开团。",
+      subtitleLv3: "全量开发视图：虚标分级、线索卡（Handout）与半年前残留均已开放；可按编号自由扩展与调用。",
       specTitle: "编号规则与扩写规范",
       filters: {
         all: "全部编号",
@@ -4309,86 +4219,14 @@ window.WORLD_DATA = {
       caseJumpHint: "点击人员标签可跳转至上方人物档案",
       emptyFiltered: "当前筛选条件下没有对应事件。",
       foreshadowTitle: "跨事件呼应与暗线追踪",
+      foreshadowSub: "收录跨工单埋设的硬暗线与可选呼应，默认折叠以保持台账简洁",
+      foreshadowExpand: "展开暗线",
+      foreshadowCollapse: "收起暗线",
+      foreshadowCountTpl: "共 {n} 条",
       foreshadowKind: { hard: "硬暗线", soft: "可选呼应" },
       foreshadowPlanted: "触发号",
       foreshadowPayoff: "关联号",
       foreshadowLocked: "权限不足（需 Lv.{lv}）"
-    },
-    trpg: {
-      titleLv1: "跑团检定终端（4 PL 专用）",
-      titleLv3: "KP / DM 暗骰与检定终端",
-      subtitleLv1: "零外链轻量桌游助手：可选角色仅保留 SY-04 核心 4 名同事（狼 / 菜刀 / 青椒 / 航哥）；第五张留守桌、编外、兄弟部门与普通人不入 PL 池。",
-      subtitleLv3: "暗房模式已开启：投骰默认切至里层阈值（v3），并附按人设重新检索扩充的 2026 流行梗与地狱冷笑话语料库。",
-      playableOnlyHint: "切换 PL 席位不会打断上方阅读其他 NPC 档案：",
-      activeCharLabel: "当前检定 PL",
-      tierSurfaceTag: "表层阈值",
-      tierDeepTag: "里层阈值",
-      targetLabel: "检定目标值（≤ 成功）",
-      skillCustomLabel: "手动自定义",
-      rollD100Btn: "投掷 D100",
-      rollD6Btn: "投掷 1D6",
-      roll2D6Btn: "投掷 2D6",
-      rollQuietBtn: "静默 / 憋笑检定",
-      clearLogBtn: "清空骰录",
-      emptyLog: "尚未掷骰。在上方点选 4 名同事之一及五维阈值即可开检。",
-      logPrefix: "最近记录",
-      outcomes: {
-        crit: "大成功",
-        extreme: "极难成功",
-        hard: "困难成功",
-        ok: "成功",
-        fail: "失败",
-        fumble: "大失败"
-      },
-      outcomeNotes: {
-        crit: "体面到衡度内审甚至愿意给你报一张打车票。",
-        extreme: "没惊动任何人，社会静默率 +1。",
-        hard: "勉强兜住，记得开发票。",
-        ok: "过了，但别问细节。",
-        fail: "场面开始往「烧心」方向滑。",
-        fumble: "建议立刻退回 4F 消防门外当背手负鼠。"
-      },
-      quietRollLabel: "静默检定",
-      banterTitle: "拓展梗库与黑色幽默（按人设重配 · 2026）",
-      banterSub: "结合网文、二游、职场牛马与经典地狱笑话重新配给各人设（不再照搬原始聊天记录），可按标签筛选：",
-      banterFilters: {
-        all: "全部",
-        gallows: "地狱冷笑话",
-        work: "职场马甲梗",
-        wolf: "狼 / 邪修省电",
-        caidao: "菜刀 / 外耗拆条",
-        qingjiao: "青椒 / 抽象漂泊",
-        hang: "航哥 / 大水绷住",
-        ext: "编外 / 冷面百科"
-      },
-      banterCards: [
-        { tag: "wolf", speaker: "狼", line: "地狱有没有吸烟区？有的，整个地狱都是。", ctx: "退回 4F 缓步台抽纸烟时的标准开场。" },
-        { tag: "wolf", speaker: "狼", line: "天堂和地狱哪边 Wi-Fi 快？地狱，修网的工程师全在那加班呢。", ctx: "D 级机房断网 / 跑高新西区 SY-02 灰镜机房送硬盘时使用。" },
-        { tag: "wolf", speaker: "狼", line: "如果明天世界末日，我就把今天的工单拖到明天。", ctx: "践行「邪修」低能耗法与两字省电回复，能不回绝不多打字。" },
-        { tag: "wolf", speaker: "狼", line: "这周连轴转，我就是那只背手负鼠。", ctx: "累到微驼但不倒，嘴上摆烂却默默把泊位和发票算齐。" },
-        { tag: "caidao", speaker: "菜刀", line: "听说十八层地狱至今没装电梯，阎王爷还在回那封客诉信。", ctx: "无电梯老小区爬上六楼时的低气压爆裂吐槽。" },
-        { tag: "caidao", speaker: "菜刀", line: "死神为什么天天穿黑的？因为出席正式场合最不出错。", ctx: "解释自己为什么出外勤也要把浅色衬衫扣到最顶一颗。" },
-        { tag: "caidao", speaker: "菜刀", line: "与其内耗自己，不如外耗甲方。", ctx: "把“反驳型死轴”升级成 2026 外耗护体哲学，尤其适用于怼滨江 19F 衡度三部。" },
-        { tag: "caidao", speaker: "菜刀", line: "能不能干？能干。想不想干？不想。——这单不烧心才怪。", ctx: "牛马三行诗接审计投诉，推完眼镜照样甩出七条清单。" },
-        { tag: "qingjiao", speaker: "青椒", line: "行，当个事儿办。", ctx: "嘴上承诺最痛快，转头把门禁卡和凭证塞进第十个口袋。" },
-        { tag: "qingjiao", speaker: "青椒", line: "孟婆汤记得给我无糖去冰，反正喝完你也不记得甜不甜。", ctx: "调侃留不住东西和前任的「长航期」漂泊感。" },
-        { tag: "qingjiao", speaker: "青椒", line: "投胎名额就跟抢演唱会票一样，好人家的三秒就没了。如何呢又能怎，爱你老己，明天见。", ctx: "晚上推完恋游 / 打完排位后的孤单自我安慰。" },
-        { tag: "qingjiao", speaker: "青椒", line: "你这胆子真是肥嘟嘟的，敢跟咱们玩「我要验牌」？", ctx: "外勤套话被对方耍滑头时的短剧抽象反击。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "人身上一切精神内耗都是缺水，来，大水理论启动——1.5L 凉白水。", ctx: "清醒团建或出勤前强行给自己降血压的真信仰。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "不是熬夜，是「晚间意识活跃」；这活急？问题不大，轻松绷住。", ctx: "戴口罩憋笑或通宵肝绿茵后的嘴硬辩解。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "人为什么怕死？因为从来没人回来写过评价，一颗星都没有。", ctx: "气氛稍微发凉时，他突然甩出一句让人接不住的冷吐槽。" },
-        { tag: "hang", speaker: "航哥 / 航航", line: "跟这几位共事前额叶友好——就是跨区跑临港赶场主打一个「本埠人能飞」。", ctx: "全组最强社交粘合剂的体面夸奖。" },
-        { tag: "work", speaker: "AXCS 马甲通用", line: "上班如上坟，唯一区别是坟里的人不用回信通。", ctx: "俞sir 深夜在桥洞收完摊弹语音派单时，全员脑内的统一弹幕。" },
-        { tag: "work", speaker: "俞sir（大仙）", line: "你已经没机会了，年纪太大了——我从小就练，练了好几年。", ctx: "航航一本正经请教“能不能教我算命”时，俞sir 顶着高智商玄学脸的冷酷回绝。" },
-        { tag: "work", speaker: "俞sir（大仙）", line: "明天的考题我都起卦算好了，别问准不准，心诚则灵，不准是你八字太冲。", ctx: "大仙早年流传最广的玄学战绩，如今用来解释为什么派单经常虚标。" },
-        { tag: "gallows", speaker: "俞sir（大仙）", line: "你命里缺火不代表 SY-03 衡度内审给你报销十一个打火机。", ctx: "一边在桥洞摇三枚铜钱、一边语音驳回外勤杂费的经典名场面。" },
-        { tag: "work", speaker: "俞sir（大仙）", line: "都说消防门外别乱弹烟灰——我年少烧过一次枯叶，到现在看见红蓝闪灯还觉得跟今日卦象犯冲。", ctx: "提及 G-02《秋日聚叶火攻误报案》时的嘴硬托词；顺带解释了为何死盯社会静默率与明火报销。" },
-        { tag: "gallows", speaker: "通用 / 档案页脚", line: "如果人有九条命，三条早就用掉了：一条在考试，一条在面试，一条在看 SY-03 驳回的打火机报销单。", ctx: "适合印在衡度内审报销退回通知单背面。" },
-        { tag: "ext", speaker: "林夜 / 老林（博士）", line: "阎王翻开生死簿，第一句肯定是：「你『稍后观看』里还有三千部番，可惜了。」", ctx: "顶着高冷学者脸一本正经说地狱笑话。" },
-        { tag: "ext", speaker: "林夜 / 老林（博士）", line: "不喝孟婆汤的话，下辈子还得接着还这辈子的学贷。——行吧，那这事不吃压力，当纯过日子。", ctx: "极度冷静且扎心的省电点评，常配两字省电复读末尾两字。" },
-        { tag: "ext", speaker: "鱼哥", line: "人生苦短，苦是真的，短是骗人的，每个周一都长得要命。", ctx: "南洲跨时差上线第一句话，紧接一个慢半拍表情包。" },
-        { tag: "ext", speaker: "鱼哥", line: "我为什么投胎成这样？估计那天排队网络太卡，按了下刷新。", ctx: "解释自己永远慢半拍背锅的终极原因。" }
-      ]
     },
     easterEggs: {
       qingjiaoLostLabel: "累计遗失登记",
@@ -4396,7 +4234,7 @@ window.WORLD_DATA = {
       caidaoAlertTag: "气压预警",
       caidaoPhotoPrompt: "触发后续动作：休息充足后可能私聊索要今日合照。",
       hangStatusHint: "监测到面部肌肉临界状态：似绷非绷。",
-      chenyanPhantomHint: "该条时间戳早于鱼哥赴南洲接手这张桌之前半年，系统已默认忽略。",
+      chenyanPhantomHint: "该条时间戳早于鱼哥赴澳接手这张桌之前半年，系统已默认忽略。",
       caidaoStates: {
         normal: "常态",
         drained: "低体力掉电",
@@ -4451,8 +4289,7 @@ window.WORLD_DATA = {
       relationsKicker: "CROSS-REFERENCE",
       outingKicker: "VENUE MEMO // READ-ONLY",
       timelineKicker: "INCIDENT LEDGER // G / D / R",
-      trpgKicker: "4-PL TERMINAL // D100",
-      trpgCardTitle: "剧本杀 / 角色参考卡（4 人常驻）",
+            trpgCardTitle: "游戏 / 剧本杀角色机制卡（4 人常驻）",
       trpgNpcCardTitle: "NPC / 场外功能定位",
       trpgPosition: "职能位",
       trpgPassive: "固有被动",
@@ -4460,8 +4297,7 @@ window.WORLD_DATA = {
       trpgSecretTask: "私密底牌 / 暗线参考（DM / Lv.3）",
       trpgHandoutTitle: "线索卡 / 现场残档（Handout）",
       trpgHandoutLocked: "线索卡封存中（需 Lv.{lv} 解锁）",
-      trpgRollShortcut: "带入该 PL 数值检定",
-      fields: {
+            fields: {
         id: "档案编号",
         name: "姓名",
         nameNote: "姓名备注",
@@ -4580,7 +4416,7 @@ window.WORLD_DATA = {
     netcafe: {
       compatibility: "中等（需分房）",
       split: "狼 + 青椒：单独开双人抽烟包间（否则狼会频繁推门进出） | 菜刀 + 航哥：禁烟大厅连坐",
-      events: "青椒嘴上喊「当个事儿办」转头把卡塞丢；航哥抱 1.5L 凉白水贯彻大水理论；狼回长消息一律启用两字省电复读省电，打火机再度蒸发；若摇来大倪开黑跳伞排位，大概率被橘色破联机启动器卡死气到刷「闹麻了」。"
+      events: "青椒嘴上喊「当个事儿办」转头把卡塞丢；航哥抱 1.5L 凉白水贯彻大水理论；狼回长消息一律启用曾毅式复读，打火机再度蒸发；若摇来大倪开黑跳伞排位，大概率被橘色破联机启动器卡死气到刷「闹麻了」。"
     },
     clearbar: {
       compatibility: "极高（全员唯一 100% 兼容安全屋之一）",
@@ -4600,7 +4436,7 @@ window.WORLD_DATA = {
     akiba: {
       compatibility: "高危（队形必散）",
       split: "菜刀（彻底解除封印单飞） | 狼 + 青椒 + 航哥原地发懵",
-      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下队友自己去单摸，触发黄色气压预警；可远程摇来编外“博士”林夜（老林）连线考据；青椒严防恋游 兴趣暴露；若带大倪顺路扫货，谨防其一转身扫回十只限量消音黄铜火机加两件天价机能软壳（顺便让狼盯紧自己的打火机别混进去）。"
+      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下队友自己去单摸，触发黄色气压预警；可远程摇来编外“博士”林夜（老林）连线考据；青椒严防 Galgame 兴趣暴露；若带大倪顺路扫货，谨防其一转身扫回十只限量消音黄铜火机加两件天价机能软壳（顺便让狼盯紧自己的打火机别混进去）。"
     }
   }
 };
@@ -4641,7 +4477,7 @@ window.CHARACTERS = [
       smoking: "纸烟（去网吧要么进进出出门口抽，要么与青椒单独开包间）",
       drinking: "D（不太爱喝、酒量差、两口晕）",
       stamina: "偏低（与菜刀组残血队尾）",
-      nightlife: "嫌酒吧夜店吵；仅接受清吧 / 量贩歌房",
+      nightlife: "嫌酒吧夜店吵；仅接受清吧 / KTV",
       obsession: "三点一线（公司—家—吃饭—躺）、重度网文、邪修省电"
     },
     metrics: [
@@ -4674,7 +4510,7 @@ window.CHARACTERS = [
       position: "PL 调查员 / 数字遗骸主力（隐形总管位）",
       passive: "【低能耗防空洞】将诡异现场翻译成烂网文套话，抵御恐慌类检定享高抗性；【隐形兜底】每单默认已核好车程、时差或备选充电头。",
       flaw: "【两口断片】酒量 D，沾酒两口即倒进入“半休眠网文证道模式”，本场景行动力归零。",
-      secretTask: "KP 暗线目标：你隐约知道「借名夜班案」与鱼哥外派南洲前坐这张桌的前任有关；若队友执意深挖，决定是继续拿懒散搪塞还是交出当年那份自责。"
+      secretTask: "KP 暗线目标：你隐约知道「借名夜班案」与鱼哥赴澳前坐这张桌的前任有关；若队友执意深挖，决定是继续拿懒散搪塞还是交出当年那份自责。"
     },
     tiers: {
       lv1: {
@@ -4686,14 +4522,14 @@ window.CHARACTERS = [
         hrNote: [
           "外勤需提前两小时报备。",
           "本月申请报销 11 个一次性打火机（已被滨江 SY-03 衡度内审退回）。",
-          "备忘：已通过东语二等，遇外埠旧档可优先派送。"
+          "备忘：已通过日语 N2，遇外埠旧档可优先派送。"
         ]
       },
       lv2: {
         redacted: true,
         note: [
           "与青椒在「4F 东侧常闭消防门 · 缓步台」组成“门口冒烟联盟”，实为私密复盘据点。",
-          "擅长「尾字复读法」——面对长语音轰炸只复读末尾两字省电。"
+          "擅长「曾毅回复法」——面对长语音轰炸只复读末尾两字省电。"
         ],
         connections: [
           "林夜 / 老林（博士）：发小，关系最好——极少数见过狼缩回三点一线前模样的人。",
@@ -4705,7 +4541,7 @@ window.CHARACTERS = [
         trueReason: "曾唯一一次离开安全轨迹试图多管闲事，撞见异常失踪事件却未能救下人，背负灰处分。",
         mechanism: "“三点一线”与邪修省电实为认知防空洞——情绪极平，不易被情绪类怪谈侵入。",
         taboo: "安静站着很久，连一句敷衍的“行——”都挤不出来。",
-        chenYanLink: "狼是唯一见过半年前坐在这张桌的前任“旧陈延”的同事，至今自责没拉住对方；鱼哥赴南洲后桌角那只不属于鱼哥的旧帆布包，他一直不让保洁动。"
+        chenYanLink: "狼是唯一见过半年前坐在这张桌的前任“旧陈延”的同事，至今自责没拉住对方；鱼哥赴澳后桌角那只不属于鱼哥的旧帆布包，他一直不让保洁动。"
       }
     },
     easterEgg: null,
@@ -4734,7 +4570,7 @@ window.CHARACTERS = [
       smoking: "无（嫌呛，常喷除味剂）",
       drinking: "S（特别能喝，千杯不倒）",
       stamina: "偏低（与狼组残血队尾）",
-      nightlife: "嫌酒吧夜店吵；仅接受清吧 / 量贩歌房",
+      nightlife: "嫌酒吧夜店吵；仅接受清吧 / KTV",
       obsession: "看番剧、玩二游；动漫街解封单摸"
     },
     metrics: [
@@ -4786,9 +4622,9 @@ window.CHARACTERS = [
         hiddenAlias: "二次元皇帝",
         secretHobby: [
           "工位偷清二游体力；手机爆语音被喊“恭迎二次元皇帝！”会耳根通红，嘴硬“研究工业化叙事结构”。",
-          "到东町旧漫巷 / 动漫街完全暴露本性，过一会儿丢下队友自己去单摸。"
+          "到秋叶原 / 动漫街完全暴露本性，过一会儿丢下队友自己去单摸。"
         ],
-        note: "隐藏千杯不倒，量贩歌房喝服两个体育生，并顺手给狼换无酒精饮料。",
+        note: "隐藏千杯不倒，KTV 喝服两个体育生，并顺手给狼换无酒精饮料。",
         connections: [
           "鱼哥：关系最好——鱼哥慢半拍不会被瞬间戳炸；鱼哥挨批时菜刀最先护短。"
         ]
@@ -4806,7 +4642,7 @@ window.CHARACTERS = [
       states: {
         normal: "当前无明显波动，暂维持体面姿态。",
         drained: "逛街爬楼累了，立刻低气压开喷：“别 tm 拍了，这破地方有啥好拍的！”",
-        holy: "抵达动漫街 / 东町旧漫巷后气压骤升，队形随即松动。"
+        holy: "抵达动漫街 / 秋叶原后气压骤升，队形随即松动。"
       },
       photoPromptOn: "drained",
       alertVenue: "akiba"
@@ -4853,7 +4689,7 @@ window.CHARACTERS = [
         "不儿，你们先报菜名。",
         "我的兄弟，我有罪。",
         "逗你的，我打开了。",
-        "06 初回限定黑盒二代版恋游的含金量。",
+        "06 初回限定 PS2 版 gal 的含金量。",
         "我的票呢？"
       ]
     },
@@ -4862,7 +4698,7 @@ window.CHARACTERS = [
       "孟婆汤记得给我无糖去冰，反正喝完你也不记得甜不甜。",
       "投胎名额就跟抢票一样，好人家的三秒没了。如何呢又能怎，爱你老己，明天见。",
       "你这胆子真是肥嘟嘟的，敢跟咱们玩「我要验牌」？",
-      "这阵子纯纯「长航期」——不是有家难回，是压根不知道该往哪走。"
+      "这阵子纯纯「奥德赛时期」——不是有家难回，是压根不知道该往哪走。"
     ],
     trpg: {
       position: "PL 调查员 / 外勤交涉（证物黑洞位）",
@@ -4884,13 +4720,13 @@ window.CHARACTERS = [
       },
       lv2: {
         redacted: true,
-        secretHobby: "看似潇洒清吧浪子，回家却极其认真地推恋游（分支文字恋爱游戏）；暴露后嘴硬称“人际分支模拟”。"
+        secretHobby: "看似潇洒清吧浪子，回家却极其认真地推 Galgame；暴露后嘴硬称“人际分支模拟”。"
       },
       lv3: {
         redacted: true,
         trueReason: "敏感原件在其手中凭空蒸发且测谎全过，被当作怪胎扔进 SY-04。",
         mechanism: "错位吞噬体质——危险物经他手甩入现实夹缝，代价是连带自己重要东西与关系都留不住。",
-        coreWound: "“留不住东西，也留不住人”——玩恋游 是因为现实没有存档读档。",
+        coreWound: "“留不住东西，也留不住人”——玩 Galgame 是因为现实没有存档读档。",
         chenYanLink: "旧案混乱中擦肩接手过关键物证，对第五张桌深处留下的遗物自带既视感。"
       }
     },
@@ -4935,7 +4771,7 @@ window.CHARACTERS = [
     ],
     speech: {
       style: "全组最活跃的“短句连发机”，高频搭配情绪符号；安静帅气态叫“航哥”，破功笑崩或上头态叫“航航”。",
-      catchphrases: ["我真服了", "不是哥们", "轻松绷住", "大水理论", "本埠人能飞", "前额叶友好", "晚间意识活跃"],
+      catchphrases: ["我真服了", "不是哥们", "轻松绷住", "大水理论", "中国人能飞", "前额叶友好", "晚间意识活跃"],
       sampleLines: [
         "这谁绷得住啊！",
         "我不会说，但我知道怎么打了。",
@@ -4947,7 +4783,7 @@ window.CHARACTERS = [
       "人身上一切精神内耗都是缺水，来，大水理论启动——1.5L 凉白水。",
       "不是熬夜，是「晚间意识活跃」；这活急？轻松绷住。",
       "人为什么怕死？因为从来没人回来写过评价，一颗星都没有。",
-      "这几位共事前额叶友好——就是早高峰赶场主打一个「本埠人能飞」。",
+      "这几位共事前额叶友好——就是早高峰赶场主打一个「中国人能飞」。",
       "用生命换窝囊费，生为牛马我很抱歉。"
     ],
     trpg: {
@@ -4978,7 +4814,7 @@ window.CHARACTERS = [
         redacted: true,
         trueReason: "原体育苗子，某晚赛场 / 更衣室撞见异常惨剧，极度恐惧下面部肌肉失控抽出诡异笑脸，背上“冷血失控”处分退队。",
         coreWound: "用最吵的音乐和最烈的酒，盖住那晚死一样的寂静。",
-        chenYanLink: "对隐秘旧案 0% 知情，以为第五张桌只是鱼哥去南洲留下的空位，是全组最纯粹、无包袱的温暖锚点。"
+        chenYanLink: "对隐秘旧案 0% 知情，以为第五张桌只是鱼哥去澳洲留下的空位，是全组最纯粹、无包袱的温暖锚点。"
       }
     },
     easterEgg: "hang_jitter",
@@ -4991,21 +4827,21 @@ window.CHARACTERS = [
     group: "anchor_slot",
     playable: false,
     adjustable: true,
-    adjustNote: "已定版采用「方案 B · 一桌双层」：公开面（Lv.1）是 EXT-02 鱼哥赴南洲期间的留守工位（贴南洲双港时差表、跳兽玩偶与未拆跨洲包裹）；暗房面（Lv.2/3）下保留抽屉深处与旧电脑缓存里渗出的前任「陈延」封存残档。零 DMPC 负担，同时保住日常熟人笑点与 2+2 不对称悬疑脊梁。",
+    adjustNote: "已定版采用「方案 B · 一桌双层」：公开面（Lv.1）是 EXT-02 鱼哥赴澳期间的留守工位（贴悉尼/墨尔本时差表、袋鼠玩偶与未拆跨国包裹）；暗房面（Lv.2/3）下保留抽屉深处与旧电脑缓存里渗出的前任「陈延」封存残档。零 DMPC 负担，同时保住日常熟人笑点与 2+2 不对称悬疑脊梁。",
     name: "鱼哥工位 / 陈延残档",
     tentative: false,
-    nameNote: "表层现主：EXT-02 鱼哥（南洲外派暂离）；暗层原主：前任实习生陈延（半年前封存档案，仅存零星痕迹）",
+    nameNote: "表层现主：EXT-02 鱼哥（澳洲外派暂离）；暗层原主：前任实习生陈延（半年前封存档案，仅存零星痕迹）",
     alias: ["鱼哥留守位", "第五张桌"],
-    roleTag: "SY-04 第五张桌 · 南洲留守工位（暗层：前任残档 / 非 PL）",
+    roleTag: "SY-04 第五张桌 · 澳洲留守工位（暗层：前任残档 / 非 PL）",
     coverIdentity: {
-      deptFake: "AXCS 安序托管 · 外洋远程协调留守位（暂由远程值守）",
-      titleFake: "南洲区远程协调专员留守工位（鱼哥暂离中）",
-      cardLine: "“桌面上贴着南洲时差表和一只灰头土脸的跳兽玩偶；别动他的旧马克杯，也别乱翻最底层抽屉。”",
-      pitch: "对外口径：“咱们外洋同事鱼哥人还在南洲驻点，桌面帮他留着；至于最靠墙那只洗发白的旧帆布包，大概是他走前落下的吧。”"
+      deptFake: "AXCS 安序托管 · 海外跨境协调留守位（暂由远程值守）",
+      titleFake: "澳洲区远程协调专员留守工位（鱼哥暂离中）",
+      cardLine: "“桌面上贴着澳洲时差表和一只灰头土脸的袋鼠玩偶；别动他的旧马克杯，也别乱翻最底层抽屉。”",
+      pitch: "对外口径：“咱们海外同事鱼哥人还在澳洲驻点，桌面帮他留着；至于最靠墙那只洗发白的旧帆布包，大概是他走前落下的吧。”"
     },
     heightBody: "固定家具 · 120cm 老旧三屉办公桌",
-    appearance: "靠门第五张桌：表层贴着荧光黄南洲时差换算表、积灰的跳兽公仔、两个未拆封的跨洲快递盒和一只旧马克杯；桌角偏里侧却压着一只谁也没见过鱼哥背过的洗发白旧帆布包。",
-    outfit: "桌面常驻物：跳兽玩偶、过期登机牌书签、翻卷边的《体面收尾指南》；暗层遗留：半页涂黑日期的废单与反光笔记。",
+    appearance: "靠门第五张桌：表层贴着荧光黄澳洲时差换算表、积灰的袋鼠公仔、两个未拆封的跨国快递盒和一只旧马克杯；桌角偏里侧却压着一只谁也没见过鱼哥背过的洗发白旧帆布包。",
+    outfit: "桌面常驻物：袋鼠玩偶、过期登机牌书签、翻卷边的《体面收尾指南》；暗层遗留：半页涂黑日期的废单与反光笔记。",
     stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
     lifeTags: {
       smoking: "无（禁烟区靠窗）",
@@ -5018,7 +4854,7 @@ window.CHARACTERS = [
       style: "表层贴着鱼哥随手写的慢半拍便利贴；暗层旧便签字迹克制工整，带冷面荒诞吐槽。",
       catchphrases: ["核对时差", "别动杯子"],
       sampleLines: [
-        "（显示器边框便利贴 · 鱼哥字迹）大尾跳兽还没打赢，帮我代收下快递，谢了。",
+        "（显示器边框便利贴 · 鱼哥字迹）袋鼠还没打赢，帮我代收下快递，谢了。",
         "（抽屉底便签 · 另一人笔迹）我当初投简历是不是该问一句五险一金包不包括精神损失费。"
       ]
     },
@@ -5028,15 +4864,15 @@ window.CHARACTERS = [
     ],
     trpg: {
       position: "背景悬念锚点（方案 B 一桌双层 · 非可选 PL / 非活人 DMPC）",
-      passive: "【日常熟人掩护】平时全员可拿鱼哥留守桌打趣、代收跨洲包裹；【暗层线索源】一旦切入 D / R 级或翻检最底层卡死抽屉，可触发前任反光笔记、旧帆布包与半年前签字暗线。",
+      passive: "【日常熟人掩护】平时全员可拿鱼哥留守桌打趣、代收跨国包裹；【暗层线索源】一旦切入 D / R 级或翻检最底层卡死抽屉，可触发前任反光笔记、旧帆布包与半年前签字暗线。",
       flaw: "【归属错位】没人说得清桌角那只帆布包究竟什么时候出现的；跨时差连麦问起鱼哥时，他多半会慢半拍否认。",
       secretTask: "KP / 剧本杀专用底牌：跑 D-09《三声盲音与未签署残页》时触发高能反差——鱼哥连麦一句「看错了，那帆布包不是我的啊，我还以为是菜刀落我桌上的」，瞬间把喜剧桌掀成怪谈核弹。"
     },
     tiers: {
       lv1: {
         summary: [
-          "4F 东侧办公区靠门处的第五张办公桌，对外是 EXT-02 鱼哥赴南洲期间的留守位：显示器上贴着时差换算表，桌角摆着跳兽玩偶和未拆的跨洲快递。",
-          "平时谁收完跨洲包裹都会随手往这儿一放，看着纯粹是个热闹的熟人留守位。只是桌角最里侧压着一只洗发白的旧帆布包，夹着几张写回半年前又被黑笔划掉的旧报销单——大家平时只当是鱼哥或者前任实习生乱塞的杂物。"
+          "4F 东侧办公区靠门处的第五张办公桌，对外是 EXT-02 鱼哥赴澳期间的留守位：显示器上贴着时差换算表，桌角摆着袋鼠玩偶和未拆的跨国快递。",
+          "平时谁收完跨国包裹都会随手往这儿一放，看着纯粹是个热闹的熟人留守位。只是桌角最里侧压着一只洗发白的旧帆布包，夹着几张写回半年前又被黑笔划掉的旧报销单——大家平时只当是鱼哥或者前任实习生乱塞的杂物。"
         ],
         hrNote: [
           "已从 4 人可选 PL 池永久移出，仅作为全队共享环境锚点。",
@@ -5047,21 +4883,21 @@ window.CHARACTERS = [
         redacted: true,
         anomaly: [
           "第三格卡死的抽屉深处与旧显示器缓存里，偶尔渗出不属于鱼哥、也不属于另外四人的反光笔记——反复画着办公室镜子、关机黑屏与门锁反光角度。",
-          "压在跳兽玩偶底下的《员工手册》第 14 条（「电话响过三声别接」）旁边留着极深的指甲压痕。",
-          "连续三张废弃报销单都在日期栏滑手写回了鱼哥赴南洲之前半年的同一个月份。"
+          "压在袋鼠玩偶底下的《员工手册》第 14 条（「电话响过三声别接」）旁边留着极深的指甲压痕。",
+          "连续三张废弃报销单都在日期栏滑手写回了鱼哥赴澳之前半年的同一个月份。"
         ]
       },
       lv3: {
         redacted: true,
         trueRole: "一桌双层样本 / 4 人 2+2 不对称暗线的共同原点（前任陈延残留）。",
-        trueReason: "鱼哥外派南洲前坐过这张桌子的前任实习生「陈延」[暂定]，曾在半年前深度卷入未结 R 级旧案「借名夜班案」，被迫签下“封存清档协议”抹去半年记忆后离场。俞sir 顺势把这张空桌拨给了远在南洲的鱼哥挂名留守——用最轻松的熟人日常盖住底下还没散干净的余波。",
+        trueReason: "鱼哥赴澳前坐过这张桌子的前任实习生「陈延」[暂定]，曾在半年前深度卷入未结 R 级旧案「借名夜班案」，被迫签下“封存清档协议”抹去半年记忆后离场。俞sir 顺势把这张空桌拨给了远在澳洲的鱼哥挂名留守——用最轻松的熟人日常盖住底下还没散干净的余波。",
         asymmetry: [
           "航哥：0% 不知情（纯粹当成鱼哥的留守桌，最温暖的日常锚点）。",
           "青椒：不知情但带既视感（旧案混乱中经他手蒸发进夹缝的证物，正属于这张桌的前任）。",
           "菜刀：帮铁哥们鱼哥护桌挡保洁，实则见过旧档涂黑签字并被下封口令，提防队友乱翻抽屉踩雷。",
           "狼：唯一真正见过前任“旧陈延”本人的人（至今护着那只不属于鱼哥的旧帆布包）。"
         ],
-        coreQuestion: "“如果鱼哥某天从南洲回来，发现抽屉底层一直压着另一个人签下的清档协议——那份被忘掉的半年，还该不该翻出来？”"
+        coreQuestion: "“如果鱼哥某天从澳洲回来，发现抽屉底层一直压着另一个人签下的清档协议——那份被忘掉的半年，还该不该翻出来？”"
       }
     },
     easterEgg: "chenyan_ghost",
@@ -5114,7 +4950,7 @@ window.CHARACTERS = [
     trpg: {
       position: "EXT 编外 NPC（双料博士外援 · 不参与 PL 检定）",
       passive: "【双料博士百科】可免费提供一次亚文化/老光盘/制作组背景考据，或对配电回路、自动控制设备与异常信号跳变给出硬核工程排查意见。",
-      flaw: "【不接长聊】若对方连发大段废话或在赶论文截稿期骚扰，他只会启动两字省电回复或回一个 ok。",
+      flaw: "【不接长聊】若对方连发大段废话或在赶论文截稿期骚扰，他只会启动曾毅式回复或回一个 ok。",
       secretTask: "仅作情报源、高校圈异常吹哨人与狼的发小暗线 NPC。"
     },
     tiers: {
@@ -5122,7 +4958,7 @@ window.CHARACTERS = [
         summary: [
           "北原电力大学（简称「北电」）自动控制系在读工学博士，主攻工业自动化与电网控制系统，常年泡在实验室跑仿真与调闭环回路。",
           "初见高冷学术脸，熟络后掉马成纯正搞子——旁人起初以为「博士」只是调侃他是「动漫博士」，实则人家是真的工控博士在读。",
-          "遇突发离谱事情绪波动接近零，曾以平淡口吻向狼复盘过三起北电校园旧闻：同专业研考劈腿学长扬言「跟导师也练练」惨遭一票否决（G-28）、同校生健身房口角约架酿成「死亡预告」惨剧（D-06），以及发烧拒吃药硬扛致死的「自我放逐事件」（R-05），全程只盖一句「只能说有点难绷」。"
+          "遇突发离谱事情绪波动接近零，曾以平淡口吻向狼复盘过三起北电校园旧闻：同专业考研劈腿学长扬言「跟导师也练练」惨遭一票否决（G-28）、同校生健身房口角约架酿成「死亡预告」惨剧（D-06），以及发烧拒吃药硬扛致死的「自我放逐事件」（R-05），全程只盖一句「只能说有点难绷」。"
         ],
         hrNote: [
           "更正：经核查该员确系北原电力大学自动控制系在读工学博士，此前行政科误以为「博士」仅为「动漫博士」戏称，险些漏发高校特聘顾问劳务单。",
@@ -5152,12 +4988,12 @@ window.CHARACTERS = [
     name: "本名未定",
     tentative: false,
     alias: ["鱼哥"],
-    roleTag: "外洋远程挂靠（南洲 · SY-04 第五张桌名义现主 / NPC）",
+    roleTag: "海外远程挂靠（澳洲 · SY-04 第五张桌名义现主 / NPC）",
     coverIdentity: {
-      deptFake: "AXCS 安序托管 · 外洋远程事务联络处（虚拟工位）",
-      titleFake: "南洲区远程协调专员",
-      cardLine: "“联系前请核对时差，目前正在南洋外洋与巨型有袋跳兽对峙。”",
-      pitch: "挂在公司外洋业务栏里凑门面的远程兼职，其实主要用于给跨洲邮寄与外埠账户挂靠做解释。"
+      deptFake: "AXCS 安序托管 · 海外跨境事务联络处（虚拟工位）",
+      titleFake: "澳洲区远程协调专员",
+      cardLine: "“联系前请核对时差，目前正在南半球与大型有袋动物对峙。”",
+      pitch: "挂在公司海外业务栏里凑门面的远程兼职，其实主要用于给跨国邮寄与外埠账户挂靠做解释。"
     },
     heightBody: null,
     appearance: null,
@@ -5188,10 +5024,10 @@ window.CHARACTERS = [
     tiers: {
       lv1: {
         summary: [
-          "触手老哥式厌世松弛：非姓鱼，源自“触手老哥”的鱼哥；常年在南洲对峙大尾跳兽。",
-          "4F 靠门第五张桌（SY04-00）公开名义上是他的赴南洲留守工位：桌面贴着时差换算表、跳兽玩偶与没拆的跨洲快递。"
+          "章鱼哥式厌世松弛：非姓鱼，源自“章鱼哥”的鱼哥；常年在澳洲大战袋鼠。",
+          "4F 靠门第五张桌（SY04-00）公开名义上是他的赴澳留守工位：桌面贴着时差换算表、袋鼠玩偶与没拆的跨国快递。"
         ],
-        hrNote: ["常驻状态“与巨型有袋跳兽对峙中”。", "联系前请核对时差。"]
+        hrNote: ["常驻状态“与大型有袋动物对峙中”。", "联系前请核对时差。"]
       },
       lv2: {
         redacted: true,
@@ -5260,7 +5096,7 @@ window.CHARACTERS = [
     tiers: {
       lv1: {
         summary: [
-          "SY-04 顶头上司，组内通叫「俞sir」，平时神龙见首不见尾，靠语音派单，嘴里永远绕不开三件事：社会静默率、发票抬头，以及玄之又玄的旧历古代术数。",
+          "SY-04 顶头上司，组内通叫「俞sir」，平时神龙见首不见尾，靠语音派单，嘴里永远绕不开三件事：社会静默率、发票抬头，以及玄之又玄的中国古代术数。",
           "高智商但神神叨叨：脑子极快，早年干过宣称自己能「起卦算出来考试题」的离谱壮举；下班后在城西立交桥洞兼职摆摊算命，江湖人称「大仙」。",
           "收徒铁律：航航曾认真问他「能不能教我算命」，被俞sir 一脸肃穆回绝——「你已经没机会了，年纪太大了，我从小就练，练了好几年。」",
           "少年焚叶旧闻（G-02）：每次拒收航航为徒时都会顺口吹一嘴当年在城郊「聚枯叶借丙丁火势起阵化煞」、火光冲天惊动天兵（警消联动）的壮举——实际真相见 G-02 灰区卷宗。",
@@ -5309,7 +5145,7 @@ window.CHARACTERS = [
       deptFake: "磐固旧物与仓储物流有限公司（PGCL · PanGu Custody & Logistics）",
       titleFake: "现场封存与重物清运负责人（岗位待认领）",
       cardLine: "“临港铁西货场路 108 号三号库，搬不动的大件找我们——别把带烟味的纸箱往库里扔。”",
-      pitch: "对外注册在临港工业区的独立仓储清运公司，与东纬旧街 AXCS 表面无隶属关系；适合放入现实中动手能力强、脾气直、盘山夜车老手或囤积癖神人朋友。"
+      pitch: "对外注册在临港工业区的独立仓储清运公司，与东纬旧街 AXCS 表面无隶属关系；适合放入现实中动手能力强、脾气直、秋名山司机或囤积癖神人朋友。"
     },
     heightBody: "待定（填入现实朋友人设后覆盖）",
     appearance: "待定（开放槽位，尚未锁定具体人物）。",
@@ -5462,7 +5298,7 @@ window.CHARACTERS = [
       deptFake: "衡度风控与合规事务所有限公司（HDRA · HengDu Risk & Audit）",
       titleFake: "商事风控与内审合规主管（岗位待认领）",
       cardLine: "“滨江镜湖大道 88 号衡度中心 19F；无法界定 11 个打火机属合理消耗品，驳回。”",
-      pitch: "对外注册在滨江商务区 的高端商事风控顾问公司，吸纳全处财务卡报销、封口协议签发与心理评估职能；适合放入现实中精致装逼怪、铁公鸡抠门大师或死抠字眼杠精朋友。"
+      pitch: "对外注册在滨江商务区的高端商事风控顾问公司，吸纳全处财务卡报销、封口协议签发与心理评估职能；适合放入现实中精致装逼怪、铁公鸡抠门大师或死抠字眼杠精朋友。"
     },
     heightBody: "待定（填入现实朋友人设后覆盖）",
     appearance: "待定（开放槽位，尚未锁定具体人物）。",
@@ -5470,7 +5306,7 @@ window.CHARACTERS = [
     stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
     lifeTags: null,
     metrics: null,
-    speech: { style: "待补（建议：公文表格腔 + 核心商圈精英架子，擅长拿红字批注与三家比价折磨另外三部）。", catchphrases: ["重填", "退回", "缺三家比价", "按流程走"], sampleLines: [] },
+    speech: { style: "待补（建议：公文表格腔 + CBD 精英架子，擅长拿红字批注与三家比价折磨另外三部）。", catchphrases: ["重填", "退回", "缺三家比价", "按流程走"], sampleLines: [] },
     darkQuotes: ["鬼压床不算工伤，打火机批量采购不算办公耗材，没开全称的发票一律退回。"],
     trpg: {
       position: "DEPT 兄弟部门 NPC 槽位（SY-03 衡度风控 · 滨江商务区 · 报销与协议终极甲方）",
@@ -5686,7 +5522,7 @@ window.CHARACTERS = [
     },
     metrics: null,
     speech: {
-      style: "北方市井直爽话痨 + 抽象乐子流，极爱短句连发、拍一拍催消息（连串「啊啊啊啊啊」）、9–25 秒语音条和黄犬推门表情包，偶发硬学来的蹩脚东港方言（「阿拉这片儿农晓得伐」）；沾酒后迅速切入极具实证精神的亢奋自夸腔。",
+      style: "北方市井直爽话痨 + 抽象乐子流，极爱短句连发、拍一拍催消息（连串「啊啊啊啊啊」）、9–25 秒语音条和柴犬推门表情包，偶发硬学来的蹩脚东港方言（「阿拉这片儿农晓得伐」）；沾酒后迅速切入极具实证精神的亢奋自夸腔。",
       catchphrases: ["闹麻了", "依旧闹的麻麻的", "难绷", "没招", "无敌了", "降维打击", "宝宝", "我是绝对的高手", "包来", "抽根红封", "我有照片"],
       sampleLines: [
         "我是个情报鼹鼠——但我是个失忆硕鼠。",
@@ -5809,8 +5645,8 @@ window.RELATIONSHIPS = [
   { source: "SY04-01", target: "SY04-02", dimension: "stamina", label: "残血队尾：掉队低气压骂人 → 晚上恢复要照片", minClearance: 1, dashed: false },
 
   /* ---- 二次元与隐藏爱好 ---- */
-  { source: "SY04-02", target: "SY04-03", dimension: "acg", label: "明装“二次元皇帝” ↔ 暗藏恋游", minClearance: 2, dashed: true, curve: 70 },
-  { source: "SY04-03", target: "EXT-01", dimension: "acg", label: "暗藏恋游 ↔ 编外动漫博士", minClearance: 2, dashed: true, curve: 56 },
+  { source: "SY04-02", target: "SY04-03", dimension: "acg", label: "明装“二次元皇帝” ↔ 暗藏 Galgame", minClearance: 2, dashed: true, curve: 70 },
+  { source: "SY04-03", target: "EXT-01", dimension: "acg", label: "暗藏 Galgame ↔ 编外动漫博士", minClearance: 2, dashed: true, curve: 56 },
   { source: "SY04-02", target: "EXT-01", dimension: "acg", label: "番剧安利 ↔ 动漫博士远程连线考据", minClearance: 2, dashed: true },
   { source: "SY04-03", target: "SY04-01", dimension: "acg", label: "“认罪选手”与“冷面拍板人”（滑跪 ↔ 兜底）", minClearance: 1, dashed: false },
 
@@ -5823,7 +5659,7 @@ window.RELATIONSHIPS = [
   { source: "SY04-02", target: "SY04-00", dimension: "secrets", label: "帮铁哥们鱼哥挡保洁，实防抽屉里的旧档涂黑签字", minClearance: 3, dashed: true },
   { source: "SY04-03", target: "SY04-00", dimension: "secrets", label: "对第五张桌深处遗物有既视感", minClearance: 3, dashed: true },
   { source: "SY04-04", target: "SY04-00", dimension: "secrets", label: "0% 不知情 · 只当是鱼哥留守桌", minClearance: 3, dashed: true },
-  { source: "EXT-02", target: "SY04-00", dimension: "secrets", label: "名义现主（在南洲）· 跨时差否认旧帆布包", minClearance: 2, dashed: true }
+  { source: "EXT-02", target: "SY04-00", dimension: "secrets", label: "名义现主（在澳洲）· 跨时差否认旧帆布包", minClearance: 2, dashed: true }
 ];
 
 window.RELATIONSHIP_LAYOUT = {
@@ -5868,7 +5704,7 @@ window.TIMELINE = {
       goal: "赶在两家亲属翻脸报警前，完成城西无电梯六楼独居老人私房遗留物的体面交接与平账。",
       resistance: "亲属互相甩锅；老小区六楼打残狼和菜刀，航哥拍照引爆菜刀低气压吐槽；青椒将储物柜凭证塞进口袋当场找不着；需向王主管维持马甲。",
       infoGain: "立住 4F 消防门、手册第 27 条（航哥戴口罩憋笑）、青椒光速滑跪找回信封凭证、狼核对电表欠条与停车票。",
-      softHook: "电表盒背面夹着一张已划结清勾的旧欠条，可随时接往新 G 级支线；回到 4F 办公室时，鱼哥留守桌（SY04-00）最里侧旧帆布包底下压着的日期单，莫名停在鱼哥赴南洲之前半年。",
+      softHook: "电表盒背面夹着一张已划结清勾的旧欠条，可随时接往新 G 级支线；回到 4F 办公室时，鱼哥留守桌（SY04-00）最里侧旧帆布包底下压着的日期单，莫名停在鱼哥赴澳之前半年。",
       handouts: [
         {
           id: "H-G01-A",
@@ -5966,7 +5802,7 @@ window.TIMELINE = {
       cast: ["SY04-01", "SY04-02", "SY04-03", "EXT-01"],
       goal: "赶在委托人家属清屋前，打包转移并估价一整屋不便见光的绝版藏品与老光盘。",
       resistance: "真绝版与同人废料混杂；动漫街核对出处时菜刀封印解除甩下三人单摸；林夜（老林）顶着高冷专家脸输出冷梗并拒收复杂规则红包。",
-      infoGain: "自然引出编外林夜（老林 / EXT-01）与菜刀的考据切磋；青椒随口报出老版 黑盒二代 恋游 出处险些掉马。",
+      infoGain: "自然引出编外林夜（老林 / EXT-01）与菜刀的考据切磋；青椒随口报出老版 PS2 Galgame 出处险些掉马。",
       softHook: "纸箱最底层混着一张反光极亮的未编号旧光盘，可留作 D 级拓展入口。",
       handouts: [
         {
@@ -6086,16 +5922,16 @@ window.TIMELINE = {
       coverPlan: "马甲：部门季度团建聚餐（无外界介入）。",
       chapters: "回血插曲 · ~1.5 小时",
       cast: ["SY04-01", "SY04-02", "SY04-03", "SY04-04", "EXT-01", "EXT-02", "DEPT-00"],
-      goal: "在重磅异常案后，由航哥攒局并拉上南洲远程鱼哥，在清吧 / 量贩歌房 带全组回血缓冲。",
+      goal: "在重磅异常案后，由航哥攒局并拉上澳洲远程鱼哥，在清吧 / KTV带全组回血缓冲。",
       resistance: "临近节点人凑不齐；俞sir 在桥洞收摊前发语音突袭线上例会，慢半拍的鱼哥因延迟笑声精准背锅，菜刀低气压护短；狼喝两口即倒。",
-      infoGain: "引出 EXT-02 鱼哥与清吧/量贩歌房 全员兼容安全屋机制。",
-      softHook: "青椒微醺盯着酒杯发愣，感叹「最近纯纯长航期，留不住东西也留不住人」。",
+      infoGain: "引出 EXT-02 鱼哥与清吧 / KTV全员兼容安全屋机制。",
+      softHook: "青椒微醺盯着酒杯发愣，感叹「最近纯纯奥德赛时期，留不住东西也留不住人」。",
       handouts: [
         {
           id: "H-G22-A",
           title: "俞sir 突袭语音（鱼哥背锅证物）",
           clearance: 1,
-          body: "「大家都挺积极啊，就南洲挂靠那位——刚才群里笑声还没收住呢，怎么，延迟三秒笑得特别响？」"
+          body: "「大家都挺积极啊，就澳洲挂靠那位——刚才群里笑声还没收住呢，怎么，延迟三秒笑得特别响？」"
         }
       ],
       redactDetails: false
@@ -6185,20 +6021,20 @@ window.TIMELINE = {
       coverPlan: "涉事来源：编外顾问林夜（老林 / EXT-01）亲历口述的北原电力大学自动控制系校园奇闻（零超自然纯现实短档，永久归档作职场与学术界反面教材）。",
       chapters: "编外博士校园奇闻短档（档案留存 · 菜刀最爱复读案例）",
       cast: ["EXT-01", "SY04-01", "SY04-02"],
-      goal: "归档老林同专业一起离谱的研考情债连环约架闹剧：研考补习班劈腿学长先在信通约架暗恋者，后连老林与专业导师一并顶撞并放话「跟导师也练练」，最终在部颁特等奖学金评审会上惨遭导师一票否决。",
-      resistance: "起因为自控系一名女生在研考补习班与负责辅导的学长搞暧昧并处成对象——而该学长本就已有正牌女友。同专业另一名暗恋该女生的男生常找她聊天，遭劈腿学长直接通过信通私信辱骂，并放狠话问对方「敢不敢出来练练」。此后围绕该女生的研考与专业事务，该学长竟进一步与老林及女生专业导师爆发正面冲突，上头之下提出「想跟导师也练练」。",
-      infoGain: "学术圈降维打击名场面：没过多久，该学长自信递交「部颁特等奖学金」申请表，评审环节恰好撞上那位被他点名「练练」的专业导师。导师全程未动怒，翻到材料后干脆利落一票否决。老林向狼转述完毕只淡淡盖章：「只能说有点难绷。」菜刀听后拍案叫绝，连夜把该案抄进外耗甲方教学合集。",
+      goal: "归档老林同专业一起离谱的考研情债连环约架闹剧：考研补习班劈腿学长先在信通约架暗恋者，后连老林与专业导师一并顶撞并放话「跟导师也练练」，最终在国家奖学金评审会上惨遭导师一票否决。",
+      resistance: "起因为自控系一名女生在考研补习班与负责辅导的学长搞暧昧并处成对象——而该学长本就已有正牌女友。同专业另一名暗恋该女生的男生常找她聊天，遭劈腿学长直接通过信通私信辱骂，并放狠话问对方「敢不敢出来练练」。此后围绕该女生的考研与专业事务，该学长竟进一步与老林及女生专业导师爆发正面冲突，上头之下提出「想跟导师也练练」。",
+      infoGain: "学术圈降维打击名场面：没过多久，该学长自信递交「国家奖学金」申请表，评审环节恰好撞上那位被他点名「练练」的专业导师。导师全程未动怒，翻到材料后干脆利落一票否决。老林向狼转述完毕只淡淡盖章：「只能说有点难绷。」菜刀听后拍案叫绝，连夜把该案抄进外耗甲方教学合集。",
       softHook: "自此「敢不敢出来练练」成为 SY-04 与老林间的高频冷笑话——也再次印证一条铁律：在掌握评审权和报销签字权的人面前亮拳头，下场通常比被 SY-03 退单还惨。",
       handouts: [
         {
           id: "H-G28-A",
           title: "信通挑衅与冲突转抄（老林口述备忘）",
           clearance: 1,
-          body: "第一阶段（针对同专业暗恋男生）：信通连续辱骂，末句质问「别光在屏幕后头聊天，有种出来练练」。\n第二阶段（针对研考事务争议）：与老林及专业导师发生口角，情绪上头当场扬言「老师你也别护着，不服咱们出去练练」。"
+          body: "第一阶段（针对同专业暗恋男生）：信通连续辱骂，末句质问「别光在屏幕后头聊天，有种出来练练」。\n第二阶段（针对考研事务争议）：与老林及专业导师发生口角，情绪上头当场扬言「老师你也别护着，不服咱们出去练练」。"
         },
         {
           id: "H-G28-B",
-          title: "部颁特等奖学金评审复盘（老林冷面批注）",
+          title: "国家奖学金评审复盘（老林冷面批注）",
           clearance: 1,
           body: "「申请材料递上去那天我都替他捏把汗。结果导师连嗓门都没抬高，直接行使一票否决权把人请出名单。只能说现实不是《双影格斗》，导师的红笔比拳头硬，不吃压力。」"
         }
@@ -6285,7 +6121,7 @@ window.TIMELINE = {
       chapters: "独立灰黑档 · ~2.5 小时（拓展新案）",
       cast: ["SY04-01", "SY04-03", "SY04-04", "DEPT-SY02", "CIV-01"],
       goal: "查清一位已销户住户的信通 / 外卖账号为何连续半个月在凌晨拼单、并在物业群回消息催门禁。",
-      resistance: "骑手坚称门缝有人接餐；账号回复全是精准的「两字省电复读」——只抓对方最后两个字回复；若强行注销，群里会多出一个头像灰白的新账号。",
+      resistance: "骑手坚称门缝有人接餐；账号回复全是精准的「曾毅式复读」——只抓对方最后两个字回复；若强行注销，群里会多出一个头像灰白的新账号。",
       infoGain: "揭示 D 级数字遗骸会模仿生前未消解的日常执念（如没人陪吃夜宵、怕被群聊遗忘）；高新 SY-02 灰镜运维提供缓存镜像抓包工具。",
       softHook: "最终结案前，那条账号自己退群了，只留下一张备注为「无糖去冰」的未付账单。",
       handouts: [
@@ -6522,7 +6358,7 @@ window.TIMELINE = {
   ],
 
   foreshadowing: [
-    { id: "F-01", kind: "hard", label: "4F 鱼哥留守桌暗层：早于赴南洲半年的旧日期单与帆布包（前任陈延残档）", plantedIn: "G-01", payOffPhase: "D-09", minClearance: 2 },
+    { id: "F-01", kind: "hard", label: "4F 鱼哥留守桌暗层：早于赴澳半年的旧日期单与帆布包（前任陈延残档）", plantedIn: "G-01", payOffPhase: "D-09", minClearance: 2 },
     { id: "F-02", kind: "hard", label: "白板「未发生越界接触天数」自行归零", plantedIn: "G-01", payOffPhase: "D-01", minClearance: 2 },
     { id: "F-03", kind: "hard", label: "菜刀锁起半页涂黑签字的旧单据", plantedIn: "D-09", payOffPhase: "待扩写 R-xx", minClearance: 3 },
     { id: "F-04", kind: "hard", label: "《员工手册》第 14 / 27 / 39 / 43 条逐一应验", plantedIn: "G-01", payOffPhase: "D-01 / D-09 / R-04", minClearance: 3 },
@@ -6660,7 +6496,7 @@ window.CITY_MAP_DATA = {
     },
     {
       id: "DIST-BJ",
-      name: "滨江核心商务区",
+      name: "滨江商务区 CBD",
       shortName: "滨江商务区",
       code: "ZONE-03 // 904319",
       polygon: "524,62 992,62 1032,334 748,328 552,248",
@@ -6757,7 +6593,7 @@ window.CITY_MAP_DATA = {
       roleLv1: "企业冷数据灾备、老旧系统迁移与舆情合规监测。",
       roleLv3: "D 级数字遗骸主力（吸纳原机房与舆情压盖职能），受理手册第 39 条自重生文件截图。开放槽位（DEPT-SY02）。",
       rivalryNote: "给一部货车定位远程加三分钟延迟；在三部大甲方 PPT 开讲前十分钟精准断网。",
-      cases: ["D-01", "D-05", "D-09"]
+      cases: ["D-01", "D-05", "D-06", "D-09"]
     },
     {
       id: "HQ-SY03",
@@ -6771,7 +6607,7 @@ window.CITY_MAP_DATA = {
       nameLv1: "衡度风控与合规事务所（HDRA）",
       english: "HengDu Risk & Audit Co., Ltd.",
       nameLv3: "SY-03 第三契约审计组 · 衡度 19F",
-      district: "滨江核心商务区",
+      district: "滨江商务区 CBD",
       address: "汐川市 滨江商务区 镜湖大道 88 号 衡度中心 19F",
       postal: "904319",
       phone: "0904-5550-0319",
@@ -6798,7 +6634,7 @@ window.CITY_MAP_DATA = {
       postal: "904044",
       phone: "0904-5550-0414",
       roleLv1: "家庭遗留资产清点与旧档收尾；安序旧厦为普通混用旧楼，其余楼层另有陌生租户。",
-      roleLv3: "静港四部：核心 4 PL + 俞sir + 第五张桌（鱼哥赴南洲留守位 / 暗层前任残档）；临港一部马哥（SY01-01）常跨区来 4F 备用机对搓《双影格斗》。",
+      roleLv3: "静港四部：核心 4 PL + 俞sir + 第五张桌（鱼哥赴澳留守位 / 暗层前任残档）；临港一部马哥（SY01-01）常跨区来 4F 备用机对搓《双影格斗》。",
       rivalryNote: "地处老城中心枢纽，既当三家的烂尾兜底站，也常借三家矛盾互相制衡换资源。",
       cases: ["G-01", "G-08", "G-14", "D-01", "R-01", "R-04", "R-07"]
     }
@@ -6951,7 +6787,7 @@ window.CITY_MAP_DATA = {
       charId: "GUEST-01",
       descLv1: "下班撸串吃烧烤、便利店路边喝冰啤的常去宵夜摊，离 4F 办公室和东纬街角清吧都很近；约上共友大倪 / 鼹鼠（GUEST-01）聚餐时需严格控酒。",
       descLv3: "G-24《雾港烟路与大排档掏机未遂事件》事发地：大倪酒后在此试图向青椒与航航亮出特长实拍图。此后涉酒局自动列入一级工伤预警点；D-07 中亦为大倪深夜移交相册线索的接头摊位。",
-      cases: ["G-24", "D-07"]
+      cases: ["G-24", "G-26", "D-07"]
     },
     {
       id: "LM-REDLIGHT",
@@ -6971,6 +6807,39 @@ window.CITY_MAP_DATA = {
       descLv1: "临港与静港交界处的老牌晚间商业步行街，烧烤、棋牌室、足浴与小百货林立，入夜后灯箱霓虹密集，属常规民生商业带。",
       descLv3: "明面上是普通商业步行街，后半夜实为静港/临港交界的暗门风俗街与地下会所聚集带。外围共友大倪 / 鼹鼠（GUEST-01）热衷研究各地夜游攻略（肯花钱进攻略群做笔记），系全街 VIP 熟客，亦是 D-07《凌晨三点的回流红封烟》凌晨 03:14 监控花屏与玻璃反光显影事发地。",
       cases: ["D-07"]
+    },
+    {
+      id: "LM-BEIDIAN",
+      kind: "intel",
+      x: 356,
+      y: 74,
+      labelDx: -12,
+      labelDy: 4,
+      align: "end",
+      nameLv1: "北原电力大学（校北联络带）",
+      nameLv3: "北电高校线 · 老林吹哨点",
+      address: "汐川北郊高校片区 · 北原电力大学自动控制系及南门外街",
+      clearance: 1,
+      charId: "EXT-01",
+      descLv1: "编外顾问林夜（老林 / 博士）攻读工学博士的能源工控高校，南门外街小吃摊与出租单间密集。",
+      descLv3: "老林高校圈三档吹哨源头：G-28《“跟导师也练练”与一票否决案》、D-06《废弃街巷与删不掉的“死亡预告”》（南门垃圾桶雨天渗血案）与 R-05《自我放逐与未拆封的退烧药》（校外孤立单间）均发端于此。",
+      cases: ["G-28", "D-06", "R-05"]
+    },
+    {
+      id: "LM-ACGSTREET",
+      kind: "life",
+      x: 356,
+      y: 292,
+      labelDx: 12,
+      labelDy: 4,
+      nameLv1: "汐川动漫街（旧藏品巷）",
+      nameLv3: "动漫街 · G-06 绝版货估值点",
+      address: "汐川市 高新与静港交界 东纬北巷旧货与亚文化商街",
+      clearance: 1,
+      charId: "EXT-01",
+      descLv1: "老光盘、中古模型与二手主机店扎堆的商街；菜刀抵达后高概率解除封印丢下队友单摸。",
+      descLv3: "G-06《一屋子绝版货与编外博士》核对出处地，亦是老林与菜刀考据切磋、青椒险些暴露 06 年初回限定 PS2 版 gal 爱好的高危地标。",
+      cases: ["G-06"]
     }
   ],
 
@@ -7072,14 +6941,14 @@ window.CITY_MAP_DATA = {
  * data/glossary.js
  * 《体面收尾指南 / 未核销》世界观专有名词速查表（纯 ES5，零外链）。
  * 约定：
- *   term  世界观内专有名词 / 俗称
+ *   term  世界观内专有名词 / 架空品牌地标 / 圈内黑话
  *   desc  简短解释（1 句以内，Lv.1~3 均可见）
- *   real  对应的现实意思 / 原型梗源（严格仅在 Lv.3 绝密卷宗模式下渲染与检索）
+ *   real  对应的现实原型或梗源（严格仅在 Lv.3 绝密卷宗模式下渲染与检索）
  */
 window.GLOSSARY_DATA = {
   kicker: "LEXICON // TERMINOLOGY",
   title: "专有名词速查",
-  subLv1: "收录本世界观内的机构、地标、代号与圈内黑话；切换至 Lv.3 可查看对应的现实原型。",
+  subLv1: "收录本世界观内的机构、架空地标、品牌代号与圈内黑话；切换至 Lv.3 可查看对应的现实原型。",
   subLv3: "已解锁 Lv.3 现实对照：各词条下方附注对应的现实原型与梗源。",
   searchPlaceholder: "检索名词或解释……",
   clearLabel: "清空",
@@ -7119,22 +6988,20 @@ window.GLOSSARY_DATA = {
     },
     {
       id: "places",
-      label: "地名与外埠",
+      label: "架空地名与院校",
       items: [
         { term: "汐川市", desc: "主舞台虚构滨海城市，分静港、临港、高新、滨江四大片区，区号 0904。", real: "架空虚构都市" },
+        { term: "北原电力大学（北电）", desc: "林夜（老林）攻读博士学位的北方能源与工控高校，G-28、D-06 与 R-05 校园旧闻的源发地。", real: "华北电力大学" },
         { term: "西海雾港", desc: "大倪早年外派进修的海外港口，街头流浪帮派与迷烟味司空见惯。", real: "英国诺丁汉（Nottingham）" },
         { term: "北埠老城", desc: "大倪在雾港崩溃止损后撤回换跑道的北方老城。", real: "天津" },
         { term: "东埠免税港", desc: "大倪跨埠扫货、订到无吸烟房酒店的港口城市。", real: "日本东京" },
         { term: "南湾换乘总站", desc: "东埠跨港快线南端换乘枢纽，大倪坐反快线后在此找吸烟室抽烟。", real: "横滨站（从羽田机场坐反方向）" },
-        { term: "南洲 / 南洲双港", desc: "鱼哥（EXT-02）外派挂靠的南洋外洋地区，第五张桌公开面即为其留守位。", real: "澳大利亚（悉尼 / 墨尔本）" },
-        { term: "东町旧漫巷", desc: "菜刀抵达后彻底解除封印、丢下队友单摸的亚文化商业街区。", real: "东京秋叶原" },
-        { term: "西口老商业步行街", desc: "地图 Lv.1 伪装为普通商业街，Lv.2/3 显露为暗门风俗街与地下会所带。", real: "暗巷红灯区 / 风俗街" },
-        { term: "北原电力大学（北电）", desc: "林夜（老林）攻读博士学位的北方能源与工控高校，G-28、D-06 与 R-05 校园旧闻的源发地。", real: "华北电力大学" }
+        { term: "西口老商业步行街", desc: "地图 Lv.1 伪装为普通商业街，Lv.2/3 显露为暗门风俗街与地下会所带。", real: "暗巷红灯区 / 风俗街" }
       ]
     },
     {
       id: "items",
-      label: "品牌与日常器物",
+      label: "架空品牌与器物",
       items: [
         { term: "红封烟 / 红封", desc: "经典红盒本土纸烟，大倪重度死忠，早年在雾港甚至冒险走私购入。", real: "红利群（香烟品牌）" },
         { term: "黑金重焦封标烟", desc: "大倪跑东埠免税港时专门打听焦油参数的烈性纸烟。", real: "黑金和平（Peace 黑色重焦香烟）" },
@@ -7149,40 +7016,30 @@ window.GLOSSARY_DATA = {
     },
     {
       id: "media",
-      label: "平台、游戏与证照",
+      label: "平台与虚构 IP",
       items: [
         { term: "信通", desc: "日常派单、建群及使用黄豆表情的国民级即时通讯工具。", real: "微信（WeChat）" },
         { term: "短音", desc: "青椒与航哥高频刷取抽象热梗的短视频平台。", real: "抖音（Douyin）" },
         { term: "弹幕站", desc: "老林（博士）指路刷切片与查番剧考据的视频站。", real: "B 站（bilibili）" },
         { term: "旧坛", desc: "菜刀熟悉的老牌文字社区与古早梗发源地。", real: "百度贴吧" },
-        { term: "量贩歌房", desc: "实测兼容全部正式成员的两大回血安全屋之一（另一处为东纬清吧）。", real: "KTV" },
         { term: "《双影格斗》", desc: "俞sir 与马哥霸占 4F 备用旧电脑双人对搓的怀旧格斗游戏。", real: "《死神vs火影》" },
-        { term: "恋游 / 黑盒二代", desc: "青椒暗藏的分支文字恋爱游戏，及 06 年初回限定老主机光盘。", real: "Galgame（美少女游戏）/ PS2" },
         { term: "《异议庭审》 / 《绿茵实况》", desc: "航哥接受度高的大众向推理游戏，以及重度上头抽卡的足球游戏。", real: "《逆转裁判》 / 《实况足球》" },
         { term: "战术射击 / 跳伞排位 / 橘色破启动器", desc: "大倪常凌晨拉人开黑的射击游戏，及经常卡死惹他暴躁的联机客户端。", real: "瓦罗兰特 / Apex / CS / EA App" },
-        { term: "东语二等", desc: "狼（梁昂）考取的外语资格证，用于处理外埠旧档。", real: "日语 JLPT N2" },
-        { term: "《体面散场》", desc: "R-04 中航哥喝上头抢麦并捏爆 1.5L 水瓶的社死点歌名曲。", real: "歌曲《体面》" },
-        { term: "部颁特等奖学金", desc: "高校含金量最高的顶格荣誉奖学金，G-28 中劈腿学长在此遭专业导师一票否决。", real: "国家奖学金" }
+        { term: "《体面散场》", desc: "R-04 中航哥喝上头抢麦并捏爆 1.5L 水瓶的社死点歌名曲。", real: "歌曲《体面》" }
       ]
     },
     {
       id: "slang",
-      label: "圈内黑话与名号",
+      label: "圈内黑话与名梗档案",
       items: [
-        { term: "大尾跳兽", desc: "鱼哥口中自己在南洲天天对峙的本地大型野生跳兽。", real: "澳大利亚袋鼠（澳洲大战袋鼠梗）" },
-        { term: "触手老哥", desc: "鱼哥（EXT-02）外号来源，取其厌世松弛又慢半拍背锅的喜剧感。", real: "《海绵宝宝》章鱼哥" },
-        { term: "尾字复读法", desc: "狼面对长语音轰炸时只复读对方句末两字的省电回复术。", real: "曾毅式回复法（凤凰传奇梗）" },
-        { term: "长航期", desc: "青椒调侃自己留不住东西、也留不住感情的漂泊阶段。", real: "奥德赛时期（网络热梗）" },
-        { term: "本埠人能飞", desc: "航哥形容跨区早高峰极限赶场的夸张夸赞。", real: "中国人能飞（网络热梗）" },
         { term: "邪修省电", desc: "狼奉行的低能耗生活与摸鱼策略，实为认知防空洞。", real: "网络梗「邪修」" },
         { term: "外耗 / 不烧心", desc: "菜刀把反驳型死轴升华成的抗内耗哲学，核心是与其内耗不如外耗甲方。", real: "2026 职场热梗" },
         { term: "大水理论", desc: "航哥的降压信仰：一切精神内耗都是缺水，必须配 1.5L 凉白水。", real: "喝水治百病 / 原型真实饮水习惯" },
         { term: "似绷非绷", desc: "航哥在严肃场合强忍笑意时面部肌肉失控的临界表情。", real: "原型招牌憋笑表情梗" },
         { term: "高水平情报鼹鼠 / 失忆硕鼠", desc: "大倪昵称与自称，自诩情报高手实则常认不清熟人且坐反快线。", real: "原型群聊自嘲外号" },
         { term: "东港方言", desc: "大倪偶尔硬学来的蹩脚外埠口音（如「阿拉这片儿农晓得伐」）。", real: "蹩脚上海话梗" },
-        { term: "盘山夜车老手", desc: "SY-01 槽位描述里的野路子快车司机形容。", real: "秋名山司机 / 车神梗" },
         { term: "“死亡预告”视频", desc: "D-06 中因健身房口角发短音约架、在废弃街巷遇害并被藏尸南门垃圾桶（雨天鸡公煲店老板见渗血报警）后异化为 D 级残档的挑衅视频。", real: "现实原型：高校学生发抖音约架社会人在废弃街巷被失手打死，尸体被拖进学校南门垃圾桶，雨天鸡公煲店老板发现垃圾桶渗血后报警" },
-        { term: "“跟导师也练练”", desc: "G-28 中研考补习班劈腿学长连环放话约架同学与导师、最终奖学金遭一票否决的校园名梗。", real: "现实原型：考研补习班劈腿学长微信约架并扬言跟导师练练，国奖被导师一票否决" },
+        { term: "“跟导师也练练”", desc: "G-28 中考研补习班劈腿学长连环放话约架同学与导师、最终国家奖学金遭一票否决的校园名梗。", real: "现实原型：考研补习班劈腿学长微信约架并扬言跟导师练练，国奖被导师一票否决" },
         { term: "“自我放逐事件”", desc: "R-05 源头旧闻：北电学生感冒发烧拒不吃药、反锁房门硬扛致死，执念在原出租单间发酵为惩罚「逞强不求助」的 R 级孤立规则域。", real: "现实原型：高校学生发烧感冒拒不吃药、自我隔离硬扛最终抗病致死事件" }
       ]
     }
@@ -7248,7 +7105,7 @@ window.LARP_SCRIPTS["R-04"] = {
             act: 2,
             title: "Act 2 · 搜证掉马与契约反噬",
             objective: "比对账本、物流单与后屋旧物，理清旧封条流转链；要是「木木」U 盘真被翻出来，靠推理把火力转回正事。",
-            body: "卷帘门落死后，头顶那盏接触不良的白炽灯隔十几秒就闪一下，空气沉得发闷。\n\n你蹲在柜台边翻完那本发潮的流水账，基本把这地方的底摸清了：这压根不是什么正经黑店，而是堆了太多人不敢面对的“不体面残档”后烂出来的 R 级规则域。刚才进门那句口嗨刚好撞上《员工手册》第 43 条，把柜台悬而未决的四笔老账全激活成了待结算契约。\n\n唯一值得欣慰的是，屋里似乎不止你一个人往这儿寄过东西。\n\n菜刀推着眼镜蹲在收据箱边，越翻脸越黑；青椒少见地没耍贫，手指在工装裤口袋边来回搓；航哥虽然还在淡定拧水瓶盖，但只要有人提“量贩歌房”或“大水”两个字，他那张帅脸的肌肉立刻卡成经典的“似绷非绷”。\n\n眼下两件事最要紧：第一，后屋铁盒里缠着红泥封条的公物得核清流转链，弄明白谁把 SY-04 的东西漏到了民间；第二，你那个「木木」U 盘肯定还压在后屋箱子里——万一那三段四十秒的“莫欺少年穷”被航哥和青椒当众念出来，你今晚就只能连夜找老林借沙发躲三个月了。",
+            body: "卷帘门落死后，头顶那盏接触不良的白炽灯隔十几秒就闪一下，空气沉得发闷。\n\n你蹲在柜台边翻完那本发潮的流水账，基本把这地方的底摸清了：这压根不是什么正经黑店，而是堆了太多人不敢面对的“不体面残档”后烂出来的 R 级规则域。刚才进门那句口嗨刚好撞上《员工手册》第 43 条，把柜台悬而未决的四笔老账全激活成了待结算契约。\n\n唯一值得欣慰的是，屋里似乎不止你一个人往这儿寄过东西。\n\n菜刀推着眼镜蹲在收据箱边，越翻脸越黑；青椒少见地没耍贫，手指在工装裤口袋边来回搓；航哥虽然还在淡定拧水瓶盖，但只要有人提“KTV”或“大水”两个字，他那张帅脸的肌肉立刻卡成经典的“似绷非绷”。\n\n眼下两件事最要紧：第一，后屋铁盒里缠着红泥封条的公物得核清流转链，弄明白谁把 SY-04 的东西漏到了民间；第二，你那个「木木」U 盘肯定还压在后屋箱子里——万一那三段四十秒的“莫欺少年穷”被航哥和青椒当众念出来，你今晚就只能连夜找老林借沙发躲三个月了。",
             tips: "发挥你最稳的信息比对能力：核对 K02 流水账的寄件尾号、K17 物流网点，再把 K12 交接簿和 K16 律所前台记录拼在一起，就能直接推开旧封条误寄真相。"
           },
           {
@@ -7318,11 +7175,11 @@ window.LARP_SCRIPTS["R-04"] = {
         secretTask: "【个人秘密任务】1. 查清三周前俞sir 让你带给菜刀的那批旧封条到底去哪了——要是真顺着你工装裤兜掉进了什么地方，决定什么时候滑跪认罪；2. 死守「无糖去冰」那篇滑跪检讨书别被当众朗读，也别让狼发现你兜里又顺了他一个打火机。",
         funnySecret: {
           title: "「无糖去冰」糖水铺排队三小时丢了前任身份证",
-          detail: "三个月前你想挽回刚吵完架的前任，顶着冷风在网红糖水铺排了三小时队，点了一杯“无糖去冰”还顺了限量帆布袋。结果递袋子时往多口袋工装裤里一掏——前任托你保管的身份证和家门钥匙顺着口袋滑进路边绿化带没影了！前任以为你故意耍滑头当晚拉黑。你羞愧加上头，把补办回执、糖水小票和写得极其肉麻的《滑跪检讨书》（里头还顺嘴拿恋游 比喻“现实要是能读档就好了”）偷偷寄来清档铺，备注就六个字：「无糖去冰，别问」。"
+          detail: "三个月前你想挽回刚吵完架的前任，顶着冷风在网红糖水铺排了三小时队，点了一杯“无糖去冰”还顺了限量帆布袋。结果递袋子时往多口袋工装裤里一掏——前任托你保管的身份证和家门钥匙顺着口袋滑进路边绿化带没影了！前任以为你故意耍滑头当晚拉黑。你羞愧加上头，把补办回执、糖水小票和写得极其肉麻的《滑跪检讨书》（里头还顺嘴拿 Galgame 比喻“现实要是能读档就好了”）偷偷寄来清档铺，备注就六个字：「无糖去冰，别问」。"
         },
         woundSecret: {
-          title: "留不住东西、也留不住人的“长航期”",
-          detail: "大伙看你都觉得你天天喊“玩不玩”“当个事儿办”，出事一秒滑跪，好像什么都不往心里去。只有你自己知道，东西莫名其妙从手里蒸发进夹缝的代价，是连带着每段以为抓稳了的关系也留不住。你半夜还爱推老版 恋游、动不动摇人去网吧开黑，不过是因为游戏里选错了还能读档重来，而现实里翻遍十二个裤兜，最后常常只剩一手空气。"
+          title: "留不住东西、也留不住人的“奥德赛时期”",
+          detail: "大伙看你都觉得你天天喊“玩不玩”“当个事儿办”，出事一秒滑跪，好像什么都不往心里去。只有你自己知道，东西莫名其妙从手里蒸发进夹缝的代价，是连带着每段以为抓稳了的关系也留不住。你半夜还爱推老版 Galgame、动不动摇人去网吧开黑，不过是因为游戏里选错了还能读档重来，而现实里翻遍十二个裤兜，最后常常只剩一手空气。"
         },
         timeline: [
           { time: "三个月前 · 周末夜", event: "糖水铺排队翻车被前任拉黑，踢完球顺路在市体育馆南门驿站把检讨书、小票和补办回执寄往城南清档铺（留手机尾号 1192，代号「无糖去冰」），后来嫌麻烦没付清尾款。" },
@@ -7335,7 +7192,7 @@ window.LARP_SCRIPTS["R-04"] = {
             act: 1,
             title: "Act 1 · 领单进店与各自小算盘",
             objective: "靠社交圆场稳住开局气氛；暗中查清三周前那批旧封条到底有没有被自己弄丢，同时藏好「无糖去冰」检讨书。",
-            body: "说实话，刚走下城南旧货街这条黑漆漆的楼梯时，你压根没当回事。\n\n前阵子你正处在纯纯的“长航期”，感情刚翻篇，正盘算收完这单去网吧通宵。结果许律师甩来一张查封委托，俞sir 在桥洞摇着铜钱说「青椒八字利西北，当个事儿办」，你就拎着多口袋工装裤上阵了。\n\n可一掀开油腻的塑料门帘，看见柜台后写着「基础清档 50 元 / 联系人核销 200 元 / 加十元套餐（顺带忘记为何想删）」，你的眼皮狠狠跳了两下。\n\n三个月前那个排了三小时队、丢了身份证直接被拉黑的周末，还有那张备注“无糖去冰，别问”的糖水小票和三百字滑跪检讨书……当时你是真想连人带丢人回忆一起烧掉，才在体育馆驿站寄到这儿来的。\n\n更离谱的是，站在门口跟航哥互损的时候，你嘴一快接了句茬：「要我说不如加十块钱，把以前那点黑历史全忘算了！」\n\n「叮——」\n\n铜铃响了，卷帘门砸得震天响。你下意识摸了摸工装裤兜——门禁卡果然又不在卡套里，柜台缝里已经吐出了写着「无糖去冰」的焦黄存根。",
+            body: "说实话，刚走下城南旧货街这条黑漆漆的楼梯时，你压根没当回事。\n\n前阵子你正处在纯纯的“奥德赛时期”，感情刚翻篇，正盘算收完这单去网吧通宵。结果许律师甩来一张查封委托，俞sir 在桥洞摇着铜钱说「青椒八字利西北，当个事儿办」，你就拎着多口袋工装裤上阵了。\n\n可一掀开油腻的塑料门帘，看见柜台后写着「基础清档 50 元 / 联系人核销 200 元 / 加十元套餐（顺带忘记为何想删）」，你的眼皮狠狠跳了两下。\n\n三个月前那个排了三小时队、丢了身份证直接被拉黑的周末，还有那张备注“无糖去冰，别问”的糖水小票和三百字滑跪检讨书……当时你是真想连人带丢人回忆一起烧掉，才在体育馆驿站寄到这儿来的。\n\n更离谱的是，站在门口跟航哥互损的时候，你嘴一快接了句茬：「要我说不如加十块钱，把以前那点黑历史全忘算了！」\n\n「叮——」\n\n铜铃响了，卷帘门砸得震天响。你下意识摸了摸工装裤兜——门禁卡果然又不在卡套里，柜台缝里已经吐出了写着「无糖去冰」的焦黄存根。",
             tips: "第一幕靠你的高情商先稳住场面，顺便留意别人进店后的微表情；千万别急着暴露三周前经手过旧封条的事，先查清楚再决定滑跪时机。"
           },
           {
@@ -7349,7 +7206,7 @@ window.LARP_SCRIPTS["R-04"] = {
             act: 3,
             title: "Act 3 · 真相拼图与“加十元”的终极抉择",
             objective: "认领「无糖去冰」检讨书与误寄封条的乌龙，在柜台前做出自己的选择：花十块钱忘掉“留不住人”的遗憾，还是把这段狼狈当成不读档的人生留下来。",
-            body: "滑跪检讨书被念到「哪怕把十二个口袋全缝死，也绝不把你弄丢，现实要是能像恋游 那样读档就好了」那一句时，航哥已经笑到扶着铁柜直不起腰，狼面无表情补刀「06 年初回限定纯爱战神这一块」。\n\n你也跟着挠头干笑：「行吧兄弟，青椒伏法，待会儿夜宵我买单。」\n\n可笑声落下去，轮到你面对那张十块钱报价单时，手插在裤兜里顿住了。\n\n价目表写得明白：加十元，不是帮你删掉手机照片，而是把你“为什么在冷风里排三小时队还舍不得走”的那点念想一起剃干净。以后再有人离开，你甚至连胸口发空的感觉都不会有——永远当那个最潇洒、最体面、拿得起放得下的青椒。\n\n你手指在工装裤最深的内衬夹层里无意碰到了个硬玩意儿——居然是狼失踪好几天的那半个一次性打火机，一直安静卡在缝里没掉出去。原来有些东西，也不是全都留不住。",
+            body: "滑跪检讨书被念到「哪怕把十二个口袋全缝死，也绝不把你弄丢，现实要是能像 Galgame 那样读档就好了」那一句时，航哥已经笑到扶着铁柜直不起腰，狼面无表情补刀「06 年初回限定纯爱战神这一块」。\n\n你也跟着挠头干笑：「行吧兄弟，青椒伏法，待会儿夜宵我买单。」\n\n可笑声落下去，轮到你面对那张十块钱报价单时，手插在裤兜里顿住了。\n\n价目表写得明白：加十元，不是帮你删掉手机照片，而是把你“为什么在冷风里排三小时队还舍不得走”的那点念想一起剃干净。以后再有人离开，你甚至连胸口发空的感觉都不会有——永远当那个最潇洒、最体面、拿得起放得下的青椒。\n\n你手指在工装裤最深的内衬夹层里无意碰到了个硬玩意儿——居然是狼失踪好几天的那半个一次性打火机，一直安静卡在缝里没掉出去。原来有些东西，也不是全都留不住。",
             tips: "第三幕大方认错、配合菜刀和狼完成公物核销，然后说出你对“加十元忘记为何想删”的真实态度。"
           }
         ]
@@ -7362,17 +7219,17 @@ window.LARP_SCRIPTS["R-04"] = {
         passcode: "4044",
         roleTitle: "机动支援 / 撤离护卫 / 夜场线地头蛇",
         coverRole: "现场协调与安保后勤专员",
-        secretTask: "【个人秘密任务】1. 在诡异的闭店环境里稳住心态，绝不能因为紧张或憋笑露出“似绷非绷”破功；2. 死守「大水总督」量贩歌房爆水瓶黑历史——那张照片要是进了菜刀的《日常失仪备忘录》，你这辈子在 SY-04 都别想端起航哥架子。",
+        secretTask: "【个人秘密任务】1. 在诡异的闭店环境里稳住心态，绝不能因为紧张或憋笑露出“似绷非绷”破功；2. 死守「大水总督」KTV 爆水瓶黑历史——那张照片要是进了菜刀的《日常失仪备忘录》，你这辈子在 SY-04 都别想端起航哥架子。",
         funnySecret: {
-          title: "「大水总督」量贩歌房唱《体面散场》爆水瓶社死案",
-          detail: "去年冬天你去参加老同学局，本来端着 185 帅哥架子想证明自己“轻松绷住”。结果喝上头抢麦唱《体面散场》，副歌太激动一把捏爆手里 1.5L 矿泉水瓶，冰水全浇在旁边伴郎裤腿上！你顶着一张招牌“似绷非绷”的脸躲进男厕隔间，拿烘手机吹了二十分钟裤子。不知哪个缺德鬼把现场糊图印在了 量贩歌房点歌单背面，你花钱赎回来不敢放家里，连同 80 元西裤干洗赔付单在公司 1F 快格自提柜匿名寄到城南清档铺，落款自嘲「大水总督」。"
+          title: "「大水总督」KTV 唱《体面散场》爆水瓶社死案",
+          detail: "去年冬天你去参加老同学局，本来端着 185 帅哥架子想证明自己“轻松绷住”。结果喝上头抢麦唱《体面散场》，副歌太激动一把捏爆手里 1.5L 矿泉水瓶，冰水全浇在旁边伴郎裤腿上！你顶着一张招牌“似绷非绷”的脸躲进男厕隔间，拿烘手机吹了二十分钟裤子。不知哪个缺德鬼把现场糊图印在了KTV 点歌单背面，你花钱赎回来不敢放家里，连同 80 元西裤干洗赔付单在公司 1F 快格自提柜匿名寄到城南清档铺，落款自嘲「大水总督」。"
         },
         woundSecret: {
           title: "退队那晚死一样的寂静与整年没关过的电视机",
           detail: "平时大伙叫你“航哥”，觉得你阳光、能攒局、连缺水理论都能扯成段子。没人知道当年从体育队退下来那一年，因为那晚更衣室里撞见的惨剧和面部肌肉失控笑场背上的“冷血处分”，你有整整十二个月不敢在彻底安静的屋子里独处——每晚睡觉必须把客厅球赛解说开着，靠人声把寂静盖住才睡得着。你爱在群里短句连发、爱拉大家去吵闹的夜店和清吧，不过是怕哪天散场回头，屋里突然静得只剩自己一个人。"
         },
         timeline: [
-          { time: "一个月前 · 深夜", event: "翻出那张印着爆水瓶表情包的 量贩歌房点歌单与 80 元干洗单，脚趾抠地，干脆在安序旧厦 1F 快格自提柜寄往城南清档铺（留手机尾号 6605，署名「大水总督」），三分钟后还在楼下便利店刷卡买了瓶 1.5L 矿泉水。" },
+          { time: "一个月前 · 深夜", event: "翻出那张印着爆水瓶表情包的KTV 点歌单与 80 元干洗单，脚趾抠地，干脆在安序旧厦 1F 快格自提柜寄往城南清档铺（留手机尾号 6605，署名「大水总督」），三分钟后还在楼下便利店刷卡买了瓶 1.5L 矿泉水。" },
           { time: "三周前", event: "正常出外勤，抽空跑城西桥洞诚心向俞sir 拜师学算命，被一句「年纪太大，没机会了」冷酷劝退。" },
           { time: "今晚 20:50", event: "拎着刚买的 1.5L 凉白水准时集合，顺手举手机想给菜刀在地下室台阶拍张打卡照，不出意外被低气压骂了回来。" },
           { time: "今晚 21:08", event: "进店瞎起哄吐槽了一句“加十块钱忘掉黑历史”，门锁死后柜台吐出四张存根，其中一张印着「大水总督」。" }
@@ -7382,7 +7239,7 @@ window.LARP_SCRIPTS["R-04"] = {
             act: 1,
             title: "Act 1 · 领单进店与各自小算盘",
             objective: "稳住气氛协助搜证，死守「大水总督」黑历史，千万别让菜刀的《日常失仪备忘录》喜提新页。",
-            body: "下城南这截地下台阶之前，你心里还在回味刚才被菜刀低气压骂的那句「别 tm 拍了，这破地下室有啥好拍的」。\n\n你抱着那瓶标志性的 1.5L 凉白水一路憋笑，心想今天不过是帮许律师查封个破旧货铺，拿完部门旧封条正好还能拉大伙去清吧坐坐。\n\n结果刚一撩开塑料门帘，看清柜台后那块「基础清档 50 元 / 联系人核销 200 元 / 加十元套餐（顺带忘记为何想删）」，你脸上的笑直接卡壳了半秒。\n\n一个月前那个让你脚趾在地板抠出三室一厅的社死包裹，就是你在公司一楼快格柜寄给这家店的！本来以为花两百块就能让那张 量贩歌房爆水瓶糊图彻底消失，结果嫌加急费黑跟客服扯皮没付款，东西还一直压在后屋！\n\n更要命的是，刚才进门你跟青椒一人一句起哄说什么“干脆加十块钱把以前那点黑历史全忘算了”，话音没落，铜铃「叮」地一响，卷帘门砸死，信号归零。\n\n你飞快从斜挎包里摸出一次性口罩戴上，心里只剩一个念头：老天保佑，千万别让菜刀第一个翻到「大水总督」。",
+            body: "下城南这截地下台阶之前，你心里还在回味刚才被菜刀低气压骂的那句「别 tm 拍了，这破地下室有啥好拍的」。\n\n你抱着那瓶标志性的 1.5L 凉白水一路憋笑，心想今天不过是帮许律师查封个破旧货铺，拿完部门旧封条正好还能拉大伙去清吧坐坐。\n\n结果刚一撩开塑料门帘，看清柜台后那块「基础清档 50 元 / 联系人核销 200 元 / 加十元套餐（顺带忘记为何想删）」，你脸上的笑直接卡壳了半秒。\n\n一个月前那个让你脚趾在地板抠出三室一厅的社死包裹，就是你在公司一楼快格柜寄给这家店的！本来以为花两百块就能让那张KTV 爆水瓶糊图彻底消失，结果嫌加急费黑跟客服扯皮没付款，东西还一直压在后屋！\n\n更要命的是，刚才进门你跟青椒一人一句起哄说什么“干脆加十块钱把以前那点黑历史全忘算了”，话音没落，铜铃「叮」地一响，卷帘门砸死，信号归零。\n\n你飞快从斜挎包里摸出一次性口罩戴上，心里只剩一个念头：老天保佑，千万别让菜刀第一个翻到「大水总督」。",
             tips: "第一幕照常活跃带节奏就行，但记得留意自己紧张时别破功笑出声。有人问起「大水总督」，打死也别承认这四个字跟你手里的 1.5L 凉白水有关。"
           },
           {
@@ -7390,7 +7247,7 @@ window.LARP_SCRIPTS["R-04"] = {
             title: "Act 2 · 搜证掉马与契约反噬",
             objective: "帮队友核对时间线与封条真相；就算点歌单真被翻出来，靠坦荡和“大水理论”接住吐槽，同时留意这几个同事其实各有各的伤疤。",
             body: "店里越翻越邪门。\n\n后屋那股旧光盘和潮纸箱味呛得人直咳嗽，但更让你意外的是——柜台吐出的四张存根，分明是给你们 SY-04 四个人量身定做的公开处刑台。\n\n平时在公司里，你总觉得狼懒得说话、菜刀爱端着架子、青椒天天嘻嘻哈哈，好像只有自己脑回路最直、最没城府。可当这些积灰的匿名订单一份份摊在眼前，你才发现原来屋里这几位，私底下全藏着没敢在酒桌上讲出来的狼狈。\n\n当然，等你在收据箱边看见露出半截的 80 元西裤干洗赔付单时，还是差点一口凉白水呛进气管。\n\n「不是哥们……这谁把那破单子保存得这么齐整的？！」",
-            tips: "当你的 量贩歌房 黑历史掉马时，别真急眼——你“五分钟后又笑嘻嘻”的性格反而是这间地下室里最能压住恐慌的粘合剂。"
+            tips: "当你的KTV 黑历史掉马时，别真急眼——你“五分钟后又笑嘻嘻”的性格反而是这间地下室里最能压住恐慌的粘合剂。"
           },
           {
             act: 3,
@@ -7501,15 +7358,15 @@ window.LARP_SCRIPTS["R-04"] = {
       locationId: "LOC-2",
       act: 2,
       title: "「无糖去冰」糖水铺小票与滑跪检讨书",
-      body: "袋子里是一张网红糖水铺排队小票（备注：无糖去冰，赠限量帆布袋 1 个）、一张派出所身份证补办回执，以及半页极其肉麻的手写检讨稿：\n「我真不是故意把你身份证和钥匙扔绿化带的，这玩意儿进我工装裤兜它自己长腿！现实要是能像恋游 那样读档重来就好了，你消消气，今晚我把十二个口袋全缝死……」"
+      body: "袋子里是一张网红糖水铺排队小票（备注：无糖去冰，赠限量帆布袋 1 个）、一张派出所身份证补办回执，以及半页极其肉麻的手写检讨稿：\n「我真不是故意把你身份证和钥匙扔绿化带的，这玩意儿进我工装裤兜它自己长腿！现实要是能像 Galgame 那样读档重来就好了，你消消气，今晚我把十二个口袋全缝死……」"
     },
     {
       id: "R04-C09",
       code: "K09",
       locationId: "LOC-2",
       act: 2,
-      title: "「大水总督」量贩歌房点歌单与干洗赔付单",
-      body: "一张揉皱又压平的 量贩歌房消费单，点歌列表第一首是《体面散场》。背面印着一张极糊的手机截图：一名高个帅哥一手攥着捏爆的 1.5L 矿泉水瓶，表情精准卡在“似绷非绷”的崩溃边缘。\n旁边订着一张 80 元西裤干洗赔付单，备注：「水瓶爆裂误伤伴郎西裤，当事人在 3 号男厕隔间拿烘手机吹裤二十分钟。」"
+      title: "「大水总督」KTV 点歌单与干洗赔付单",
+      body: "一张揉皱又压平的KTV 消费单，点歌列表第一首是《体面散场》。背面印着一张极糊的手机截图：一名高个帅哥一手攥着捏爆的 1.5L 矿泉水瓶，表情精准卡在“似绷非绷”的崩溃边缘。\n旁边订着一张 80 元西裤干洗赔付单，备注：「水瓶爆裂误伤伴郎西裤，当事人在 3 号男厕隔间拿烘手机吹裤二十分钟。」"
     },
     {
       id: "R04-C10",
@@ -7608,7 +7465,7 @@ window.LARP_SCRIPTS["R-04"] = {
       },
       {
         title: "锁点 2：四份“不体面残档”精准认领",
-        detail: "木木 = 狼（网吧快递柜 + 尾号 4410 + 清吧两口晕网文录音 U 盘，K02/K06/K17）；\n不烧心先生 = 菜刀（c_dm 邮箱 + 二次元皇帝长评 648 回执 + 上周四薄荷糖小票，K02/K07/K13）；\n无糖去冰 = 青椒（体育馆驿站 + 工装裤丢前任身份证 + 恋游 滑跪检讨书，K02/K08/K17）；\n大水总督 = 航哥（1F 快格柜 + 1.5L 水瓶刷卡重合 + 量贩歌房唱《体面散场》爆水瓶照，K02/K09/K17）。"
+        detail: "木木 = 狼（网吧快递柜 + 尾号 4410 + 清吧两口晕网文录音 U 盘，K02/K06/K17）；\n不烧心先生 = 菜刀（c_dm 邮箱 + 二次元皇帝长评 648 回执 + 上周四薄荷糖小票，K02/K07/K13）；\n无糖去冰 = 青椒（体育馆驿站 + 工装裤丢前任身份证 + Galgame 滑跪检讨书，K02/K08/K17）；\n大水总督 = 航哥（1F 快格柜 + 1.5L 水瓶刷卡重合 + KTV 唱《体面散场》爆水瓶照，K02/K09/K17）。"
       },
       {
         title: "锁点 3：第 43 条锁门点与“规则拆条”三大硬伤",
@@ -7620,7 +7477,7 @@ window.LARP_SCRIPTS["R-04"] = {
       { time: "四个月前", event: "狼在清吧两口果酒断片，在切片群发语音证道网文并打赏 188 元，酒醒后以「木木」把备份 U 盘寄往城南清档铺，嫌加急费贵未付款。" },
       { time: "三个月前", event: "青椒在糖水铺排三小时队丢了前任身份证，以「无糖去冰」寄来滑跪检讨书与回执求销毁，未付尾款。" },
       { time: "两个月前", event: "菜刀以「不烧心先生」写三千字番剧“工业化叙事结构”长评、对线二十楼并氪 648，手滑绑定公司邮箱 c_dm@axcs-ops.local。" },
-      { time: "一个月前", event: "航哥把 量贩歌房唱《体面散场》捏爆 1.5L 水瓶的黑历史照与干洗单以「大水总督」寄到清档铺，未付款。" },
+      { time: "一个月前", event: "航哥把KTV 唱《体面散场》捏爆 1.5L 水瓶的黑历史照与干洗单以「大水总督」寄到清档铺，未付款。" },
       { time: "三周前（周三）", event: "15:20 俞sir 把 #SY04-OLD-09 交给青椒；16:05 青椒在正衡律所前台找回执时滑进废件箱；17:30 实习生整箱寄往城南 B1-07。" },
       { time: "上周四 20:47", event: "菜刀收到“恭迎二次元皇帝回归”邮件连夜来城南投递注销申诉表，因嫌协议狗屁不通拒签离开，顺手在街口便利店买了盒薄荷糖。" },
       { time: "今晚 21:00–21:08", event: "许律师委托 SY-04 查封店铺取回铁盒；四人进店口嗨触发第 43 条，卷帘门锁死，四张存根吐出。" }
@@ -7646,7 +7503,7 @@ window.LARP_SCRIPTS["R-04"] = {
         plId: "SY04-03",
         alias: "青椒",
         aliasOrder: "无糖去冰",
-        funny: "糖水铺排三小时队却把前任身份证塞丢，写肉麻滑跪检讨书感叹“现实要是能像恋游 读档就好了”。",
+        funny: "糖水铺排三小时队却把前任身份证塞丢，写肉麻滑跪检讨书感叹“现实要是能像 Galgame 读档就好了”。",
         wound: "错位吞噬体质让他“留不住东西也留不住人”，半夜翻遍工装裤口袋摸到一手空气。",
         choiceHint: "除了承认弄丢旧封条，愿不愿意接受没有存档读档的现实人生。"
       },
@@ -7654,7 +7511,7 @@ window.LARP_SCRIPTS["R-04"] = {
         plId: "SY04-04",
         alias: "航哥",
         aliasOrder: "大水总督",
-        funny: "量贩歌房唱《体面散场》激动捏爆 1.5L 矿泉水瓶浇伴郎一裤腿，顶着似绷非绷在男厕吹裤子二十分钟。",
+        funny: "KTV 唱《体面散场》激动捏爆 1.5L 矿泉水瓶浇伴郎一裤腿，顶着似绷非绷在男厕吹裤子二十分钟。",
         wound: "当年更衣室惨剧后失控笑场背上冷血处分退队，整年不敢关电视盖住死寂。",
         choiceHint: "明白就算屋里安静下来，眼前这三个怪人也不会突然消失。"
       }
@@ -7708,7 +7565,6 @@ window.SY04 = window.SY04 || {};
   var UEG = U.easterEggs || {};
   var UEGG = U.emptyStateGroup || {};
   var UTL = U.timeline || {};
-  var UTR = U.trpg || {};
   var UORG = U.org || {};
   var CORG = W.coverOrg || {};
   var L = U.labels || {};
@@ -7815,7 +7671,9 @@ window.SY04 = window.SY04 || {};
     query: '',
     filter: 'all',
     dim: 'all',
+    orgOpen: false,
     relOpen: false,
+    outingOpen: false,
     rosterCollapsed: false,
     openRosterGroups: { formal: true },
     openGlossaryGroups: {},
@@ -7824,6 +7682,7 @@ window.SY04 = window.SY04 || {};
     tlFilter: 'all',
     openTiers: {},
     openCases: {},
+    fsOpen: false,
     kpHighlightClause: '',
     larpMode: false
   };
@@ -8094,7 +7953,7 @@ window.SY04 = window.SY04 || {};
 
   S.W = W; S.CHARS = CHARS; S.RELS = RELS; S.LAYOUT = LAYOUT; S.TL = TL;
   S.META = META; S.GATE = GATE; S.U = U; S.UC = UC; S.US = US; S.UE = UE; S.UR = UR;
-  S.UCH = UCH; S.UO = UO; S.UEG = UEG; S.UEGG = UEGG; S.UTL = UTL; S.UTR = UTR; S.UORG = UORG;
+  S.UCH = UCH; S.UO = UO; S.UEG = UEG; S.UEGG = UEGG; S.UTL = UTL; S.UORG = UORG;
   S.CORG = CORG; S.L = L; S.F = F; S.LD = LD; S.HB = HB; S.PRESETS = PRESETS;
   S.SVGNS = SVGNS; S.root = root;
   S.LIFE_KEYS = LIFE_KEYS; S.LV2_KEYS = LV2_KEYS; S.LV3_KEYS = LV3_KEYS; S.SKIP_KEYS = SKIP_KEYS; S.FILTER_KEYS = FILTER_KEYS;
@@ -8121,7 +7980,7 @@ window.SY04 = window.SY04 || {};
   'use strict';
   var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
   var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
+  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UORG = S.UORG;
   var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
   var SVGNS = S.SVGNS, root = S.root;
   var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;
@@ -8247,7 +8106,7 @@ window.SY04 = window.SY04 || {};
   'use strict';
   var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
   var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
+  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UORG = S.UORG;
   var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
   var SVGNS = S.SVGNS, root = S.root;
   var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;
@@ -9067,7 +8926,7 @@ window.SY04 = window.SY04 || {};
   'use strict';
   var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
   var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
+  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UORG = S.UORG;
   var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
   var SVGNS = S.SVGNS, root = S.root;
   var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;
@@ -9298,31 +9157,49 @@ window.SY04 = window.SY04 || {};
   'use strict';
   var META = S.META, UORG = S.UORG, CORG = S.CORG;
   var $ = S.$, txt = S.txt, asList = S.asList, el = S.el, clear = S.clear, each = S.each;
-  var isDark = S.isDark;
+  var isDark = S.isDark, state = S.state;
 
   /* ======================================================================
-     一处四司（四区散落）架构、跨区互嫌矩阵与外部势力预留（#orgMap）
+     一处四司（四区散落）架构、跨区互嫌矩阵与外部势力预留（#orgMap · 默认折叠）
      ====================================================================== */
   function renderOrgMap() {
     var sec = $('orgMap');
     if (!sec) return;
     clear(sec);
     var dark = isDark();
+    var isOpen = !!state.orgOpen;
 
     var head = el('div', 'org-head');
     var hl = el('div');
     hl.appendChild(el('p', 'kicker', UORG.kicker));
     hl.appendChild(el('h2', 'panel-title', dark ? UORG.titleLv3 : UORG.titleLv1));
-    hl.appendChild(el('p', 'panel-sub', dark ? UORG.subLv3 : UORG.subLv1));
+    hl.appendChild(el('p', 'panel-sub', isOpen ? (dark ? UORG.subLv3 : UORG.subLv1) : (UORG.collapsedHint || (dark ? UORG.subLv3 : UORG.subLv1))));
     head.appendChild(hl);
 
+    var hActs = el('div', 'org-head-actions');
     var mapBtn = el('button', 'btn-line org-open-map-btn', UORG.openMapBtn || '打开汐川市态势地图 →');
     mapBtn.type = 'button';
     mapBtn.addEventListener('click', function () {
       if (S.setAppMode) S.setAppMode('map');
     });
-    head.appendChild(mapBtn);
+    hActs.appendChild(mapBtn);
+
+    var togBtn = el('button', 'btn-line rel-toggle-btn', isOpen ? (UORG.collapseBtn || '收起四司架构') : (UORG.expandBtn || '展开四司架构'));
+    togBtn.type = 'button';
+    togBtn.setAttribute('aria-expanded', String(isOpen));
+    togBtn.addEventListener('click', function () {
+      state.orgOpen = !state.orgOpen;
+      renderOrgMap();
+    });
+    hActs.appendChild(togBtn);
+
+    head.appendChild(hActs);
     sec.appendChild(head);
+
+    if (!isOpen) {
+      sec.appendChild(el('p', 'rel-collapsed-note', '当前已折叠「一处四司」架构、四司跨区互嫌生态与外界常态对接接口；点击右上角按钮展开查阅。'));
+      return;
+    }
 
     var meta = el('dl', 'def-dl org-meta');
     S.defRow(meta, UORG.companyFakeLabel, txt(CORG.companyFake));
@@ -9413,7 +9290,7 @@ window.SY04 = window.SY04 || {};
   'use strict';
   var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
   var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
+  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UORG = S.UORG;
   var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
   var SVGNS = S.SVGNS, root = S.root;
   var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;
@@ -9534,11 +9411,13 @@ window.SY04 = window.SY04 || {};
     exAll.addEventListener('click', function () {
       state.openTiers = { G: true, D: true, R: true };
       each(cases, function (cs) { state.openCases[cs.id] = true; });
+      state.fsOpen = true;
       renderTimeline();
     });
     coAll.addEventListener('click', function () {
       state.openTiers = {};
       state.openCases = {};
+      state.fsOpen = false;
       renderTimeline();
     });
     rvAll.addEventListener('click', function () { S.setAllRedactions(sec, true, 'tlRedact'); });
@@ -9748,30 +9627,85 @@ window.SY04 = window.SY04 || {};
     }
 
     if (fList.length) {
-      sec.appendChild(el('h3', 'sec-title tl-subhead', UTL.foreshadowTitle));
-      var ful = el('ul', 'tl-fs-list');
-      each(fList, function (fs) {
-        var li = el('li', 'tl-fs-item');
-        li.appendChild(el('span', 'tl-fs-id', fs.id));
-        li.appendChild(el('span', 'tl-badge tl-badge--fs-' + fs.kind, (UTL.foreshadowKind || {})[fs.kind] || fs.kind));
-        var body = el('div', 'tl-fs-body');
-        if ((fs.minClearance || 1) > lv) {
-          body.appendChild(el('span', 'tl-fs-locked', txt(UTL.foreshadowLocked).replace('{lv}', String(fs.minClearance))));
-        } else {
-          body.appendChild(S.makeRedaction(fs.label));
-        }
-        li.appendChild(body);
+      var caseIdMap = {};
+      each(cases, function (cs) { caseIdMap[cs.id] = true; });
+      var fsLockedCnt = 0;
+      each(fList, function (fs) { if ((fs.minClearance || 1) > lv) fsLockedCnt++; });
+      var fsOpen = !!state.fsOpen;
 
-        var meta = el('div', 'tl-fs-meta');
-        var pBtn = el('button', 'tl-fs-jump', txt(UTL.foreshadowPlanted) + '\uff1a' + fs.plantedIn);
-        pBtn.type = 'button';
-        pBtn.addEventListener('click', function () { tlScrollToCase(fs.plantedIn); });
-        meta.appendChild(pBtn);
-        meta.appendChild(el('span', 'tl-fs-payoff', txt(UTL.foreshadowPayoff) + '\uff1a' + fs.payOffPhase));
-        li.appendChild(meta);
-        ful.appendChild(li);
+      var fsBox = el('section', 'tl-fs-box' + (fsOpen ? ' is-open' : ''));
+      var fsHdr = el('button', 'tl-tier-header tl-fs-header');
+      fsHdr.type = 'button';
+      fsHdr.setAttribute('aria-expanded', String(fsOpen));
+      fsHdr.setAttribute('aria-controls', 'tl-fs-body');
+
+      var fLeft = el('span', 'tl-tier-hleft');
+      fLeft.appendChild(el('span', 'tl-fs-code', 'FS'));
+      var fText = el('span', 'tl-tier-htext');
+      fText.appendChild(el('span', 'tl-tier-name', UTL.foreshadowTitle || '跨事件呼应与暗线追踪'));
+      if (UTL.foreshadowSub) fText.appendChild(el('span', 'tl-tier-sub', UTL.foreshadowSub));
+      fLeft.appendChild(fText);
+      fsHdr.appendChild(fLeft);
+
+      var fRight = el('span', 'tl-tier-hright');
+      fRight.appendChild(el('span', 'tl-tier-count', txt(UTL.foreshadowCountTpl || '共 {n} 条').replace('{n}', String(fList.length))));
+      if (fsLockedCnt > 0) {
+        fRight.appendChild(el('span', 'tl-badge tl-badge--slot', fsLockedCnt + ' 条封存'));
+      }
+      fRight.appendChild(el('span', 'tl-tier-arrow', fsOpen ? ('▾ ' + txt(UTL.foreshadowCollapse || '收起暗线')) : ('▸ ' + txt(UTL.foreshadowExpand || '展开暗线'))));
+      fsHdr.appendChild(fRight);
+
+      fsHdr.addEventListener('click', function () {
+        state.fsOpen = !state.fsOpen;
+        renderTimeline();
       });
-      sec.appendChild(ful);
+      fsBox.appendChild(fsHdr);
+
+      if (fsOpen) {
+        var ful = el('ul', 'tl-fs-list tl-fs-panel');
+        ful.id = 'tl-fs-body';
+        each(fList, function (fs) {
+          var li = el('li', 'tl-fs-item');
+          li.appendChild(el('span', 'tl-fs-id', fs.id));
+          li.appendChild(el('span', 'tl-badge tl-badge--fs-' + fs.kind, (UTL.foreshadowKind || {})[fs.kind] || fs.kind));
+          var body = el('div', 'tl-fs-body');
+          if ((fs.minClearance || 1) > lv) {
+            body.appendChild(el('span', 'tl-fs-locked', txt(UTL.foreshadowLocked).replace('{lv}', String(fs.minClearance))));
+          } else if ((fs.minClearance || 1) >= 2) {
+            body.appendChild(S.makeRedaction(fs.label));
+          } else {
+            body.appendChild(el('span', 'tl-fs-plain', fs.label));
+          }
+          li.appendChild(body);
+
+          var meta = el('div', 'tl-fs-meta');
+          var pBtn = el('button', 'tl-fs-jump', txt(UTL.foreshadowPlanted) + '\uff1a' + fs.plantedIn);
+          pBtn.type = 'button';
+          pBtn.addEventListener('click', function () { tlScrollToCase(fs.plantedIn); });
+          meta.appendChild(pBtn);
+
+          var poWrap = el('span', 'tl-fs-payoff');
+          poWrap.appendChild(document.createTextNode(txt(UTL.foreshadowPayoff) + '\uff1a'));
+          var poParts = txt(fs.payOffPhase).split(' / ');
+          each(poParts, function (part, idx) {
+            if (idx > 0) poWrap.appendChild(document.createTextNode(' / '));
+            var cleanPart = part.replace(/^\s+|\s+$/g, '');
+            if (caseIdMap[cleanPart]) {
+              var poBtn = el('button', 'tl-fs-jump', cleanPart);
+              poBtn.type = 'button';
+              poBtn.addEventListener('click', function () { tlScrollToCase(cleanPart); });
+              poWrap.appendChild(poBtn);
+            } else {
+              poWrap.appendChild(document.createTextNode(part));
+            }
+          });
+          meta.appendChild(poWrap);
+          li.appendChild(meta);
+          ful.appendChild(li);
+        });
+        fsBox.appendChild(ful);
+      }
+      sec.appendChild(fsBox);
     }
   }
 
@@ -9782,14 +9716,29 @@ window.SY04 = window.SY04 || {};
     var sec = clear($('outing'));
     var venues = UO.venues || {};
     var vKeys = keys(venues);
+    var isOpen = !!state.outingOpen;
 
     var head = el('div', 'out-head');
     var hl = el('div');
     hl.appendChild(el('p', 'kicker', L.outingKicker));
     hl.appendChild(el('h2', 'panel-title', UO.title));
-    hl.appendChild(el('p', 'panel-sub', UO.subtitle));
+    hl.appendChild(el('p', 'panel-sub', isOpen ? UO.subtitle : (UO.collapsedHint || UO.subtitle)));
     head.appendChild(hl);
+
+    var togBtn = el('button', 'btn-line rel-toggle-btn', isOpen ? (UO.collapseBtn || '收起备忘录') : (UO.expandBtn || '展开备忘录'));
+    togBtn.type = 'button';
+    togBtn.setAttribute('aria-expanded', String(isOpen));
+    togBtn.addEventListener('click', function () {
+      state.outingOpen = !state.outingOpen;
+      renderOuting();
+    });
+    head.appendChild(togBtn);
     sec.appendChild(head);
+
+    if (!isOpen) {
+      sec.appendChild(el('p', 'rel-collapsed-note', '当前已折叠 6 类常去地点与聚餐分流备忘；点击右上角按钮展开查阅。'));
+      return;
+    }
     sec.appendChild(el('p', 'out-intro', UO.intro));
 
     var cd = hasEgg('caidao_alert');
@@ -9847,7 +9796,7 @@ window.SY04 = window.SY04 || {};
   'use strict';
   var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
   var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
+  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UORG = S.UORG;
   var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
   var SVGNS = S.SVGNS, root = S.root;
   var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;

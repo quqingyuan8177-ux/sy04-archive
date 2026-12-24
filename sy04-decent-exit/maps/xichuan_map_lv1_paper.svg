@@ -186,6 +186,15 @@
     <circle cx="0" cy="0" r="5.5" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
     <text x="12" y="4" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">西口老商业步行街</text>
   </g>
+  <g transform="translate(356 74)">
+    <polygon points="0,-7.5 7.5,0 0,7.5 -7.5,0" fill="rgba(154,118,56,0.22)" stroke="#9A7638" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="2.5" fill="#9A7638"/>
+    <text x="-12" y="4" text-anchor="end" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">北原电力大学（校北联络带）</text>
+  </g>
+  <g transform="translate(356 292)">
+    <circle cx="0" cy="0" r="5.5" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
+    <text x="12" y="4" text-anchor="start" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">汐川动漫街（旧藏品巷）</text>
+  </g>
   <g transform="translate(108 566)">
     <circle cx="0" cy="0" r="14" fill="#9A7638" fill-opacity="0.13" stroke="#9A7638" stroke-width="1" stroke-dasharray="2 2"/>
     <line x1="-11" y1="0" x2="11" y2="0" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
@@ -210,7 +219,7 @@
     <line x1="0" y1="-11" x2="0" y2="11" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
     <circle cx="0" cy="0" r="6" fill="#FAF8F2" stroke="#9A7638" stroke-width="2.2"/>
     <rect x="22" y="-20" width="138" height="34" rx="2" fill="#FAF8F2" stroke="#9A7638" stroke-width="1.1"/>
-    <text x="30" y="-7" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">HDRA · 滨江核心商务区</text>
+    <text x="30" y="-7" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">HDRA · 滨江商务区 CBD</text>
     <text x="30" y="7" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5">衡度风控与合规事务所</text>
   </g>
   <g transform="translate(526 412)">

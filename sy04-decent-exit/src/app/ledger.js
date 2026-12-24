@@ -2,7 +2,7 @@
   'use strict';
   var W = S.W, CHARS = S.CHARS, RELS = S.RELS, LAYOUT = S.LAYOUT, TL = S.TL;
   var META = S.META, GATE = S.GATE, U = S.U, UC = S.UC, US = S.US, UE = S.UE, UR = S.UR;
-  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UTR = S.UTR, UORG = S.UORG;
+  var UCH = S.UCH, UO = S.UO, UEG = S.UEG, UEGG = S.UEGG, UTL = S.UTL, UORG = S.UORG;
   var CORG = S.CORG, L = S.L, F = S.F, LD = S.LD, HB = S.HB, PRESETS = S.PRESETS;
   var SVGNS = S.SVGNS, root = S.root;
   var LIFE_KEYS = S.LIFE_KEYS, LV2_KEYS = S.LV2_KEYS, LV3_KEYS = S.LV3_KEYS, SKIP_KEYS = S.SKIP_KEYS, FILTER_KEYS = S.FILTER_KEYS;
@@ -123,11 +123,13 @@
     exAll.addEventListener('click', function () {
       state.openTiers = { G: true, D: true, R: true };
       each(cases, function (cs) { state.openCases[cs.id] = true; });
+      state.fsOpen = true;
       renderTimeline();
     });
     coAll.addEventListener('click', function () {
       state.openTiers = {};
       state.openCases = {};
+      state.fsOpen = false;
       renderTimeline();
     });
     rvAll.addEventListener('click', function () { S.setAllRedactions(sec, true, 'tlRedact'); });
@@ -337,30 +339,85 @@
     }
 
     if (fList.length) {
-      sec.appendChild(el('h3', 'sec-title tl-subhead', UTL.foreshadowTitle));
-      var ful = el('ul', 'tl-fs-list');
-      each(fList, function (fs) {
-        var li = el('li', 'tl-fs-item');
-        li.appendChild(el('span', 'tl-fs-id', fs.id));
-        li.appendChild(el('span', 'tl-badge tl-badge--fs-' + fs.kind, (UTL.foreshadowKind || {})[fs.kind] || fs.kind));
-        var body = el('div', 'tl-fs-body');
-        if ((fs.minClearance || 1) > lv) {
-          body.appendChild(el('span', 'tl-fs-locked', txt(UTL.foreshadowLocked).replace('{lv}', String(fs.minClearance))));
-        } else {
-          body.appendChild(S.makeRedaction(fs.label));
-        }
-        li.appendChild(body);
+      var caseIdMap = {};
+      each(cases, function (cs) { caseIdMap[cs.id] = true; });
+      var fsLockedCnt = 0;
+      each(fList, function (fs) { if ((fs.minClearance || 1) > lv) fsLockedCnt++; });
+      var fsOpen = !!state.fsOpen;
 
-        var meta = el('div', 'tl-fs-meta');
-        var pBtn = el('button', 'tl-fs-jump', txt(UTL.foreshadowPlanted) + '\uff1a' + fs.plantedIn);
-        pBtn.type = 'button';
-        pBtn.addEventListener('click', function () { tlScrollToCase(fs.plantedIn); });
-        meta.appendChild(pBtn);
-        meta.appendChild(el('span', 'tl-fs-payoff', txt(UTL.foreshadowPayoff) + '\uff1a' + fs.payOffPhase));
-        li.appendChild(meta);
-        ful.appendChild(li);
+      var fsBox = el('section', 'tl-fs-box' + (fsOpen ? ' is-open' : ''));
+      var fsHdr = el('button', 'tl-tier-header tl-fs-header');
+      fsHdr.type = 'button';
+      fsHdr.setAttribute('aria-expanded', String(fsOpen));
+      fsHdr.setAttribute('aria-controls', 'tl-fs-body');
+
+      var fLeft = el('span', 'tl-tier-hleft');
+      fLeft.appendChild(el('span', 'tl-fs-code', 'FS'));
+      var fText = el('span', 'tl-tier-htext');
+      fText.appendChild(el('span', 'tl-tier-name', UTL.foreshadowTitle || '跨事件呼应与暗线追踪'));
+      if (UTL.foreshadowSub) fText.appendChild(el('span', 'tl-tier-sub', UTL.foreshadowSub));
+      fLeft.appendChild(fText);
+      fsHdr.appendChild(fLeft);
+
+      var fRight = el('span', 'tl-tier-hright');
+      fRight.appendChild(el('span', 'tl-tier-count', txt(UTL.foreshadowCountTpl || '共 {n} 条').replace('{n}', String(fList.length))));
+      if (fsLockedCnt > 0) {
+        fRight.appendChild(el('span', 'tl-badge tl-badge--slot', fsLockedCnt + ' 条封存'));
+      }
+      fRight.appendChild(el('span', 'tl-tier-arrow', fsOpen ? ('▾ ' + txt(UTL.foreshadowCollapse || '收起暗线')) : ('▸ ' + txt(UTL.foreshadowExpand || '展开暗线'))));
+      fsHdr.appendChild(fRight);
+
+      fsHdr.addEventListener('click', function () {
+        state.fsOpen = !state.fsOpen;
+        renderTimeline();
       });
-      sec.appendChild(ful);
+      fsBox.appendChild(fsHdr);
+
+      if (fsOpen) {
+        var ful = el('ul', 'tl-fs-list tl-fs-panel');
+        ful.id = 'tl-fs-body';
+        each(fList, function (fs) {
+          var li = el('li', 'tl-fs-item');
+          li.appendChild(el('span', 'tl-fs-id', fs.id));
+          li.appendChild(el('span', 'tl-badge tl-badge--fs-' + fs.kind, (UTL.foreshadowKind || {})[fs.kind] || fs.kind));
+          var body = el('div', 'tl-fs-body');
+          if ((fs.minClearance || 1) > lv) {
+            body.appendChild(el('span', 'tl-fs-locked', txt(UTL.foreshadowLocked).replace('{lv}', String(fs.minClearance))));
+          } else if ((fs.minClearance || 1) >= 2) {
+            body.appendChild(S.makeRedaction(fs.label));
+          } else {
+            body.appendChild(el('span', 'tl-fs-plain', fs.label));
+          }
+          li.appendChild(body);
+
+          var meta = el('div', 'tl-fs-meta');
+          var pBtn = el('button', 'tl-fs-jump', txt(UTL.foreshadowPlanted) + '\uff1a' + fs.plantedIn);
+          pBtn.type = 'button';
+          pBtn.addEventListener('click', function () { tlScrollToCase(fs.plantedIn); });
+          meta.appendChild(pBtn);
+
+          var poWrap = el('span', 'tl-fs-payoff');
+          poWrap.appendChild(document.createTextNode(txt(UTL.foreshadowPayoff) + '\uff1a'));
+          var poParts = txt(fs.payOffPhase).split(' / ');
+          each(poParts, function (part, idx) {
+            if (idx > 0) poWrap.appendChild(document.createTextNode(' / '));
+            var cleanPart = part.replace(/^\s+|\s+$/g, '');
+            if (caseIdMap[cleanPart]) {
+              var poBtn = el('button', 'tl-fs-jump', cleanPart);
+              poBtn.type = 'button';
+              poBtn.addEventListener('click', function () { tlScrollToCase(cleanPart); });
+              poWrap.appendChild(poBtn);
+            } else {
+              poWrap.appendChild(document.createTextNode(part));
+            }
+          });
+          meta.appendChild(poWrap);
+          li.appendChild(meta);
+          ful.appendChild(li);
+        });
+        fsBox.appendChild(ful);
+      }
+      sec.appendChild(fsBox);
     }
   }
 
@@ -371,14 +428,29 @@
     var sec = clear($('outing'));
     var venues = UO.venues || {};
     var vKeys = keys(venues);
+    var isOpen = !!state.outingOpen;
 
     var head = el('div', 'out-head');
     var hl = el('div');
     hl.appendChild(el('p', 'kicker', L.outingKicker));
     hl.appendChild(el('h2', 'panel-title', UO.title));
-    hl.appendChild(el('p', 'panel-sub', UO.subtitle));
+    hl.appendChild(el('p', 'panel-sub', isOpen ? UO.subtitle : (UO.collapsedHint || UO.subtitle)));
     head.appendChild(hl);
+
+    var togBtn = el('button', 'btn-line rel-toggle-btn', isOpen ? (UO.collapseBtn || '收起备忘录') : (UO.expandBtn || '展开备忘录'));
+    togBtn.type = 'button';
+    togBtn.setAttribute('aria-expanded', String(isOpen));
+    togBtn.addEventListener('click', function () {
+      state.outingOpen = !state.outingOpen;
+      renderOuting();
+    });
+    head.appendChild(togBtn);
     sec.appendChild(head);
+
+    if (!isOpen) {
+      sec.appendChild(el('p', 'rel-collapsed-note', '当前已折叠 6 类常去地点与聚餐分流备忘；点击右上角按钮展开查阅。'));
+      return;
+    }
     sec.appendChild(el('p', 'out-intro', UO.intro));
 
     var cd = hasEgg('caidao_alert');

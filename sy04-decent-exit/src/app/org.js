@@ -2,31 +2,49 @@
   'use strict';
   var META = S.META, UORG = S.UORG, CORG = S.CORG;
   var $ = S.$, txt = S.txt, asList = S.asList, el = S.el, clear = S.clear, each = S.each;
-  var isDark = S.isDark;
+  var isDark = S.isDark, state = S.state;
 
   /* ======================================================================
-     一处四司（四区散落）架构、跨区互嫌矩阵与外部势力预留（#orgMap）
+     一处四司（四区散落）架构、跨区互嫌矩阵与外部势力预留（#orgMap · 默认折叠）
      ====================================================================== */
   function renderOrgMap() {
     var sec = $('orgMap');
     if (!sec) return;
     clear(sec);
     var dark = isDark();
+    var isOpen = !!state.orgOpen;
 
     var head = el('div', 'org-head');
     var hl = el('div');
     hl.appendChild(el('p', 'kicker', UORG.kicker));
     hl.appendChild(el('h2', 'panel-title', dark ? UORG.titleLv3 : UORG.titleLv1));
-    hl.appendChild(el('p', 'panel-sub', dark ? UORG.subLv3 : UORG.subLv1));
+    hl.appendChild(el('p', 'panel-sub', isOpen ? (dark ? UORG.subLv3 : UORG.subLv1) : (UORG.collapsedHint || (dark ? UORG.subLv3 : UORG.subLv1))));
     head.appendChild(hl);
 
+    var hActs = el('div', 'org-head-actions');
     var mapBtn = el('button', 'btn-line org-open-map-btn', UORG.openMapBtn || '打开汐川市态势地图 →');
     mapBtn.type = 'button';
     mapBtn.addEventListener('click', function () {
       if (S.setAppMode) S.setAppMode('map');
     });
-    head.appendChild(mapBtn);
+    hActs.appendChild(mapBtn);
+
+    var togBtn = el('button', 'btn-line rel-toggle-btn', isOpen ? (UORG.collapseBtn || '收起四司架构') : (UORG.expandBtn || '展开四司架构'));
+    togBtn.type = 'button';
+    togBtn.setAttribute('aria-expanded', String(isOpen));
+    togBtn.addEventListener('click', function () {
+      state.orgOpen = !state.orgOpen;
+      renderOrgMap();
+    });
+    hActs.appendChild(togBtn);
+
+    head.appendChild(hActs);
     sec.appendChild(head);
+
+    if (!isOpen) {
+      sec.appendChild(el('p', 'rel-collapsed-note', '当前已折叠「一处四司」架构、四司跨区互嫌生态与外界常态对接接口；点击右上角按钮展开查阅。'));
+      return;
+    }
 
     var meta = el('dl', 'def-dl org-meta');
     S.defRow(meta, UORG.companyFakeLabel, txt(CORG.companyFake));
