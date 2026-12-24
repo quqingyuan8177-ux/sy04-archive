@@ -729,7 +729,7 @@
     parent.appendChild(box);
   }
 
-  /* 陈延：Lv.3 页脚极偶尔闪现划掉的旧日期残影 */
+  /* 第五张桌前任残档（陈延）：Lv.3 页脚极偶尔闪现划掉的旧日期残影 */
   function startGhost() {
     stopGhost();
     var g = $('ghostDate');

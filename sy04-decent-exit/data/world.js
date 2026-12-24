@@ -41,7 +41,7 @@ window.WORLD_DATA = {
         postal: "904108",
         phone: "0904-5550-0108",
         duty: "负责实体大件硬封存、危房查封、异常旧物铅封入库与物理清运；全处最糙、也最讲江湖义气。",
-        slotHint: "已对应现实「九班」：首个入驻 SY01-01 马哥（社交中立 · 常窜去四部串门）；另曾挂名「张哥」（CASE-01 · 已除名切割）。其余槽位保持开放，后续新人归属仍由档案统筹按个人立场独立裁定。"
+        slotHint: "临港一部：已入驻 SY01-01 马哥（社交中立 · 常窜去四部串门）；另曾挂名外包「张哥」（CASE-01 · 已除名切割）。其余槽位保持开放，后续新人归属仍由档案统筹按个人立场独立裁定。"
       },
       {
         code: "SY-02",
@@ -80,7 +80,7 @@ window.WORLD_DATA = {
         postal: "904044",
         phone: "0904-5550-0414",
         duty: "全处最穷的一线收尾组，专接前三部踢下来的边角料、跨级虚标单与历史未核销遗留；靠性格缺口与文字拆条硬刚怪谈。",
-        slotHint: "已对应现实「八班」：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 陈延空工位（SY04-00）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
+        slotHint: "静港四部：锁核心 4 PL（狼 / 菜刀 / 青椒 / 航哥）+ 俞sir + 第五张桌（SY04-00，表层鱼哥澳洲留守位 / 暗层前任残档）。注：SY01-01 马哥为跨部常驻串门「荣誉四组人」；后续新人是否加入仍按个人立场独立判断。"
       }
     ],
     rivalries: [
@@ -115,7 +115,7 @@ window.WORLD_DATA = {
       { kind: "物业管理处", desc: "老小区门禁、停车泊位、电梯故障与夜半噪音投诉对接（例：CIV-01 王主管，可替换）。" },
       { kind: "律所与公证处", desc: "无遗嘱纠纷、封口协议模板与资产交接文书背书（例：CIV-02 许律师，可替换）。" },
       { kind: "殡仪与移交点", desc: "追悼会场秩序协理，高发触发手册第 27 条憋笑危机。" },
-      { kind: "二手旧货与典当", desc: "消化不便见光的藏品、老光盘与旧办公设备（常联动 EXT-01 老林或临港黑市）。" },
+      { kind: "二手旧货与典当", desc: "消化不便见光的藏品、老光盘与旧办公设备（常联动 EXT-01 林夜（老林）或临港黑市）。" },
       { kind: "社区网格 / 居委", desc: "守住「别闹到派出所门口」的基层缓冲带。" },
       { kind: "外卖 / IT 外包商", desc: "异常订单、旧服务器报废与楼宇监控调取的普通人入口。" }
     ]
@@ -195,14 +195,14 @@ window.WORLD_DATA = {
       clearLabel: "清空",
       filterAll: "全部留档",
       filterFormal: "SY-04 核心 4 PL",
-      filterAnchor: "EMPTY 空工位锚点",
+      filterAnchor: "EMPTY 留守工位锚点",
       filterExternal: "EXT 编外 NPC",
       filterOtherDept: "DEPT 兄弟部门",
       filterLiaison: "CIV 对接普通人",
       filterGuest: "GUEST 共友 / 旧识",
       filterCaseLinked: "CASE 涉案 / 旧缘",
       formalNote: "本组 4 名同事为跑团唯一可选 PL 角色；每人均配有对外普通职场马甲。",
-      anchorNote: "4F 靠门第五张空工位（方案 A 定版背景锚点，不入 4 PL 可选池）：陈延半年前休学/离职后失联，仅留旧帆布包与划掉的日期单。",
+      anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴澳留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
       externalNote: "编外人员不参与跑团 PL 代入，仅作场外顾问 / 远程 NPC 轻量建档。",
       otherDeptNote: "含 SY-04 上司俞sir 以及 SY-01（磐固）/ SY-02（灰镜）/ SY-03（衡度）开放人设槽位，后续可直接替换为现实朋友人设。",
       liaisonNote: "与四家壳公司日常对接的普通社会人员（物业、律所、公证、殡仪、旧货贩等），默认不知晓里层异常，可随时替换。",
@@ -272,12 +272,12 @@ window.WORLD_DATA = {
       },
       anchor_slot: {
         lv1: {
-          title: "空工位检索为空",
-          body: "当前搜索词未命中第五张空工位记录，可清空筛选返回全部留档。",
+          title: "留守工位检索为空",
+          body: "当前搜索词未命中第五张桌记录，可清空筛选返回全部留档。",
           actionLabel: "返回全部留档"
         },
         lv3: {
-          title: "空工位记录已清除",
+          title: "前任残档记录已清除",
           body: "该席位已从活跃档案中摘除。",
           actionLabel: "返回全部留档"
         }
@@ -310,7 +310,7 @@ window.WORLD_DATA = {
       },
       relationsHintLv1: "部分灰色虚线需提高权限后显示。",
       relationsHintLv3: "虚线所标关系请勿在办公室公开场合提及。",
-      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 PL、第五张空工位（虚框背景锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友及涉案人物不占主图。"
+      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 PL、第五张桌（鱼哥留守位 / 暗层前任残档锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友及涉案人物不占主图。"
     },
     org: {
       kicker: "FOUR SHELL COMPANIES // XICHUAN DISTRICTS",
@@ -365,8 +365,17 @@ window.WORLD_DATA = {
         R: "R 黑档（规则怪谈）",
         open: "留白待填号段"
       },
-      expandAllBtn: "展开全部模组",
+      expandAllBtn: "展开全部",
       collapseAllBtn: "收起全部",
+      tierExpand: "展开该级",
+      tierCollapse: "收起该级",
+      tierCountTpl: "共 {n} 档",
+      tierLockedTpl: "需 Lv.{lv} 查阅",
+      tierGroupSub: {
+        G: "零超自然 · 民生烂账与部门黑历史",
+        D: "数字遗骸 · 异常缓存与治安越界",
+        R: "规则怪谈 · 越界执念与文字拆条"
+      },
       revealAllBtn: "掀开本区封条",
       maskAllBtn: "重新贴封",
       kindLabels: {
@@ -399,7 +408,7 @@ window.WORLD_DATA = {
     trpg: {
       titleLv1: "跑团检定终端（4 PL 专用）",
       titleLv3: "KP / DM 暗骰与检定终端",
-      subtitleLv1: "零外链轻量桌游助手：可选角色仅保留 SY-04 核心 4 名同事（狼 / 菜刀 / 青椒 / 航哥）；第五张空工位、编外、兄弟部门与普通人不入 PL 池。",
+      subtitleLv1: "零外链轻量桌游助手：可选角色仅保留 SY-04 核心 4 名同事（狼 / 菜刀 / 青椒 / 航哥）；第五张留守桌、编外、兄弟部门与普通人不入 PL 池。",
       subtitleLv3: "暗房模式已开启：投骰默认切至里层阈值（v3），并附按人设重新检索扩充的 2026 流行梗与地狱冷笑话语料库。",
       playableOnlyHint: "切换 PL 席位不会打断上方阅读其他 NPC 档案：",
       activeCharLabel: "当前检定 PL",
@@ -464,9 +473,10 @@ window.WORLD_DATA = {
         { tag: "work", speaker: "俞sir（大仙）", line: "你已经没机会了，年纪太大了——我从小就练，练了好几年。", ctx: "航航一本正经请教“能不能教我算命”时，俞sir 顶着高智商玄学脸的冷酷回绝。" },
         { tag: "work", speaker: "俞sir（大仙）", line: "明天的考题我都起卦算好了，别问准不准，心诚则灵，不准是你八字太冲。", ctx: "大仙早年流传最广的玄学战绩，如今用来解释为什么派单经常虚标。" },
         { tag: "gallows", speaker: "俞sir（大仙）", line: "你命里缺火不代表 SY-03 衡度内审给你报销十一个打火机。", ctx: "一边在桥洞摇三枚铜钱、一边语音驳回外勤杂费的经典名场面。" },
+        { tag: "work", speaker: "俞sir（大仙）", line: "都说消防门外别乱弹烟灰——我年少烧过一次枯叶，到现在看见红蓝闪灯还觉得跟今日卦象犯冲。", ctx: "提及 G-02《秋日聚叶火攻误报案》时的嘴硬托词；顺带解释了为何死盯社会静默率与明火报销。" },
         { tag: "gallows", speaker: "通用 / 档案页脚", line: "如果人有九条命，三条早就用掉了：一条在考试，一条在面试，一条在看 SY-03 驳回的打火机报销单。", ctx: "适合印在衡度内审报销退回通知单背面。" },
-        { tag: "ext", speaker: "老林（博士）", line: "阎王翻开生死簿，第一句肯定是：「你『稍后观看』里还有三千部番，可惜了。」", ctx: "顶着高冷学者脸一本正经说地狱笑话。" },
-        { tag: "ext", speaker: "老林（博士）", line: "不喝孟婆汤的话，下辈子还得接着还这辈子的学贷。——行吧，那这事不吃压力，当纯过日子。", ctx: "极度冷静且扎心的省电点评，常配曾毅式复读末尾两字。" },
+        { tag: "ext", speaker: "林夜 / 老林（博士）", line: "阎王翻开生死簿，第一句肯定是：「你『稍后观看』里还有三千部番，可惜了。」", ctx: "顶着高冷学者脸一本正经说地狱笑话。" },
+        { tag: "ext", speaker: "林夜 / 老林（博士）", line: "不喝孟婆汤的话，下辈子还得接着还这辈子的学贷。——行吧，那这事不吃压力，当纯过日子。", ctx: "极度冷静且扎心的省电点评，常配曾毅式复读末尾两字。" },
         { tag: "ext", speaker: "鱼哥", line: "人生苦短，苦是真的，短是骗人的，每个周一都长得要命。", ctx: "澳洲跨时差上线第一句话，紧接一个慢半拍表情包。" },
         { tag: "ext", speaker: "鱼哥", line: "我为什么投胎成这样？估计那天排队网络太卡，按了下刷新。", ctx: "解释自己永远慢半拍背锅的终极原因。" }
       ]
@@ -477,7 +487,7 @@ window.WORLD_DATA = {
       caidaoAlertTag: "气压预警",
       caidaoPhotoPrompt: "触发后续动作：休息充足后可能私聊索要今日合照。",
       hangStatusHint: "监测到面部肌肉临界状态：似绷非绷。",
-      chenyanPhantomHint: "该条时间戳与人事入职表存在半年前的冲突，系统已默认忽略。",
+      chenyanPhantomHint: "该条时间戳早于鱼哥赴澳接手这张桌之前半年，系统已默认忽略。",
       caidaoStates: {
         normal: "常态",
         drained: "低体力掉电",
@@ -501,7 +511,7 @@ window.WORLD_DATA = {
       metricsLightweight: "非核心 PL 角色不参与五维评估。",
       groupBadges: {
         formal: "SY-04 · PL",
-        anchor_slot: "SY-04 · 空工位",
+        anchor_slot: "SY-04 · 留守工位",
         external: "EXT · NPC",
         other_dept: "DEPT · 兄弟部门",
         liaison: "CIV · 对接普通人",
@@ -510,7 +520,7 @@ window.WORLD_DATA = {
       },
       playableBadge: "PL 可选",
       npcBadge: "NPC / 非可选",
-      adjustableTitle: "空工位锚点说明（方案 A 定版 · 非 DMPC）",
+      adjustableTitle: "一桌双层锚点说明（方案 B · 鱼哥留守位 × 前任残档）",
       coverTitle: "对外工作身份（马甲）",
       coverDeptFake: "挂名壳公司",
       coverTitleFake: "对外职务",
@@ -574,7 +584,7 @@ window.WORLD_DATA = {
         mechanism: "自保机制",
         coreWound: "核心伤口",
         taboo: "破功信号",
-        chenYanLink: "与空工位（陈延）",
+        chenYanLink: "与第五张桌（前任残档）",
         asymmetry: "2+2 不对称旧交",
         coreQuestion: "核心母题"
       },
@@ -676,7 +686,7 @@ window.WORLD_DATA = {
     akiba: {
       compatibility: "高危（队形必散）",
       split: "菜刀（彻底解除封印单飞） | 狼 + 青椒 + 航哥原地发懵",
-      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下队友自己去单摸，触发黄色气压预警；可远程摇来编外“博士”老林连线考据；青椒严防 Galgame 兴趣暴露。"
+      events: "菜刀拉众人疯狂安利冷门番剧，中途甩下队友自己去单摸，触发黄色气压预警；可远程摇来编外“博士”林夜（老林）连线考据；青椒严防 Galgame 兴趣暴露。"
     }
   }
 };

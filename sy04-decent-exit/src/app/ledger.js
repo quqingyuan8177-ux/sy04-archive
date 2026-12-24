@@ -24,8 +24,18 @@
     var dz = $('dossier');
     if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   }
+  function tlFindCaseTier(caseId) {
+    var list = asList(TL.cases);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === caseId) return list[i].tier || list[i].tierActual || 'G';
+    }
+    return 'G';
+  }
   function tlScrollToCase(caseId) {
+    var tCode = tlFindCaseTier(caseId);
     state.tlFilter = 'all';
+    if (!state.openTiers) state.openTiers = {};
+    state.openTiers[tCode] = true;
     state.openCases[caseId] = true;
     renderTimeline();
     later(function () {
@@ -66,10 +76,18 @@
       sec.appendChild(el('h3', 'sec-title tl-subhead', UTL.specTitle));
       var sg = el('div', 'tl-phases');
       each(specs, function (sp) {
-        var card = el('article', 'tl-phase tl-spec-card');
+        var pCode = (sp.prefix || 'G').charAt(0);
+        var card = el('button', 'tl-phase tl-spec-card tl-spec-btn' + (state.openTiers && state.openTiers[pCode] ? ' is-active' : ''));
+        card.type = 'button';
         card.appendChild(el('span', 'tl-phase-id', sp.prefix));
         card.appendChild(el('h4', 'tl-phase-title', sp.label));
         card.appendChild(el('p', 'tl-phase-desc', sp.desc));
+        card.addEventListener('click', function () {
+          if (!state.openTiers) state.openTiers = {};
+          state.tlFilter = 'all';
+          state.openTiers[pCode] = !state.openTiers[pCode];
+          renderTimeline();
+        });
         sg.appendChild(card);
       });
       sec.appendChild(sg);
@@ -82,7 +100,12 @@
       var b = el('button', 'dim-btn', filtersMap[fk]);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(state.tlFilter === fk));
-      b.addEventListener('click', function () { state.tlFilter = fk; renderTimeline(); });
+      b.addEventListener('click', function () {
+        state.tlFilter = fk;
+        if (!state.openTiers) state.openTiers = {};
+        if (fk === 'G' || fk === 'D' || fk === 'R') state.openTiers[fk] = true;
+        renderTimeline();
+      });
       fGroup.appendChild(b);
     });
     bar.appendChild(fGroup);
@@ -98,10 +121,12 @@
       rvAll.title = mkAll.title = txt(UR.bulkDisabledLv1);
     }
     exAll.addEventListener('click', function () {
+      state.openTiers = { G: true, D: true, R: true };
       each(cases, function (cs) { state.openCases[cs.id] = true; });
       renderTimeline();
     });
     coAll.addEventListener('click', function () {
+      state.openTiers = {};
       state.openCases = {};
       renderTimeline();
     });
@@ -127,14 +152,25 @@
       });
       sec.appendChild(flow);
     } else {
-      var shown = [];
+      if (!state.openTiers) state.openTiers = {};
+      var tierOrder = ['G', 'D', 'R'];
+      var tierMetaMap = {};
+      each(W.tiers || [], function (tm) { tierMetaMap[tm.code] = tm; });
+      var tierSubs = UTL.tierGroupSub || {};
+      var groups = { G: [], D: [], R: [] };
+      var shownTotal = 0;
+
       each(sorted, function (cs) {
         var tCode = cs.tier || cs.tierActual || 'G';
-        if (state.tlFilter === 'all' || state.tlFilter === tCode) shown.push(cs);
+        if (tCode !== 'G' && tCode !== 'D' && tCode !== 'R') tCode = 'G';
+        if (state.tlFilter !== 'all' && state.tlFilter !== tCode) return;
+        groups[tCode].push(cs);
+        shownTotal++;
       });
-      if (!shown.length) flow.appendChild(el('p', 'tl-empty', UTL.emptyFiltered));
 
-      each(shown, function (cs) {
+      if (!shownTotal) flow.appendChild(el('p', 'tl-empty', UTL.emptyFiltered));
+
+      function buildCaseCard(cs) {
         var unlocked = (cs.clearance || 1) <= lv;
         var isOpen = !!state.openCases[cs.id];
         var kindCls = cs.kind === 'core' ? 'anchor' : 'module';
@@ -245,7 +281,57 @@
           }
           node.appendChild(body);
         }
-        flow.appendChild(node);
+        return node;
+      }
+
+      each(tierOrder, function (tCode) {
+        var list = groups[tCode];
+        if (!list || !list.length) return;
+        var tm = tierMetaMap[tCode] || { code: tCode, label: tCode, clearance: 1 };
+        var isTierOpen = !!state.openTiers[tCode];
+        var lockedCnt = 0;
+        each(list, function (cs) { if ((cs.clearance || 1) > lv) lockedCnt++; });
+
+        var grp = el('section', 'tl-tier-group tl-tier-group--' + tCode + (isTierOpen ? ' is-open' : ''));
+        var hdr = el('button', 'tl-tier-header');
+        hdr.type = 'button';
+        hdr.setAttribute('aria-expanded', String(isTierOpen));
+        hdr.setAttribute('aria-controls', 'tl-tier-body-' + tCode);
+
+        var hLeft = el('span', 'tl-tier-hleft');
+        hLeft.appendChild(el('span', 'tl-tier-code', tCode));
+        var hText = el('span', 'tl-tier-htext');
+        hText.appendChild(el('span', 'tl-tier-name', tm.label || tCode));
+        var subLine = tierSubs[tCode] || tm.desc || '';
+        if (subLine) hText.appendChild(el('span', 'tl-tier-sub', subLine));
+        hLeft.appendChild(hText);
+        hdr.appendChild(hLeft);
+
+        var hRight = el('span', 'tl-tier-hright');
+        hRight.appendChild(el('span', 'tl-tier-count', txt(UTL.tierCountTpl || '共 {n} 档').replace('{n}', String(list.length))));
+        if (lockedCnt === list.length && tm.clearance > lv) {
+          hRight.appendChild(el('span', 'tl-badge tl-badge--slot', txt(UTL.tierLockedTpl || '需 Lv.{lv}').replace('{lv}', String(tm.clearance))));
+        } else if (lockedCnt > 0) {
+          hRight.appendChild(el('span', 'tl-badge tl-badge--slot', lockedCnt + ' 档封存'));
+        }
+        hRight.appendChild(el('span', 'tl-tier-arrow', (isTierOpen ? '▾ ' + txt(UTL.tierCollapse || '收起该级') : '▸ ' + txt(UTL.tierExpand || '展开该级'))));
+        hdr.appendChild(hRight);
+
+        hdr.addEventListener('click', function () {
+          state.openTiers[tCode] = !state.openTiers[tCode];
+          renderTimeline();
+        });
+        grp.appendChild(hdr);
+
+        if (isTierOpen) {
+          var tBody = el('div', 'tl-tier-body');
+          tBody.id = 'tl-tier-body-' + tCode;
+          each(list, function (cs) {
+            tBody.appendChild(buildCaseCard(cs));
+          });
+          grp.appendChild(tBody);
+        }
+        flow.appendChild(grp);
       });
       sec.appendChild(flow);
     }

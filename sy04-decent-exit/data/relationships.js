@@ -1,6 +1,6 @@
 /*
  * data/relationships.js
- * 核心拓扑边（主图仅绘制 SY-04 核心 4 PL + 第五张空工位虚框锚点 + EXT 编外 NPC）。
+ * 核心拓扑边（主图仅绘制 SY-04 核心 4 PL + 第五张桌（鱼哥留守位 / 暗层前任残档锚点） + EXT 编外 NPC）。
  * 其他部门 / 对接普通人 / 共友 / 涉案人物不占主 SVG，通过 dossier 里的 connections 字段与事件 cast 关联。
  */
 window.RELATIONSHIPS = [
@@ -28,10 +28,11 @@ window.RELATIONSHIPS = [
   { source: "SY04-02", target: "EXT-02", dimension: "secrets", label: "跨半球护短铁哥们", minClearance: 2, dashed: true },
   { source: "SY04-01", target: "SY04-03", dimension: "secrets", label: "缓步台实为私密复盘据点", minClearance: 2, dashed: true },
   { source: "SY04-01", target: "SY04-04", dimension: "secrets", label: "隐形总管与活跃粘合剂（拉局算差价 ↔ 兜底时差插头）", minClearance: 1, dashed: false, curve: -70 },
-  { source: "SY04-01", target: "SY04-00", dimension: "secrets", label: "唯一见过空工位旧同事本人（护着桌上旧帆布包）", minClearance: 3, dashed: true },
-  { source: "SY04-02", target: "SY04-00", dimension: "secrets", label: "见过旧档涂黑签字 + 封口令", minClearance: 3, dashed: true },
-  { source: "SY04-03", target: "SY04-00", dimension: "secrets", label: "对遗失物证有既视感", minClearance: 3, dashed: true },
-  { source: "SY04-04", target: "SY04-00", dimension: "secrets", label: "0% 不知情 · 纯粹温暖锚点", minClearance: 3, dashed: true }
+  { source: "SY04-01", target: "SY04-00", dimension: "secrets", label: "唯一见过桌底旧帆布包原主（前任陈延），替鱼哥看桌顺带护包", minClearance: 3, dashed: true },
+  { source: "SY04-02", target: "SY04-00", dimension: "secrets", label: "帮铁哥们鱼哥挡保洁，实防抽屉里的旧档涂黑签字", minClearance: 3, dashed: true },
+  { source: "SY04-03", target: "SY04-00", dimension: "secrets", label: "对第五张桌深处遗物有既视感", minClearance: 3, dashed: true },
+  { source: "SY04-04", target: "SY04-00", dimension: "secrets", label: "0% 不知情 · 只当是鱼哥留守桌", minClearance: 3, dashed: true },
+  { source: "EXT-02", target: "SY04-00", dimension: "secrets", label: "名义现主（在澳洲）· 跨时差否认旧帆布包", minClearance: 2, dashed: true }
 ];
 
 window.RELATIONSHIP_LAYOUT = {
