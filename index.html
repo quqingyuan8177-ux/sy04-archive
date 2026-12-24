@@ -1326,6 +1326,159 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 
 /* ==========================================================================
+   折叠式核心关系图 & 只读常去地点备忘录
+   ========================================================================== */
+.rel-toggle-btn {
+  margin-top: 0;
+  padding: 6px 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.rel-collapsed-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.outing-memo-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.outing-memo-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-2);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.outing-memo-card.is-safe { border-left-color: var(--brass); }
+.outing-memo-card.is-warn { border-left-color: var(--accent); }
+.outing-memo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.outing-memo-title {
+  font-family: var(--f-serif);
+  font-size: 16px;
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.outing-memo-compat {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--brass);
+}
+.outing-memo-card.is-warn .outing-memo-compat { color: var(--accent); }
+.outing-memo-dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.outing-memo-row dt {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+  margin-bottom: 2px;
+}
+.outing-memo-row dd {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .outing-memo-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   左侧人员名册折叠与分组手风琴
+   ========================================================================== */
+.roster-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.roster-tog-btn {
+  margin-top: 2px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  flex: none;
+}
+.roster-collapsed-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.roster-group {
+  border-bottom: 1px solid var(--line);
+}
+.roster-group-hdr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 6px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.roster-group-hdr:hover, .roster-group-hdr:focus-visible {
+  color: var(--ink);
+  background: rgba(127, 120, 108, .06);
+}
+.roster-group.is-open > .roster-group-hdr {
+  color: var(--ink);
+  border-bottom: 1px dashed var(--line);
+}
+.rg-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.rg-count {
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+.rg-arrow {
+  color: var(--accent);
+  font-size: 11px;
+}
+.roster-group-body .roster-item:last-child {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
    卷宗台账与开放时间线（#timeline）
    ========================================================================== */
 .rel-hint--core { margin-top: 2px; opacity: .82; }
@@ -2097,9 +2250,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 }
 
 /* ==========================================================================
-   三模式切换（档案总览 / 跑团台 / 剧本杀）与精简跑团工作台（#kpConsole）
+   三模式切换（档案总览 / 汐川地图 / 剧本杀）与剧本杀共享朗读/结局卡片样式
    ========================================================================== */
-.app[data-mode="trpg"] .archive-only,
 .app[data-mode="larp"] .archive-only {
   display: none !important;
 }
@@ -2130,238 +2282,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
-.kp-console {
-  margin-top: 22px;
-  scroll-margin-top: 84px;
-}
-
-.kp-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 14px 20px;
-  flex-wrap: wrap;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-.kp-head-main { min-width: 0; flex: 1 1 280px; }
-.kp-head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.kp-toggle-btn { margin-top: 0; padding: 6px 12px; font-size: 12px; }
-.kp-toggle-btn.is-accent { border-color: var(--accent); color: var(--accent); }
-.kp-select {
-  max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 1px;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--f-serif);
-  font-size: 13px;
-}
-
-/* ---------- 顶部紧凑 4-Pill 计数器条 ---------- */
-.kp-strip {
-  margin-top: 16px;
-  display: grid;
-  grid-template-columns: 1.3fr 1.1fr 1.2fr .85fr;
-  gap: 10px;
-}
-.kp-pill {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--line);
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-.kp-pill.is-warn { border-left-color: var(--brass); }
-.kp-pill.is-danger { border-color: var(--accent); border-left-color: var(--accent); }
-
-.kp-pill-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px;
-}
-.kp-pill-label {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .1em;
-  color: var(--ink-2);
-}
-.kp-pill-sub {
-  font-family: var(--f-mono);
-  font-size: 10px;
-  color: var(--ink-2);
-}
-.kp-pill-val {
-  font-family: var(--f-mono);
-  font-size: 15px;
-  color: var(--ink);
-}
-.kp-pill-val.is-warn { color: var(--brass); }
-.kp-pill-val.is-danger { color: var(--accent); }
-
-.kp-meter {
-  height: 4px;
-  background: var(--card);
-  overflow: hidden;
-}
-.kp-meter-fill {
-  height: 100%;
-  background: var(--ink);
-  transition: width .2s ease, background-color .2s ease;
-}
-.kp-meter-fill.is-warn { background: var(--brass); }
-.kp-meter-fill.is-danger { background: var(--accent); }
-
-.kp-pressure-bars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-}
-.kp-p-seg {
-  height: 5px;
-  border: 1px solid var(--line);
-  background: var(--card);
-}
-.kp-p-seg.is-on { background: var(--brass); border-color: var(--brass); }
-.kp-p-seg.is-max { background: var(--accent); border-color: var(--accent); }
-
-.kp-pill-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: auto;
-}
-.kp-chip-btn {
-  margin-top: 0;
-  padding: 3px 8px;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  white-space: nowrap;
-}
-.kp-chip-btn.is-accent { border-color: var(--accent); color: var(--accent); }
-.kp-chip-btn.is-brass { border-color: var(--brass); color: var(--brass); }
-
-/* 抽签 / 暗骰结果紧凑横幅 */
-.kp-toast {
-  margin-top: 10px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--brass);
-  background: var(--bg);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.kp-toast.is-danger { border-color: var(--accent); border-left-color: var(--accent); }
-.kp-toast-body { min-width: 0; flex: 1; }
-.kp-toast-title {
-  font-family: var(--f-serif);
-  font-size: 13.5px;
-  color: var(--ink);
-}
-.kp-toast-desc {
-  margin-top: 3px;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--ink-2);
-}
-.kp-toast-close {
-  flex: none;
-  padding: 2px 8px;
-  font-size: 11.5px;
-}
-
-/* ---------- 主体 2 列工作台 ---------- */
-.kp-board {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 20px;
-  align-items: start;
-}
-.kp-board-main { min-width: 0; }
-
-/* 左侧分标签页 */
-.kp-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-.kp-tab-btn {
-  margin-top: 0;
-  padding: 6px 13px;
-  font-size: 12.5px;
-}
-.kp-tab-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(162, 59, 50, .07);
-}
-
-/* 场景推进卡 */
-.kp-scene-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  margin-bottom: 12px;
-}
-.kp-scene-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.kp-scene-tab {
-  margin-top: 0;
-  padding: 4px 10px;
-  font-size: 12px;
-}
-.kp-scene-tab[aria-pressed="true"] {
-  border-color: var(--brass);
-  color: var(--brass);
-  background: rgba(154, 118, 56, .08);
-}
-.kp-scene-step-btns { display: flex; gap: 5px; }
-
-.kp-scene-card {
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  background: var(--bg);
-}
-.kp-scene-title {
-  font-family: var(--f-serif);
-  font-size: 17px;
-  color: var(--ink);
-}
-.kp-block-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-.kp-block-label {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  color: var(--brass);
-}
-.kp-mt { margin-top: 14px; margin-bottom: 5px; }
-
 .kp-read-aloud {
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -2382,110 +2302,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   word-break: break-word;
   color: var(--ink);
 }
-.kp-npc-hints {
-  display: grid;
-  gap: 5px;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--ink-2);
-}
-.kp-npc-hints li {
-  padding-left: 12px;
-  position: relative;
-}
-.kp-npc-hints li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 5px;
-  height: 1px;
-  background: var(--brass);
-}
-.kp-clause-inline {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.kp-clause-btn {
-  margin-top: 0;
-  padding: 3px 9px;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  border-color: var(--brass);
-  color: var(--brass);
-}
-
-/* 线索卡 */
-.kp-ho-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.kp-ho-card {
-  padding: 13px 15px;
-  border: 1px dashed var(--line);
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.kp-ho-card.is-delivered { opacity: .74; border-style: solid; }
-.kp-ho-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.kp-ho-title { font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); }
-.kp-ho-body {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.8;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: var(--ink);
-}
-.kp-ho-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 4px;
-}
-.kp-ho-actions .btn-line { margin-top: 0; padding: 4px 9px; font-size: 11px; }
-.kp-copy-btn.is-copied { border-color: var(--brass); color: var(--brass); }
-
-/* 简报、NPC 与结局 */
-.kp-brief-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.kp-brief-card {
-  padding: 13px 15px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--line);
-  background: var(--bg);
-}
-.kp-brief-card.is-cover { border-left-color: var(--brass); }
-.kp-brief-card.is-truth { border-left-color: var(--accent); }
-.kp-brief-body { margin-top: 5px; font-size: 12.5px; line-height: 1.8; color: var(--ink); }
-
-.kp-npc-list,
-.kp-endings-stack {
-  display: grid;
-  gap: 10px;
-}
-.kp-npc-card {
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.kp-npc-name { font-family: var(--f-serif); font-size: 13.5px; color: var(--ink); }
-.kp-npc-line { margin-top: 4px; font-size: 12px; line-height: 1.65; color: var(--ink-2); }
-.kp-npc-line strong { font-family: var(--f-mono); font-size: 10.5px; font-weight: 400; color: var(--brass); margin-right: 6px; }
-
 .kp-ending-card {
   padding: 12px 14px;
   border: 1px solid var(--line);
@@ -2503,115 +2319,15 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .kp-ending-cond { margin-top: 3px; font-family: var(--f-mono); font-size: 11px; color: var(--brass); }
 .kp-ending-body { margin-top: 5px; font-size: 12.5px; line-height: 1.75; color: var(--ink); }
 
-/* 梗库网格 */
-.kp-banter-grid {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  max-height: 520px;
-  overflow-y: auto;
-  padding-right: 4px;
-}
-
-/* ---------- 右侧常驻 4-PL 检定骰盘 ---------- */
-.kp-dice-box {
-  position: sticky;
-  top: 86px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  min-width: 0;
-}
-.kp-dice-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.kp-pl-pills {
-  margin-top: 10px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-.kp-pl-pill {
-  margin-top: 0;
-  padding: 6px 4px;
-  font-family: var(--f-serif);
-  font-size: 13px;
-  text-align: center;
-}
-.kp-pl-pill[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(162, 59, 50, .08);
-}
-.kp-skill-pills {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.kp-target-line {
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.kp-dice-btns {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.kp-log-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-.kp-log-clr { padding: 2px 6px; font-size: 11px; }
-
-.trpg-caidao-bar {
-  margin-top: 10px;
-  padding: 8px 10px;
-  border: 1px dashed var(--accent);
-  background: rgba(186, 59, 50, .06);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.trpg-caidao-note { font-size: 11.5px; color: var(--accent); line-height: 1.5; }
-.trpg-caidao-acts { display: flex; flex-wrap: wrap; gap: 6px; }
-.kp-mini-btn { margin-top: 0; padding: 4px 8px; font-family: var(--f-mono); font-size: 11px; }
-.kp-mini-btn.is-accent { border-color: var(--accent); color: var(--accent); }
-.kp-mini-btn.is-brass { border-color: var(--brass); color: var(--brass); }
-
 .hb-clause.is-highlighted {
   padding: 10px;
   border-left: 3px solid var(--accent);
   background: rgba(186, 59, 50, .07);
 }
 
-@media (max-width: 1020px) {
-  .kp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kp-board { grid-template-columns: minmax(0, 1fr); }
-  .kp-dice-box { position: static; }
-}
-
 @media (max-width: 900px) {
   .mode-switch { width: 100%; }
   .mode-btn { flex: 1 1 0; text-align: center; padding: 8px 6px; font-size: 12px; }
-  .kp-strip,
-  .kp-ho-grid,
-  .kp-brief-grid,
-  .kp-banter-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .kp-scene-card { padding: 14px; }
-  .kp-select { width: 100%; }
 }
 
 /* ==========================================================================
@@ -3958,7 +3674,7 @@ body {
     <p class="gate-corner gate-corner--br" id="gateFootRight"></p>
   </div>
 
-  <!-- ===== 主界面（四模式：档案总览 / 汐川地图 / 跑团台 / 剧本杀） ===== -->
+  <!-- ===== 主界面（三模式：档案总览 / 汐川地图 / 剧本杀） ===== -->
   <div id="app" class="app" data-mode="archive" hidden>
     <header class="topbar">
       <div class="brand">
@@ -3969,7 +3685,6 @@ body {
         <div class="mode-switch" id="modeSwitch" role="group" aria-label="工作模式切换">
           <button id="archiveNavBtn" class="mode-btn" type="button" data-mode="archive" aria-pressed="true">档案总览</button>
           <button id="mapNavBtn" class="mode-btn" type="button" data-mode="map" aria-pressed="false">汐川地图</button>
-          <button id="kpNavBtn" class="mode-btn" type="button" data-mode="trpg" aria-pressed="false">跑团台</button>
           <button id="larpNavBtn" class="mode-btn" type="button" data-mode="larp" aria-pressed="false">剧本杀</button>
         </div>
         <div class="clearance" id="clearanceSwitch" role="group"></div>
@@ -3982,17 +3697,25 @@ body {
     <!-- 模式一：档案总览 -->
     <main class="layout archive-only">
       <aside class="side-col">
-        <section class="panel roster">
-          <p class="kicker" id="rosterKicker"></p>
-          <h2 class="panel-title" id="rosterTitle"></h2>
-          <div class="search">
-            <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false">
-            <button id="searchClear" class="search-clear" type="button" hidden></button>
+        <section class="panel roster" id="rosterPanel">
+          <div class="roster-head">
+            <div>
+              <p class="kicker" id="rosterKicker"></p>
+              <h2 class="panel-title" id="rosterTitle"></h2>
+            </div>
+            <button id="rosterToggleBtn" class="btn-line roster-tog-btn" type="button" aria-expanded="true"></button>
           </div>
-          <div class="tabs" id="rosterFilters" role="group"></div>
-          <p class="external-note" id="externalNote" hidden></p>
-          <ul class="roster-list" id="rosterList"></ul>
-          <div class="empty-state" id="rosterEmpty" hidden></div>
+          <p class="roster-collapsed-bar" id="rosterCollapsedBar" hidden></p>
+          <div class="roster-body" id="rosterBody">
+            <div class="search">
+              <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false">
+              <button id="searchClear" class="search-clear" type="button" hidden></button>
+            </div>
+            <div class="tabs" id="rosterFilters" role="group"></div>
+            <p class="external-note" id="externalNote" hidden></p>
+            <ul class="roster-list" id="rosterList"></ul>
+            <div class="empty-state" id="rosterEmpty" hidden></div>
+          </div>
         </section>
         <section class="panel dept" id="dept"></section>
       </aside>
@@ -4008,10 +3731,7 @@ body {
     <!-- 模式二：汐川市测绘与态势地图 -->
     <section class="panel wide city-map" id="cityMap" hidden></section>
 
-    <!-- 模式三：精简一体化跑团台（KP 主持幕布 + 4-PL 检定骰盘 + 桌边梗库） -->
-    <section class="panel wide kp-console" id="kpConsole" hidden></section>
-
-    <!-- 模式四：剧本杀分幕防剧透工作台 -->
+    <!-- 模式三：剧本杀分幕防剧透工作台 -->
     <section class="panel wide larp-stage" id="larpStage" hidden></section>
 
     <footer class="site-footer">
@@ -4180,7 +3900,7 @@ window.WORLD_DATA = {
       hoverHint: "确认本人非无辜访客",
       verifySequence: ["正在核对工牌与对外马甲……", "跨区协作状态：正常", "准予通行"],
       footerLeft: "AXCS 内部留档 · 差旅与打火机报销请附原始票据提交 SY-03 内审",
-      footerRight: "AXCS ·《体面收尾指南》· 跑团与剧本杀档案"
+      footerRight: "AXCS ·《体面收尾指南》· 内部档案与剧本杀"
     },
     lv3: {
       topLeft: "SY-04 // 越界档案入口",
@@ -4218,7 +3938,6 @@ window.WORLD_DATA = {
       backToGateBtn: "退回消防门外",
       orgNavBtn: "四司架构",
       mapNavBtn: "汐川地图",
-      trpgNavBtn: "跑团台",
       timelineNavBtn: "事件台账",
       handbookBtn: "员工须知"
     },
@@ -4234,12 +3953,12 @@ window.WORLD_DATA = {
       filterLiaison: "CIV 对接普通人",
       filterGuest: "GUEST 共友 / 旧识",
       filterCaseLinked: "CASE 涉案 / 旧缘",
-      formalNote: "本组 4 名同事为跑团唯一可选 PL 角色；每人均配有对外普通职场马甲。",
+      formalNote: "本组 4 名同事为常驻核心成员及剧本杀固定 4 席；每人均配有对外普通职场马甲。",
       anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴澳留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
-      externalNote: "编外人员不参与跑团 PL 代入，仅作场外顾问 / 远程 NPC 轻量建档。",
+      externalNote: "编外人员不占核心 4 席，仅作场外顾问 / 远程 NPC 轻量建档。",
       otherDeptNote: "含 SY-04 上司俞sir 以及 SY-01（磐固）/ SY-02（灰镜）/ SY-03（衡度）开放人设槽位，后续可直接替换为现实朋友人设。",
       liaisonNote: "与四家壳公司日常对接的普通社会人员（物业、律所、公证、殡仪、旧货贩等），默认不知晓里层异常，可随时替换。",
-      guestNote: "外围共友与旧识好友独立建档，不隶属四司也不一定知情，随时可往任意独立跑团/剧本杀里插。",
+      guestNote: "外围共友与旧识好友独立建档，不隶属四司也不一定知情，随时可往档案事件或剧本杀里挂载。",
       caseLinkedNote: "委托人、前任、第三方组织成员等涉案 / 旧缘人物独立归档，按事件编号挂接即可。"
     },
     emptyState: {
@@ -4330,7 +4049,7 @@ window.WORLD_DATA = {
     charts: {
       metricsTitleLv1: "常规评估维度",
       metricsTitleLv3: "非战力收束评估（表层 / 里层对照）",
-      metricsDisclaimer: "注：可直接作为跑团 D100 检定参考阈值；「跑团台」仅开放 4 名正式同事 PL 一键带入。",
+      metricsDisclaimer: "注：反映各成员在表层日常与里层收束现场的特质对照，仅供档案查阅与剧本杀代入参考。",
       relationsTitle: "核心人员交叉连线图",
       relationsSubtitle: "同一组人换个场景便会重新洗牌。点选下列维度以高亮对应关系：",
       relationsDimensions: {
@@ -4343,7 +4062,10 @@ window.WORLD_DATA = {
       },
       relationsHintLv1: "部分灰色虚线需提高权限后显示。",
       relationsHintLv3: "虚线所标关系请勿在办公室公开场合提及。",
-      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 PL、第五张桌（鱼哥留守位 / 暗层前任残档锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友及涉案人物不占主图。"
+      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 人、第五张桌（鱼哥留守位 / 暗层前任残档锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友（如大倪）及涉案人物通过档案关联词条与事件台账挂接。",
+      relationsExpandBtn: "展开关系图",
+      relationsCollapseBtn: "收起关系图",
+      relationsCollapsedHint: "默认折叠以保持档案页简洁；点右侧按钮可展开查看核心成员与编外的多维连线。"
     },
     org: {
       kicker: "FOUR SHELL COMPANIES // XICHUAN DISTRICTS",
@@ -4369,18 +4091,19 @@ window.WORLD_DATA = {
       deptPhoneTag: "专线："
     },
     outingSimulator: {
-      title: "团建与外勤后去向推演",
-      subtitle: "人员兼容性测算（非强制，但建议出勤前看一眼）",
-      intro: "本组正式员工在烟瘾、酒量、体能与噪音耐受上几乎不存在交集。点选拟前往的场地，可预演分房方案、潜在吐槽点及触发事件。",
-      promptEmpty: "请点选上方任意场地以查看推演结果。",
-      disclaimer: "注：清吧与 KTV 系目前实测唯一兼容全部正式成员的场地。若强行安排其他去向，由此产生的打火机损耗、低气压抱怨及合照纠纷，SY-03 衡度内审概不报销。",
+      title: "常去地点与团建去向备忘录",
+      subtitle: "内部只读备忘（出勤收尾 / 聚餐选址速查，无互动推演）",
+      intro: "本组在烟瘾、酒量、体能与噪音耐受上几乎不存在交集，外加共友聚餐偶发酒后事故，现将大家常去或可能前往的去向汇总为只读备忘录供日常查阅。",
+      promptEmpty: "暂无备忘条目。",
+      disclaimer: "注：清吧与 KTV 系目前实测唯一 100% 兼容全部正式成员的安全去向；若约上共友大倪（GUEST-01）吃宵夜，切记严格控酒。",
       lv3Footnote: "补充备注：聚餐并非浪费经费。只要这几个人还在抱怨啤酒太贵、走路太累或别人太吵，通常说明他们暂时还没滑向另一边。",
-      triggerLabel: "预计触发事项",
+      triggerLabel: "常见状况 / 注意事项",
       roomSplitLabel: "人员分流",
       venues: {
-        netcafe: "网吧",
         clearbar: "清吧",
         ktv: "KTV",
+        nightstall: "大排档 / 夜间宵夜摊",
+        netcafe: "网吧",
         club: "夜店",
         akiba: "动漫街 / 秋叶原"
       }
@@ -4573,15 +4296,15 @@ window.WORLD_DATA = {
       clausesTitle: "附录 · 补充条款",
       caidaoStateTitle: "体力状态监测",
       relationsKicker: "CROSS-REFERENCE",
-      outingKicker: "OUTING FORECAST",
+      outingKicker: "VENUE MEMO // READ-ONLY",
       timelineKicker: "INCIDENT LEDGER // G / D / R",
       trpgKicker: "4-PL TERMINAL // D100",
-      trpgCardTitle: "跑团角色卡（PL 专用）",
+      trpgCardTitle: "剧本杀 / 角色参考卡（4 人常驻）",
       trpgNpcCardTitle: "NPC / 场外功能定位",
       trpgPosition: "职能位",
       trpgPassive: "固有被动",
       trpgFlaw: "减值 / 雷区",
-      trpgSecretTask: "私密任务（KP / 本人）",
+      trpgSecretTask: "私密底牌 / 暗线参考（DM / Lv.3）",
       trpgHandoutTitle: "线索卡 / 现场残档（Handout）",
       trpgHandoutLocked: "线索卡封存中（需 Lv.{lv} 解锁）",
       trpgRollShortcut: "带入该 PL 数值检定",
@@ -4696,6 +4419,11 @@ window.WORLD_DATA = {
   },
 
   outingPresets: {
+    nightstall: {
+      compatibility: "中高（需严格控酒）",
+      split: "全员可凑一桌；偶尔会顺手摇上外围共友大倪（GUEST-01）一块吃烤串，狼与青椒顺路在桌边分红利群",
+      events: "无酒或少酒时氛围极佳，顺带能向大倪打听后半夜风俗街与灰区动静；一旦喝超三瓶啤酒且大倪低头摸手机，青椒与航航立即触发 G-24 一级工伤预警。"
+    },
     netcafe: {
       compatibility: "中等（需分房）",
       split: "狼 + 青椒：单独开双人抽烟包间（否则狼会频繁推门进出） | 菜刀 + 航哥：禁烟大厅连坐",
@@ -5762,13 +5490,104 @@ window.CHARACTERS = [
     easterEggData: null
   }
 
+  /* ==================== 共友 / 旧识（GUEST · 非四司正编） ==================== */
+  ,{
+    id: "GUEST-01",
+    group: "guest",
+    playable: false,
+    name: "倪添宇",
+    tentative: false,
+    nameNote: "保留倪姓化名建档，熟人圈通称「大倪」/「添宇」；不隶属沉余四司，属 SY-04 外围共友与夜间灰区熟客",
+    alias: ["大倪", "添宇", "红利群战神"],
+    roleTag: "外围共友 / 夜间风俗街与水货渠道熟客（NPC）",
+    coverIdentity: {
+      deptFake: "无固定挂靠（自由商业活动 / 夜间实体消费常客）",
+      titleFake: "外围熟人 / 非正规夜间片区线人",
+      cardLine: "“别抽你那淡得跟空气似的烟了，来根红利群——后半夜想打听哪条街的动静直接喊我。”",
+      pitch: "对外与安序四司没有任何雇佣关系，只是 SY-04 几人的线下旧识共友；但因身板极具压迫感、又对红灯区与夜间场所熟门熟路，偶尔会在正式员工不便穿工装露面时顺手帮忙打听两句。"
+    },
+    personalStance: {
+      neutralityTag: "交情本位 · 混沌中立",
+      alignment: "个人本位 · 认兄弟交情与口腹烟瘾（不站任何公司阵营）",
+      neutrality: "完全置身沉余四司内斗之外，对社会静默率与报销抬头毫无概念；只认熟人面子、顺嘴的红利群和夜生活痛快。",
+      coreValues: "一包正宗红利群、熟人局里的面子与义气、后半夜风俗街的松弛感",
+      interestHook: "请顿硬菜、递一包正宗红利群，或者需要夜间风俗街与民间水货渠道的熟脸带路",
+      boundary: "平时随便调侃他吨位大、爱逛风俗店都能乐呵呵接梗；唯一绝对红线是当面质疑他酒后自吹的“硬核特长”——敢说一句“我不信”，他真的会掏手机自证",
+      reaction: "清醒时仗义护短、往门口一站自带清场威慑；喝超三瓶啤酒后理智归零，迅速滑向全桌社死灾害源。",
+      routingNote: "因不涉四司行政架构且个人生活轨极具独立性，归入 GUEST（共友 / 旧识）分组，便于直接嵌入档案事件或剧本杀。"
+    },
+    heightBody: "约 183–185 cm / 90 kg 左右（重装坦克型身板）",
+    appearance: "肩宽背厚、块头扎实，往风俗街或宵夜摊门口一站极易被路人误认成看场子的安保头子或便衣；常年兜里揣着一包压皱的红利群。",
+    outfit: "宽松休闲夹克或深色短袖、大码工装裤，永远配一只被青椒与航航列为一级警戒目标的智能手机。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "待核实" },
+    lifeTags: {
+      smoking: "红利群重度死忠（早年在英国诺丁汉时期甚至铤而走险从走私渠道购入红利群）",
+      drinking: "酒量一般但酒后自控力归零（喝大必触发掏手机自证特长）",
+      stamina: "吨位压迫感极强，站着撑场子稳如铁塔，不爱陪人无意义暴走",
+      nightlife: "本地风俗店重度常客，对晚十点后的风俗街、暗门会所与洗浴中心熟门熟路",
+      obsession: "只抽红利群、研究夜间风俗场所门道、维护自己某项不可名状的硬件口碑"
+    },
+    metrics: null,
+    speech: {
+      style: "清醒时透着老江湖的豪爽随性，沾酒后迅速切入极具实证精神的亢奋自夸腔。",
+      catchphrases: ["抽根红利群", "那条街我熟", "真没吹牛", "我有照片", "看一眼怎么了"],
+      sampleLines: [
+        "诺丁汉那破地方的洋烟抽着跟烧干草似的，哥当年冒着风险都得整几条走私红利群过来。",
+        "别自己瞎打听，那片风俗街前台经理我都熟，点根烟跟我走就行。",
+        "兄弟我跟你们说句实话，我其实有个特长就是牛子很大……不信？等我翻手机相册给你们看照片！青椒、航航你俩别躲啊！"
+      ]
+    },
+    darkQuotes: [
+      "海关查得再严，也拦不住一个在诺丁汉断了红利群的男人。",
+      "你们安序整天讲什么体面收尾——在我这儿，喝大了敢掏手机自证清白才叫坦荡。"
+    ],
+    trpg: {
+      position: "GUEST 共友 NPC（夜间风俗街与地下渠道线人 / 剧本杀外围关键证人）",
+      passive: "【红利群与风俗街通行证】涉及夜间娱乐场所摸排、地下走私/水货渠道打听时自带熟脸优势；183/90kg 的重装身板自带天然清场威慑。",
+      flaw: "【酒后相册突袭】聚餐酒精一旦过线，高概率触发 G-24 同款实证主义自爆，对青椒与航航造成双倍精神工伤。",
+      secretTask: "可选暗线：早年在诺丁汉摸通的走私红利群渠道，近期似乎与汐川临港灰区（EXT-ZONE A）的异常回流货产生了交集（见 D-07）。"
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "SY-04 几人的现实共友，身高一米八几、体重九十公斤左右，往街边一站极具压迫感。",
+          "极度钟爱红利群，早年在英国诺丁汉期间因抽不惯当地洋烟与手卷烟，竟铤而走险从走私暗线购入红利群救急，在熟人圈留下「诺丁汉走私烟战神」的离谱传说。",
+          "夜生活极其丰富，爱去风俗店，对汐川市各大风俗街和夜间场所的门路比导航还熟。"
+        ],
+        hrNote: [
+          "非 AXCS 在编人员，严禁授予 4F 办公区门禁或将其写进正式外勤报销单。",
+          "所有涉大倪的线下联络均须安排在非酒局时段，且严禁青椒与航航单独陪酒。"
+        ]
+      },
+      lv2: {
+        redacted: true,
+        hiddenAlias: "诺丁汉走私烟战神 / 聚餐一级工伤源头",
+        anomaly: "【永久留档黑历史 · G-24】某次聚餐喝大后，大倪当场神情严肃地向众人自曝藏有一项鲜为人知的硬核特长——「牛子很大」。面对大伙试图打哈哈敷衍翻篇，该员爆发出令人窒息的实证主义精神，坚称口说无凭，直接解锁手机翻开私人相册，执意要把里面的实拍照片怼到桌上验货。当时许明远（青椒）与郑一航（航航）全程在场直击现场，全靠众人紧急物理按手、强行扣翻手机及战术撤离才勉强止损。自此只要酒桌上大倪喝到微醺开始摸手机，青椒与航航便会自动触发条件反射。",
+        note: "虽然私生活槽点与酒后黑历史堪称灾难级，但在追查深夜风俗街失踪线索或地下走私水货来源时，他比正经部门的公文函件管用得多。",
+        connections: [
+          "许明远（青椒） & 郑一航（航航）：G-24 酒桌掏机未遂事件第一排目击证人，至今留有严重条件反射。",
+          "梁昂（狼）：抽烟同频熟人，偶尔在 4F 门外或宵夜摊分红利群。",
+          "临港灰区水货暗线：延续自诺丁汉时期的地下红利群进货渠道。"
+        ]
+      },
+      lv3: {
+        redacted: true,
+        trueRole: "沉余处理处外围不可控的“阳气盾牌”与灰区接口。",
+        trueReason: "俞sir 私下评价其“身如铁塔、脸皮极厚、钝感超群”，进出阴湿风俗地界反倒不容易沾染沉余执念；唯独合规意识与酒品双双归零，一旦喝大就容易把好端端的外勤变成精神工伤现场。",
+        taboo: "任何人在酒桌上说出「我不信你特长有那么夸张」，或未提前收缴其手机便任其饮酒超过三瓶。"
+      }
+    },
+    easterEgg: null,
+    easterEggData: null
+  }
+
   /* ==================== 新人物扩展模板（复制取消注释即可接入） ====================
   // 1) 兄弟部门：group: "other_dept", id: "DEPT-XX", playable: false
   // 2) 对接普通人（物业/公证/殡仪/外包）：group: "liaison", id: "CIV-XX", playable: false
   // 3) 共友 / 旧识好友：group: "guest", id: "GUEST-XX", playable: false
   // 4) 涉案 / 前任 / 旧缘：group: "case_linked", id: "CASE-XX", playable: false
   ,{
-    id: "GUEST-01",
+    id: "GUEST-02",
     group: "guest",
     playable: false,
     name: "本名未定",
@@ -5863,8 +5682,8 @@ window.RELATIONSHIP_LAYOUT = {
  */
 window.TIMELINE = {
   idSpec: [
-    { prefix: "G-01 ~ G-99", label: "纯现实（灰档）", desc: "家庭谎言、奇葩遗产、财务扯皮、旧友聚会等零超自然短本。已用：G-01 / G-02 / G-03 / G-06 / G-08 / G-14 / G-19 / G-22。" },
-    { prefix: "D-01 ~ D-99", label: "数字遗骸（灰黑档）", desc: "异常缓存、删不掉的照片与模仿死者的旧账号。已用：D-01 / D-03 / D-05 / D-09。" },
+    { prefix: "G-01 ~ G-99", label: "纯现实（灰档）", desc: "家庭谎言、奇葩遗产、财务扯皮、旧友聚会等零超自然短本。已用：G-01 / G-02 / G-03 / G-06 / G-08 / G-14 / G-19 / G-22 / G-24。" },
+    { prefix: "D-01 ~ D-99", label: "数字遗骸（灰黑档）", desc: "异常缓存、删不掉的照片与模仿死者的旧账号。已用：D-01 / D-03 / D-05 / D-07 / D-09。" },
     { prefix: "R-01 ~ R-99", label: "规则怪谈（黑档）", desc: "扭曲社交契约与死规则，必须借助马甲与角色缺陷破局。已用：R-01 / R-04 / R-07。" }
   ],
 
@@ -6120,6 +5939,41 @@ window.TIMELINE = {
       redactDetails: false
     },
     {
+      id: "G-24",
+      tier: "G",
+      kind: "expanded",
+      order: 42,
+      title: "诺丁汉烟路与大排档掏机未遂事件",
+      tierShown: "G",
+      tierActual: "G",
+      mislabeled: false,
+      stampLv1: "准予结案",
+      stamp: "准予结案",
+      clearance: 1,
+      coverPlan: "涉事性质：外围共友倪添宇（GUEST-01）个人黑历史归档（零超自然纯现实短档，永久置顶供聚餐风控参考）。",
+      chapters: "共友黑历史短档（档案留存 · 聚餐禁酒令依据）",
+      cast: ["GUEST-01", "SY04-03", "SY04-04"],
+      goal: "完整记录外围共友倪添宇（大倪）两项在熟人圈广为流传的硬核事迹：诺丁汉时期冒险购入走私红利群，以及酒局上执意掏手机展示个人“特长”引发的一级社死预警。",
+      resistance: "事发当晚大排档饮酒过量后，身高一米八几、体重九十公斤的大倪神情严肃地向在场众人自曝特长是「牛子很大」；见众人打哈哈敷衍，该员瞬间切换实证主义狂热态，解锁手机点开私人相册执意当场验货，导致物理拦阻难度骤增。",
+      infoGain: "许明远（青椒）与郑一航（航航）全程在场直面精神冲击，在相册滑出高危原图前的最后两秒联手按住其手腕并扣翻手机，成功避免重大工伤；同期一并核实其早年在诺丁汉因抽不惯洋烟而打通走私红利群暗线的离谱履历。",
+      softHook: "此后每逢聚餐有酒，只要大倪喝到微醺开始清嗓子并摸向裤兜里的手机，青椒与航航便会自动触发条件反射；而他那条诺丁汉攒下的水货暗线，也为后续临港灰区（EXT-ZONE A）的 D 级事件埋下接口。",
+      handouts: [
+        {
+          id: "H-G24-A",
+          title: "聚餐现场紧急复盘备忘（青椒 / 航航联名）",
+          clearance: 1,
+          body: "「以后叫大倪出来吃饭三条铁律：一、可以聊风俗店攻略；二、可以递红利群；三、严禁点超过三瓶啤酒，更不准任何人接话质疑他的特长——他真的会开相册给你看！」"
+        },
+        {
+          id: "H-G24-B",
+          title: "俞sir 批注：外围熟人风险提示",
+          clearance: 2,
+          body: "「早年在英国为了抽口红利群连走私渠道都敢摸，胆子比天大；喝大了连私密照都敢往饭桌上亮，阳气旺得连孤魂野鬼都得绕着走。留着当夜间打听消息的线人可以，团建千万别跟青椒航航排一桌。」"
+        }
+      ],
+      redactDetails: false
+    },
+    {
       id: "D-01",
       tier: "D",
       kind: "core",
@@ -6208,6 +6062,35 @@ window.TIMELINE = {
           title: "凌晨外卖备注与物业群截图",
           clearance: 2,
           body: "02:14 备注：「放门口就行，别敲门，别吵醒对面。」\n物业王主管：哥们你房子上个月都交钥匙了啊？\n[已销户账号]：交钥匙了啊。"
+        }
+      ],
+      redactDetails: true
+    },
+    {
+      id: "D-07",
+      tier: "D",
+      kind: "expanded",
+      order: 135,
+      title: "凌晨三点的回流红利群",
+      tierShown: "G-25",
+      tierActual: "D",
+      mislabeled: true,
+      stampLv1: "准予结案",
+      stamp: "待核实",
+      clearance: 2,
+      coverPlan: "马甲：AXCS「夜间商铺违规烟草与监控信号干扰协查」（由大倪带路切入静港/临港交界风俗街）。",
+      chapters: "灰黑档扩展卷宗（可作后续剧本杀或支线素材）",
+      cast: ["GUEST-01", "SY04-01", "SY04-02", "SY04-03", "SY04-04"],
+      goal: "追查一批经临港灰区回流的「诺丁汉旧批次走私红利群」，并核实大倪凌晨从风俗店出门抽烟随手拍下的街景照里，为何在玻璃反光中多出一个穿处理处旧外套的背影。",
+      resistance: "关键线索就存在大倪手机最近六张相册里，但相邻位置混着 G-24 那张高危实拍图，导致青椒和航航死活不肯伸手接手机；且一旦带去暗门风俗街摸排，必须同时守住安序马甲与控住大倪不顺手续酒。",
+      infoGain: "依靠大倪 183/90kg 的身板和风俗店熟客身份，跳过冗长盘问直接从前台套出凌晨 03:14 门口监控花屏 17 秒的异常记录，并追查到这批走私烟内侧锡纸印着反写的报废日期。",
+      softHook: "玻璃反光里那个模糊背影的袖口编号，与 4F 第五张桌（SY04-00）底层的旧档残留存在高度重合。",
+      handouts: [
+        {
+          id: "H-D07-A",
+          title: "大倪深夜微信语音转文字（03:22）",
+          clearance: 2,
+          body: "「兄弟，刚从老地方出来点根新搞到的走私红利群，随手拍了张灯箱照。你帮我瞅瞅玻璃里头那个穿灰外套的是不是你们单位的？可我抽烟时候巷子里明明连条狗都没有……人我在宵夜摊，你们自己来翻我相册，放心不是那张！」"
         }
       ],
       redactDetails: true
@@ -6346,137 +6229,9 @@ window.TIMELINE = {
     { id: "F-07", kind: "soft", label: "失踪的印章盒底压着半年前涂黑津贴存根", plantedIn: "G-14", payOffPhase: "D-09 / R-04", minClearance: 3 },
     { id: "F-08", kind: "soft", label: "临港尾货直播间背后的中立倒爷渠道（待补外部人物）", plantedIn: "R-07", payOffPhase: "EXT-ZONE A 支线", minClearance: 2 },
     { id: "F-09", kind: "soft", label: "马哥（荣誉四组人）牵出的临港一部（SY-01）人脉与跨部缓冲口", plantedIn: "G-08", payOffPhase: "SY-01 支线", minClearance: 1 },
-    { id: "F-10", kind: "soft", label: "已除名的张哥（CASE-01）仍流窜临港灰区，随时可能引来「天兵」", plantedIn: "D-03", payOffPhase: "EXT-ZONE A 支线", minClearance: 2 }
+    { id: "F-10", kind: "soft", label: "已除名的张哥（CASE-01）仍流窜临港灰区，随时可能引来「天兵」", plantedIn: "D-03", payOffPhase: "EXT-ZONE A 支线", minClearance: 2 },
+    { id: "F-11", kind: "soft", label: "大倪（GUEST-01）诺丁汉走私烟渠道与临港灰区回流红利群暗线", plantedIn: "G-24", payOffPhase: "D-07", minClearance: 2 }
   ]
-};
-  </script>
-  <script>
-/*
- * data/kp_rules.js
- * 跑团台（KP 主持幕布 + 4-PL 检定工作台）配置与界面文案（零硬编码 UI 文案，纯 ES5）。
- */
-window.KP_RULES_DATA = {
-  navBtnLabel: "跑团台",
-  kicker: "TRPG WORKBENCH // SY-04",
-  titlePl: "跑团出勤台（PL 玩家视角）",
-  titleKp: "跑团主持台（KP 幕布）",
-  subtitlePl: "防剧透玩家视图：右侧可直接投骰检定，左侧速查 4 PL 马甲与桌边梗库；主持带团请点右侧「开启 KP 视图」。",
-  subtitleKp: "一体化控场台：顶部 4 组紧凑计数器，左侧分标签推进场景/线索/结局，右侧常驻 4-PL 检定骰盘。",
-  openSwitchLabel: "开启 KP 视图",
-  closeSwitchLabel: "切回 PL 视图",
-  backArchiveLabel: "返回档案",
-  storageKeys: {
-    kpOpen: "sy04.kpOpen",
-    delivered: "sy04.kpDelivered",
-    moduleId: "sy04.kpModuleId"
-  },
-
-  tabs: {
-    scene: "场景与朗读",
-    handouts: "线索投放",
-    brief: "简报与结局",
-    banter: "桌边梗库",
-    plCard: "PL 出勤卡"
-  },
-
-  moduleSelectorLabel: "模组",
-  moduleEmpty: "未检测到已挂载模组（请确认 modules/*.js 已引入）。",
-  resetModuleBtn: "重置本场",
-  coverBriefLabel: "AXCS 马甲入场口径",
-  kpTruthLabel: "KP 核心真相（绝密）",
-
-  counters: {
-    silence: {
-      label: "社会静默率",
-      min: 0,
-      max: 100,
-      warnAt: 40,
-      statusOk: "可控",
-      statusWarn: "预警",
-      statusCrash: "翻车",
-      resetLabel: "满"
-    },
-    caidao: {
-      label: "菜刀气压",
-      min: 0,
-      max: 3,
-      levels: [
-        "0/3 常态",
-        "1/3 发沉",
-        "2/3 临界",
-        "3/3 掉电（圆场 -20｜拆条 +15）"
-      ],
-      fullBuffText: "气压满 3 档：社交圆场 -20｜规则拆条 +15",
-      restBtn: "休整",
-      applySocialBtn: "圆场 -20",
-      applyRuleBtn: "拆条 +15"
-    },
-    qingjiao: {
-      label: "青椒丢物",
-      durationSec: 180,
-      startBtn: "计时",
-      pauseBtn: "暂停",
-      resetTimerBtn: "归位",
-      rollBtn: "1D6 暗骰",
-      expiredHint: "三分钟已到，点暗骰！",
-      logSkill: "青椒丢物暗骰",
-      logWho: "KP · 青椒",
-      rollTable: [
-        { min: 1, max: 3, tone: "warn", title: "1–3｜暂时蒸发 · 藏进夹层", desc: "掏遍工装裤摸空并光速滑跪认罪；实际卡在随身袋夹层信封或空卡套里，需复盘动作轨迹找回。", publicTag: "夹层暂失" },
-        { min: 4, max: 5, tone: "ok", title: "4–5｜错位吞噬 · 消解危险物", desc: "若为异常/高危小物件则直接滑入现实夹缝消解；若为普通物证则奇异地留在队友包底或物业桌上。", publicTag: "错位转移" },
-        { min: 6, max: 6, tone: "crit", title: "6｜奇迹仍在兜里", desc: "众人正准备翻脸时他从最外侧裤兜掏了出来：“逗你的，我早放好了。”", publicTag: "原位留存" }
-      ]
-    },
-    yusir: {
-      label: "俞sir 桥洞",
-      rollBtn: "1D6 乌龙",
-      logSkill: "桥洞突发乌龙",
-      logWho: "DEPT-00 俞sir",
-      table: [
-        { roll: 1, title: "1｜58 秒玄学语音", desc: "前 50 秒讲今日离卦冲克、建议往东南避一避，最后 8 秒压低声音补充：“打车票抬头开安序全称，别忘了。”", publicTag: "桥洞语音" },
-        { roll: 2, title: "2｜SY-03 衡度内审驳回打火机报销", desc: "群里弹出退单红批：「无法界定 11 个一次性打火机属合理消耗品，驳回。」狼沉默三秒把烟揣回兜。", publicTag: "报销驳回" },
-        { roll: 3, title: "3｜物业拷问 AXCS 马甲", desc: "现场物业或保安盯住工牌追问：「你们安序托管到底是哪个街道外包的？执照呢？」需立刻过一次社交圆场稳住马甲。", publicTag: "马甲盘查" },
-        { roll: 4, title: "4｜狼打火机失踪", desc: "狼摸遍卫衣口袋发现打火机不翼而飞；青椒吹着口哨移开视线：“不儿，这次真不是我顺的。”", publicTag: "火机蒸发" },
-        { roll: 5, title: "5｜航航主队推送憋笑危机", desc: "庄重场合手机锁屏突然弹出主队绝杀比分 / 实况抽卡推送，立刻触发手册第 27 条憋笑检定（情绪稳定）。", publicTag: "第27条预警" },
-        { roll: 6, title: "6｜澳洲鱼哥跨时差吐槽", desc: "工作小群被澳洲鱼哥顶起，慢半拍发来四字吐槽配黄豆表情包；俞sir 顺势点名：“怎么，延迟三秒笑得特别响？”", publicTag: "跨半球背锅" }
-      ]
-    }
-  },
-
-  scenes: {
-    prevBtn: "上一幕",
-    nextBtn: "下一幕",
-    readAloudLabel: "朗读稿（可直接念或复制发群）",
-    copyReadAloudBtn: "复制朗读稿",
-    copiedReadAloudBtn: "已复制朗读稿",
-    kpNotesLabel: "KP 实战备忘",
-    npcChecksLabel: "检定与 NPC 提示",
-    clausesLabel: "关联手册条款",
-    clauseJumpHint: "点击查阅《员工手册》对应条款"
-  },
-
-  npcSection: {
-    heading: "本模组 NPC 速查",
-    attitudeLabel: "态度",
-    counterLabel: "应对"
-  },
-
-  handouts: {
-    heading: "线索卡投放（一键复制纯文本发群）",
-    copyBtn: "复制发群",
-    copiedBtn: "已复制",
-    copyFailBtn: "请手动复制",
-    markDeliveredBtn: "标记已发",
-    deliveredBtn: "已发放",
-    deliveredBadge: "已发",
-    pendingBadge: "未发"
-  },
-
-  endings: {
-    heading: "结局分支（随静默率自动高亮）",
-    matchedBadge: "当前匹配",
-    conditionPrefix: "条件："
-  }
 };
   </script>
   <script>
@@ -6878,6 +6633,41 @@ window.CITY_MAP_DATA = {
       descLv1: "通宵亮灯的连锁便利店，夜班店员对顺手牵羊行为高度警惕。",
       descLv3: "G-19《便利蜂夜间零元购黑名单》事发点：前 SY-01 外包张哥（CASE-01）屡次偷窃并惊动「天兵」，已被列为商圈警戒点。",
       cases: ["G-19"]
+    },
+    {
+      id: "LM-NIGHTSTALL",
+      kind: "life",
+      x: 562,
+      y: 508,
+      labelDx: 12,
+      labelDy: 4,
+      nameLv1: "东纬夜市大排档",
+      nameLv3: "东纬大排档 · G-24 控酒点",
+      address: "汐川市 静港区 东纬旧街南口 418 号 露天宵夜棚",
+      clearance: 1,
+      charId: "GUEST-01",
+      descLv1: "下班撸串喝冰啤的常去露天宵夜摊，离 4F 办公室和东纬街角清吧都很近；约上共友大倪（GUEST-01）聚餐时需严格控酒。",
+      descLv3: "G-24《诺丁汉烟路与大排档掏机未遂事件》事发地：大倪酒后在此试图向青椒与航航亮出特长实拍图。此后涉酒局自动列入一级工伤预警点；D-07 中亦为大倪深夜移交相册线索的接头摊位。",
+      cases: ["G-24", "D-07"]
+    },
+    {
+      id: "LM-REDLIGHT",
+      kind: "life",
+      kindLv3: "intel",
+      hideLinksLv1: true,
+      x: 422,
+      y: 558,
+      labelDx: 12,
+      labelDy: 4,
+      nameLv1: "西口老商业步行街",
+      nameLv3: "暗门风俗街 · 大倪线人点",
+      addressLv1: "汐川市 静港/临港交界 东纬西口老商业街（沿街夜市与民生商铺）",
+      address: "汐川市 静港/临港交界 东纬西口老商业街北巷（22:00 后暗门活跃）",
+      clearance: 2,
+      charId: "GUEST-01",
+      descLv1: "临港与静港交界处的老牌晚间商业步行街，烧烤、棋牌室、足浴与小百货林立，入夜后灯箱霓虹密集，属常规民生商业带。",
+      descLv3: "明面上是普通商业步行街，后半夜实为静港/临港交界的暗门风俗街与地下会所聚集带。外围共友大倪（GUEST-01）系全街 VIP 熟客，亦是 D-07《凌晨三点的回流红利群》凌晨 03:14 监控花屏与玻璃反光显影事发地。",
+      cases: ["D-07"]
     }
   ],
 
@@ -6939,7 +6729,7 @@ window.CITY_MAP_DATA = {
       name: "临港旧货黑市灰区",
       code: "EXT-ZONE // A",
       descLv1: "临港旧货集散与民间拆解场，流动商贩密集。",
-      descLv3: "外部势力预留位 A：外缘废弃样衣直播间系 R-07《五分钟体面清算》归档地；同时亦是前 SY-01 除名游民「张哥（CASE-01）」流窜灰区。"
+      descLv3: "外部势力预留位 A：外缘废弃样衣直播间系 R-07《五分钟体面清算》归档地；亦是前 SY-01 除名游民「张哥（CASE-01）」流窜区，以及 D-07《凌晨三点的回流红利群》水货暗线（关联共友大倪 GUEST-01）交汇带。"
     },
     {
       id: "GZ-TECH",
@@ -6970,318 +6760,6 @@ window.CITY_MAP_DATA = {
       code: "EXT-ZONE // D",
       descLv1: "东纬旧街 404 号商住混用旧楼的其余楼层（1–3F、5–6F），对外自由招租。",
       descLv3: "外部势力预留位 D：由于四司不再独栋绑定，安序旧厦楼上楼下随时可搬进陌生神人邻居、第三方中立据点或暗中观察者。"
-    }
-  ]
-};
-  </script>
-  <script>
-/*
- * modules/G-01.js
- * 首部完整可开车 TRPG 模组：《体面遗产与空鞋盒》（精修版）
- * 纯 ES5，挂载至 window.MODULES["G-01"]。
- */
-window.MODULES = window.MODULES || {};
-window.MODULES["G-01"] = {
-  id: "G-01",
-  mode: "trpg",
-  title: "体面遗产与空鞋盒",
-  tierShown: "G",
-  tierActual: "G",
-  metricTier: "v1",
-  duration: "约 2–3 小时（4 PL · 入门首单）",
-  initialCounters: {
-    silence: 100,
-    caidao: 0
-  },
-  coverBriefing: "对外马甲：AXCS 安序托管「遗留资产与旧档收尾科」。统一口径：受城西康居物业与长辈生前委托，协助清点独居老人私房杂物与水电旧账，不出警、不上热搜，事毕开正规托管回执。",
-  kpTruth: "纯现实 G 级（零超自然）。康居小区 3 栋 602 独居老人过世未留公证遗嘱，亲属甲、乙嘴上喊着「给老人留最后一点体面」，实际都盯着床底传闻装有金条与存折的旧鞋盒互咬。鞋盒里没有巨款，只有按年份码齐的退回汇款单、一双尺码不对的新布鞋，以及不愿连累孩子住院的便利贴。暗钩：门外电表盒夹层有张已用黑笔划了结清勾的陈年旧欠条；深夜回 4F 办公室时，靠门第五张鱼哥澳洲留守桌（SY04-00）里侧那只旧帆布包下停在半年前的日期单，会轻轻提示这个部门并不寻常。",
-
-  scenes: [
-    {
-      id: "S1",
-      label: "S1",
-      title: "4F 消防门领单",
-      readAloud: "老写字楼四楼尽头，那扇常闭消防门一关上，廉价橘子空气清新剂就压不住门缝里的纸烟味了。\n\n墙上并排挂着两块白板。左边「待审批报销单明细」，红笔划掉两行：心理安抚费、批量一次性打火机。右边「本月未发生越界接触天数：14」。\n\n桌上手机震了一下，弹出俞sir 一条 18 秒语音——前十秒还在叨叨今天乾位偏燥、出门宜穿深色，后八秒才压低嗓子派活：城西康居小区三栋六楼，独居老太太走了，没留遗嘱，两家亲戚正准备撕破脸。你们四个过去把床底那只鞋盒和旧账平了，别闹到居委和派出所。\n\n语音最后例行补了一句：「打车票停车票抬头开安序全称。打火机别报，报了衡度三部照退。」\n\n临出门，物业刚发来玄关储物柜的备用钥匙。青椒顺手接过去喊了声「当个事儿办」，反手塞进了工装裤最深的兜里。",
-      kpNotes: "• 破冰节拍：让 4 名 PL 各用一两句话立人设（狼抽完烟核对城西停车费、菜刀掏清单并往航航手里塞一次性口罩、航航拉群算打车差价）。\n• 埋雷开关：青椒一接钥匙，KP 立刻点上方「青椒丢物 03:00」计时，留到 S2 六楼门口引爆。\n• 留守桌伏笔：若有人多看靠门第五张桌，先提表层「贴着鱼哥的澳洲时差表、摆着袋鼠玩偶和未拆跨国包裹」，再轻飘飘补一句「里侧却压着一只谁也没见过鱼哥背过的旧帆布包和翻卷边的手册」。",
-      npcChecks: [
-        "DEPT-00 俞sir：不露面；追问预算或算卦真假一律回「天机不可泄，先把静默率保住」。",
-        "热身检定（可选）：狼 / 菜刀过「破局直觉」，提前看出工单备注里两家亲属已经在楼道吵过两轮。"
-      ],
-      clauses: ["第 27 条"]
-    },
-    {
-      id: "S2",
-      label: "S2",
-      title: "无电梯六楼对峙",
-      readAloud: "出租车停在康居小区斑驳的铁门外。三号楼没有电梯，声控灯灰蒙蒙的，楼道里一股陈年潮气。\n\n青椒和航航三步并两步冲上四楼，回头举起手机刚想拍张打卡照。三楼半扶着栏杆的菜刀推了推眼镜，喘着气抬手就是一句低气压：「别 tm 拍了，这破地方有啥好拍的。」\n\n还没摸到 602 防盗门，屋里已经炸开压着嗓子、却满是火药味的对骂——\n「妈生前最讲体面，你别叫整栋楼看笑话！」\n「体面能当饭吃？那你先把床底那只盒子的密码交出来！」\n\n守在拐角的物业王主管脸色发绿，看见你们胸牌立刻迎上来：「安序托管的？快着点，二楼老太太刚才已经摸手机要打 110 了。」",
-      kpNotes: "• 气压触发：爬完无电梯六楼，直接给「菜刀气压 +1」；航航要是举手机拍照或没憋住笑，再 +1。\n• 阻力 A（青椒三分钟魔咒）：到了 602 要开储物柜时，青椒摸遍十二个兜发现钥匙没了！点「1D6 暗骰」：1–3 滑跪认罪后在随身袋夹层信封翻出；4–5 莫名滑进航航背包外袋；6 奇迹还在自己外兜。\n• 阻力 B（稳住马甲与劝架）：先稳住王主管，防止邻居报警（失败扣社会静默率 -15）；若菜刀独自冲进去跟亲属讲大道理，亲属直接炸毛，静默率 -15 且菜刀气压 +1。",
-      npcChecks: [
-        "CIV-01 王主管：过「社交圆场」（递烟 / 亮 AXCS 工单享 +10 优势；失败则业主群开始传照片，静默率 -15）。",
-        "亲属甲 / 乙：青椒「社交圆场」和稀泥、航航站门口镇场可压低音量；若菜刀气压满 3 档，可用「规则拆条 +15」甩出《共同见证清点表》，把双方直接按在纸面流程里。"
-      ],
-      clauses: ["第 27 条"]
-    },
-    {
-      id: "S3",
-      label: "S3",
-      title: "开鞋盒与电表盒平账",
-      readAloud: "屋里窗帘拉得严实。铁皮床底下拖出一只边角磨毛的蓝白旧运动鞋盒，外面用褪色红毛线缠了两圈。\n\n吵得脸红脖子粗的两家亲戚一下全闭了嘴，四道视线死死钉在盒盖上。菜刀按流程戴上白手套，青椒靠在门边盯着门锁。\n\n盒盖掀开。\n\n没有金条反光，也没有大额存折。里头整整齐齐码着一沓按年份注了日期的退回汇款单、一双尺码偏大还没拆吊牌的新布鞋，盒底压着半张字迹发抖的黄色便利贴。\n\n站在门口一直啃大白兔奶糖的小外孙没忍住，脆生生问了一句：「太婆鞋盒里怎么只有纸啊？」\n\n刚才嗓门最大的亲属甲突然卡了壳，嘴唇动了两下，没发出声。",
-      kpNotes: "• 立刻投放线索卡 H-G01-A（床底旧鞋盒清单）。\n• 底层重力回咬（第 27 条）：前面楼道里拿“遗产金条”开的玩笑此刻反扎回来。航航若在尴尬寂静里触发面部肌肉抽动，需戴口罩过「情绪稳定」（失败闷哼破功，静默率 -10）。\n• 暗格线索（H-G01-B）：准备收尾抄水电表时，狼或过「破局直觉」的 PL 会在门外电表盒背面摸到一张折起来的陈年旧欠条，签收栏已被黑水笔轻轻划过结清勾。\n• 撤离条件：双方在《共同清点确认单》签字且未惊动派出所即可体面收尾。",
-      npcChecks: [
-        "亲属甲 / 乙：严禁当面讽刺“生前不寄钱现在抢鞋盒”（违反第 27 条扣静默率）；体面递上签收联可回升社会静默率 +5（上限 100）。",
-        "门外电表盒：过「破局直觉」拿到 H-G01-B；狼可顺嘴问一句「刚才屋里那面穿衣镜，大伙怎么都绕着走」，作为轻悬念收口。"
-      ],
-      clauses: ["第 27 条"]
-    },
-    {
-      id: "S4",
-      label: "S4",
-      title: "清吧回血与旧日期单",
-      readAloud: "下楼时天已经擦黑，王主管长出一口气把你们送到铁门外。刚上车不到五分钟，工作群就为晚饭去哪吵成一团——航航提议去夜店，被狼和菜刀联手枪毙；去网吧又得因抽烟分房。最后全员退让到街角唯一百分百兼容的安全屋：一家不吵的小清吧。\n\n狼沾了两口低度酒就开始往沙发里滑，嘴里含糊念着「这剧情放网文里我都得骂作者注水」。菜刀千杯不倒，面不改色地把狼面前的酒杯换成苏打水，转身给航航发了条微信：\n「下午拍的照片发我一份」\n\n深夜回 4F 办公室贴完打车票，屋里只剩走廊应急灯透进来的一点绿光。靠门那张鱼哥澳洲留守桌里侧，袋鼠玩偶旁那只洗发白的旧帆布包安静压着一张废弃报销单——日期栏被黑笔划掉过，最上头没划干净的一行，清清楚楚写着半年前的月份。",
-      kpNotes: "• 清吧环节点击上方「休整清零」把菜刀气压归 0，演完日常回血。\n• 可投放 H-G01-D（鱼哥留守桌暗层废单残角）作为整套企划的长线轻钩子。\n• 若想顺势铺垫下一单，可让 4F 座机在关灯前极轻地响一声又停（未超三声，呼应第 14 条），随后按当前社会静默率对照结局结算。",
-      npcChecks: [
-        "清吧回血：青椒在路灯下摸烟又没摸着火机，狼顺手把备用火机抛过去没收回来。",
-        "结案评级：无需额外检定，直接切至「简报 / NPC / 结局」核对当前社会静默率对应的结局分支。"
-      ],
-      clauses: ["第 14 条", "第 27 条"]
-    }
-  ],
-
-  npcs: [
-    {
-      id: "DEPT-00",
-      name: "俞sir（俞科长 / 桥洞大仙）",
-      role: "SY-04 顶头上司 · 语音派单",
-      attitude: "白天捧保温杯讲社会静默率，晚上蹲城西立交三号桥洞摆摊；绝不亲自爬六楼。",
-      counterTip: "汇报先说「发票抬头开全称」再说结果；别当场拆穿他算卦其实是冷读推理。"
-    },
-    {
-      id: "CIV-01",
-      name: "王主管（王建国）",
-      role: "康居小区物业主管 · 普通人",
-      attitude: "怕事、图省心，只怕二楼大妈打 110 或把现场照片发进业主群。",
-      counterTip: "递两根烟 + 出示 AXCS 托管工单即可稳住；严禁露出任何异常术语。"
-    },
-    {
-      id: "NPC-G01-A",
-      name: "亲属甲 / 亲属乙",
-      role: "逝者远亲 · 假体面争产双方",
-      attitude: "互相提防对方偷藏存折金条，又极怕左邻右舍议论自己寒酸不孝。",
-      counterTip: "别讲大道理，拿《共同见证清点表》走纸面流程；开盒后按第 27 条保持沉默体面。"
-    }
-  ],
-
-  handouts: [
-    {
-      id: "H-G01-A",
-      title: "床底旧鞋盒清单（原件）",
-      targetScene: "S3",
-      clearance: 1,
-      body: "盒内无金条与存折，仅含：\n1. 按年份码齐的退回汇款单 14 张（部分未寄出，部分被拒收）\n2. 一双 42 码未拆吊牌的男式新布鞋（老伴旧尺码）\n3. 盒底半张黄色便利贴，字迹发抖：「别跟孩子提住院的事，显得麻烦，账我都自己记着了」"
-    },
-    {
-      id: "H-G01-B",
-      title: "电表盒夹层旧欠条",
-      targetScene: "S3",
-      clearance: 2,
-      body: "折在六楼门外电表盒背面的旧欠条与水电滞纳单，欠款人姓氏已经晕开，签收栏却被人用黑水笔轻轻划了一道新近的结清勾。"
-    },
-    {
-      id: "H-G01-C",
-      title: "俞sir 派单语音转写",
-      targetScene: "S1",
-      clearance: 1,
-      body: "「康居小区三栋六楼，独居老太太走了，没立正式遗嘱。你们四个过去把屋里私房物件和旧账体面平了，别闹到居委和派出所门口。打车票停车票抬头开安序全称，打火机别报，报了衡度三部也不批。」"
-    },
-    {
-      id: "H-G01-D",
-      title: "4F 留守桌里侧废单残角",
-      targetScene: "S4",
-      clearance: 2,
-      body: "压在旧帆布包底下的废弃贴票联，事由栏空白，唯独右下角手写日期顺滑地写成了半年前的同一个月份，又被黑笔重重划掉。"
-    }
-  ],
-
-  endings: [
-    {
-      id: "END-G01-A",
-      title: "结局 A｜体面结案（静默率 61–100）",
-      minSilence: 61,
-      maxSilence: 100,
-      condition: "社会静默率 >= 61 且完成鞋盒清点签收",
-      summary: "两家亲戚看完便利贴后安静签了清点单，谁也没再提金条。王主管夸安序托管办事利索，俞sir 在群里回了句「今日宜结案，停车票放我桌上」，顺手照例卡掉了打火机报销。四人在街角清吧凑齐一桌。"
-    },
-    {
-      id: "END-G01-B",
-      title: "结局 B｜社死返工（静默率 1–60）",
-      minSilence: 1,
-      maxSilence: 60,
-      condition: "社会静默率 1–60（楼道围观、业主群传图或第 27 条破功）",
-      summary: "没闹到派出所，但二楼阿姨已经把你们搬鞋盒的背影发进了业主群。菜刀连夜补了三页《现场失仪与舆情说明》，俞sir 罚全组下周轮流去城西立交三号桥洞帮忙看两小时摊。"
-    },
-    {
-      id: "END-G01-C",
-      title: "结局 C｜静默崩盘（静默率 0）",
-      minSilence: 0,
-      maxSilence: 0,
-      condition: "社会静默率归 0（当场报警、肢体冲突或马甲穿帮上热搜）",
-      summary: "居委会连同片区民警一起上了六楼，高新 SY-02 灰镜舆情组紧急出面发致歉通告擦屁股。滨江 SY-03 衡度内审当月停发外勤补贴，办公室氛围比撞了鬼还烧心。"
-    }
-  ]
-};
-  </script>
-  <script>
-/*
- * modules/R-01.js
- * 完整可开车规则怪谈模组：《十八层没有电梯的客诉信》（精修完整版）
- * 纯 ES5，挂载至 window.MODULES["R-01"]。
- */
-window.MODULES = window.MODULES || {};
-window.MODULES["R-01"] = {
-  id: "R-01",
-  mode: "trpg",
-  title: "十八层没有电梯的客诉信",
-  tierShown: "G-18",
-  tierActual: "R",
-  metricTier: "v3",
-  duration: "约 3–4 小时（4 PL · 规则怪谈主局）",
-  initialCounters: {
-    silence: 100,
-    caidao: 1
-  },
-  coverBriefing: "对外马甲：AXCS 安序托管「老楼加装电梯业主意见回访组」（对接 CIV-01 王主管与社区网格）。对物业与住户口径：核查一份落款「康居旧楼 1802 室」的加装电梯联名投诉信。",
-  kpTruth: "R 级越界规则域。康居旧楼实际只有六层，但独居六楼的高龄住户多年递交的加装电梯申请屡被压下，走不动台阶的焦灼与「没人肯爬上来收表」的执念，把楼梯间烂成了空间错位规则：晚上九点后走进楼梯间，每爬两层墙面楼牌号便自动翻倍（2F -> 4F -> 8F -> 16F -> 18F）。本局不靠打怪破局，必须靠菜刀把楼道公告当成甲方合同逐条拆穿 3 处格式硬伤（或借青椒错位吞噬消解苛刻条款），并在零点前递交盖章回执核销离开。",
-
-  scenes: [
-    {
-      id: "S1",
-      label: "S1",
-      title: "桥洞急单与渗墨投诉信",
-      readAloud: "晚上九点刚过，城西立交三号桥洞底下刮着穿堂风。暖黄露营灯旁，俞sir 穿着旧外套坐在折叠马扎上，把一封边角渗着黑墨的信推过塑料小桌。\n\n寄件地址清清楚楚写着：「康居小区 3 栋 1802 室」。\n可你们上周才爬过那栋楼——全小区最高就六层，连电梯井都没有。\n\n「工单标的是 G-18，」俞sir 手里慢悠悠晃着三枚包浆铜钱，抬头补了一句，「今天方位冲克，我就不跟你们跑了。进了楼梯间少叹气、别数台阶，尤其别顺嘴乱立誓。菜刀，包里揣一份最新《既有住宅加装电梯施工合规条例》。」\n\n说完他把灯往旁边一偏，顺手收了桌上的二维码立牌：「对了，打车票留好抬头开全称。零点前把回执签完带回来。」",
-      kpNotes: "• 切换里层阈值：提醒全员本单进入 R 级异常域，检定统一切至档案 v3。\n• 发放线索卡 H-R01-B（1802 室联名投诉信原件）：细看会发现十二个业主签名其实出自同一人之手。\n• 第 43 条陷阱：出发前若青椒和菜刀互损「谁先爬不动谁留下来收表」，KP 记下一次口头契约预警；若青椒顺走投诉信原件，立刻开启「03:00 丢物计时」。\n• 菜刀初始气压为 1（听说又要回康居旧楼爬楼梯，脸已经开始发沉）。",
-      npcChecks: [
-        "DEPT-00 俞sir：交付投诉信与 AXCS 空白回执单；航航若趁机再问能不能学算命，一律回「年纪太大，没机会了」。",
-        "CIV-01 王主管（小区门口简短对接）：只当 1802 是打印错字，催你们赶紧上楼签个回访记录好交差；严禁向其透露任何异常。"
-      ],
-      clauses: ["第 43 条"]
-    },
-    {
-      id: "S2",
-      label: "S2",
-      title: "楼牌翻倍与公告栏拆条",
-      readAloud: "跨过一楼铁门往里走，外头的车流声像是突然被隔板捂住了。\n\n二楼拐角蓝漆标牌写着「2F」。再往上迈两段台阶，转过平台，墙皮上的数字变成了刺眼的「4F」。紧接着是「8F」——「16F」。\n\n楼道声控灯发着灰白的冷光，头顶时不时传来极轻的电流滋滋声。十六层缓步台的公告栏上，新贴了一张边角渗墨的打印纸，标题叫《业主意见回访须知》。\n\n纸上白纸黑字写着三条禁令：不许抬头看声控灯、不许抱怨累、不许拒绝签名。菜刀扶着墙喘了两口气，慢慢推了一下细框眼镜——整条楼道的气压肉眼可见地开始往三档飙。",
-      kpNotes: "• 发放线索卡 H-R01-A（楼道公告栏《回访须知》渗墨版）。\n• 空间机制：未破局前，每继续向上爬一层都会触发一次体力消耗（菜刀气压 +1，狼体力吃紧）；若任何 PL 说出「累死了 / 这破楼没救了」，触发门后闷响并扣「社会静默率 -10」。\n• 菜刀高光破局点（必须让玩家从 H-R01-A 与 H-R01-B 里自己抓漏洞）：\n  1) 公告落款日期是根本不存在的「2026 年 2 月 30 日」；\n  2) 抬头写着「本栋 1–18 层全体业主」，与康居 3 栋实际 6 层备案冲突且落款公章仅为无民事主体资格的「筹备组」；\n  3) 联名投诉信十二个签名笔迹完全相同（不符合《加装电梯条例》双三分之二真实业主签字要件）。\n• 当菜刀气压推到 3 档吃满「规则拆条 +15」逐条反驳，空间压迫瞬间松动，通往 18F 的最后半段台阶显露！",
-      npcChecks: [
-        "全员检定：过「规则抗性 (v3)」克制数台阶与抬头看灯的冲动（失败则头晕失向，扣静默率 -10）。",
-        "菜刀核心检定：气压满 3 档触发「规则拆条 +15」，结合 H-R01-A 漏洞过「规则抗性 / 破局直觉 (v3)」，把死规则强行降级成“格式瑕疵行政件”。",
-        "青椒变体破局：若在此处触发「青椒 1D6 暗骰」掷出 4–5，可将《回访须知》或多余惩罚条款顺进工装裤夹缝吞噬，免除全队一次强制署名惩罚。"
-      ],
-      clauses: ["第 27 条", "第 43 条"]
-    },
-    {
-      id: "S3",
-      label: "S3",
-      title: "18F 虚门与三声座机铃",
-      readAloud: "菜刀把最后一条格式漏洞念完，楼梯尽头原本封死的灰墙像水波一样晃了一下，多出一扇漆面斑驳的防盗门。\n\n门上没有门牌号，猫眼黑漆漆的。门缝底下没有鬼影，只整整齐齐塞出来一沓折平又摊皱的《加装电梯意见征集表》，最上面压着半张发黄的信纸。\n\n就在你们弯腰准备接表的那一秒，门里头极深的地方，一台老式座机突然响了起来。\n\n「铃——」第一声。\n「铃——」第二声。\n\n狼抬手按住门框，没回头，只是低声数着：「二。」",
-      kpNotes: "• 手册第 14 条实战：铃声会稳稳响满三声、停顿半拍，再试图响起第四声！全员必须忍住推门接听的冲动（任何试图开门接第四声者，立刻触发情绪/规则检定并重挫静默率）。\n• 发放线索卡 H-R01-C（18F 门缝里的匿名回信）：真相并非恶鬼索命，只是高龄独居老人腿脚不便、怕连张意见表都没人肯爬上六楼收走。\n• 收尾动作（呼应第 27 条）：严禁隔着门嘲讽“这破楼本来就不批电梯”；只需按 AXCS 正规托管口径在门外朗声说一句「康居 3 栋加装电梯意见表已收悉登记，现留存回执联」，将盖好章的回执从门缝推进去，座机铃声即在第三声余音里彻底掐断。",
-      npcChecks: [
-        "抗干扰检定：铃声逼近第四声时，过「脱敏度 (v3)」或「情绪稳定 (v3)」稳住不推门；航航若此时紧张憋笑抽动，需戴口罩检定。",
-        "交接动作：狼或青椒把盖好 AXCS 业务章的回执单推入门缝（无需检定，讲究一个体面收尾）。"
-      ],
-      clauses: ["第 14 条", "第 27 条", "第 39 条"]
-    },
-    {
-      id: "S4",
-      label: "S4",
-      title: "零点退回 6F 与夜宵收尾",
-      readAloud: "回执顺着门缝滑进去，楼道声控灯「啪」地全暗了一瞬。\n\n再亮起时，电流滋滋声消失了。墙皮上的蓝漆数字悄无声息退回了「6F」，空气里又飘回老小区熟悉的油烟味和潮气。\n\n走到单元铁门外，手机刚好跳到十一点五十五分。王主管坐在保安亭里打着哈欠冲你们招手：「这么快就下来了？我就说肯定是打印错了嘛，哪来的十八层。」\n\n身后菜刀扶着膝盖喘完最后一口气，抬头冷冷看了一眼 6 楼黑漆漆的窗户，憋出一句：「明天让物业把六楼声控灯换了，暗得烧心。」",
-      kpNotes: "• 点击上方「休整清零」恢复菜刀气压表。\n• 可投放 H-R01-D（次日回执副联铅笔小字）作为柔和余韵。\n• 按当前「社会静默率」及过程中是否发生破功/触发第 43 条契约，对照结局区宣读收尾。",
-      npcChecks: [
-        "CIV-01 王主管：交接巡检签收单；若队伍狼狈过头，过一次「社交圆场」拿“顶楼漏水信号不好”糊弄过去。"
-      ],
-      clauses: ["第 27 条"]
-    }
-  ],
-
-  npcs: [
-    {
-      id: "CIV-01",
-      name: "王主管（王建国）",
-      role: "康居物业主管 · 不知情普通人",
-      attitude: "以为 1802 室是恶作剧或印刷错行，只盼着安序托管签完字赶紧结案。",
-      counterTip: "绝不提楼层翻倍，一律用「顶楼查表、顺手帮老人收了意见单」打发。"
-    },
-    {
-      id: "NPC-R01-A",
-      name: "「18F」楼梯间执念规则",
-      role: "R 级未核销规则集合",
-      attitude: "不主动害人，但死抠《回访须知》文字条款；极度偏执于「被认真对待」与「流程合规」。",
-      counterTip: "严禁暴力破门或口嗨骂街；用菜刀满气压 +15 拆穿 3 处格式硬伤，再递正规回执单即可体面核销。"
-    },
-    {
-      id: "DEPT-00",
-      name: "俞sir（桥洞大仙）",
-      role: "派单人与场外兜底",
-      attitude: "算到楼里方位相克坚决不下场，但提前提醒菜刀带《物业条例》已经给足了提示。",
-      counterTip: "若静默率归零彻底困死，凌晨两点半他会拎着露营灯和铜钱来捞人（代价是白板天数清零）。"
-    }
-  ],
-
-  handouts: [
-    {
-      id: "H-R01-A",
-      title: "楼道公告栏《回访须知》（渗墨版）",
-      targetScene: "S2",
-      clearance: 3,
-      body: "【康居旧楼 1–18 层加装电梯意见回访须知】\n一、若墙面楼牌号超过 6，严禁抬头直视声控灯。\n二、收到意见表时，严禁说出「累了」「这破楼没救了」等敷衍言辞。\n三、离开楼梯间前，回访人员须指出本公告至少一处格式错误并出具正规回执；未完成者自动转入永久待回访名单。\n\n落款：康居旧楼业委会筹备组（印）\n日期：2026 年 2 月 30 日"
-    },
-    {
-      id: "H-R01-B",
-      title: "寄自 1802 室的联名投诉信（原件）",
-      targetScene: "S1",
-      clearance: 3,
-      body: "收件人：街道加装电梯办 / 安序托管回访组\n事由：本栋十八层至今未装电梯，高龄住户每日上下楼膝盖剧痛，多次反映无人上门收表。\n\n【联名签字栏】共 12 户签字——\n（细看可见：虽然用了黑、蓝、红三种圆珠笔，但起笔顿挫与“楼”字少一横的笔癖完全一致，全是同一位老人亲手写下的。）"
-    },
-    {
-      id: "H-R01-C",
-      title: "18F 门缝里的匿名回信",
-      targetScene: "S3",
-      clearance: 3,
-      body: "压在意见表最上方的半张泛黄信纸，字迹比投诉信轻了许多：\n「谢了。其实我知道六层老楼批不下来电梯。我就是怕腿彻底走不动以后，连张意见表都没人肯爬上来收。」"
-    },
-    {
-      id: "H-R01-D",
-      title: "4F 值班台回执副联（次日铅笔字）",
-      targetScene: "S4",
-      clearance: 3,
-      body: "次日早晨整理工单夹时，昨晚盖章递出的《意见已收悉回执》副联空白处，多出一行极淡的铅笔小字：\n「六楼拐角声控灯接触不良，记得叫王主管换个新的。你们那个戴眼镜的小伙子，讲话虽然凶，但条例背得真熟。」"
-    }
-  ],
-
-  endings: [
-    {
-      id: "END-R01-A",
-      title: "结局 A｜法理核销（静默率 61–100）",
-      minSilence: 61,
-      maxSilence: 100,
-      condition: "拆穿公告格式漏洞、忍住未接第四声电话并送达回执，静默率 >= 61",
-      summary: "菜刀把十八层规则硬生生怼成了行政程序瑕疵，楼牌在零点前乖乖退回 6F。王主管满意签收，俞sir 破例在回执上盖了「已核销」，还难得放行了一顿街角清吧夜宵。"
-    },
-    {
-      id: "END-R01-B",
-      title: "结局 B｜爆笑卡壳变体（静默率 1–60）",
-      minSilence: 1,
-      maxSilence: 60,
-      condition: "静默率 1–60（触发航航憋笑破功、青椒吞掉投诉信或惊动住户）",
-      summary: "虽然勉强卡着零点撤回一楼，但航航在八楼没憋住的那声闷笑震亮了整栋楼的声控灯，次日小区盛传半夜有野猫学人笑。菜刀罚全组背《加装电梯条例》第三章。"
-    },
-    {
-      id: "END-R01-C",
-      title: "结局 C｜永久待回访名单（静默率 0）",
-      minSilence: 0,
-      maxSilence: 0,
-      condition: "社会静默率归 0 或触发第 43 条致命口头契约 / 接起第四声电话",
-      summary: "楼牌彻底锁死在 18F 下不去，直到凌晨两点半，俞sir 带着三枚铜钱和临港 SY-01 磐固老哥亲自上来捞人。次日 4F 白板上的「本月未发生越界接触天数」悄无声息归零。"
     }
   ]
 };
@@ -7813,8 +7291,6 @@ window.SY04 = window.SY04 || {};
   var LD = L.dept || {};
   var HB = W.handbook || {};
   var PRESETS = W.outingPresets || {};
-  var KP = window.KP_RULES_DATA || {};
-  var KP_SK = KP.storageKeys || {};
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   var root = document.documentElement;
@@ -7840,7 +7316,7 @@ window.SY04 = window.SY04 || {};
   var KEY_MODE = 'sy04.appMode';
 
   function clampLv(n) { return n >= 3 ? 3 : (n === 2 ? 2 : 1); }
-  function clampMode(m) { return (m === 'map' || m === 'trpg' || m === 'larp') ? m : 'archive'; }
+  function clampMode(m) { return (m === 'map' || m === 'larp') ? m : 'archive'; }
   function $(id) { return document.getElementById(id); }
   function txt(v) { return v == null ? '' : String(v); }
   function asList(v) {
@@ -7914,37 +7390,14 @@ window.SY04 = window.SY04 || {};
     query: '',
     filter: 'all',
     dim: 'all',
-    venue: null,
+    relOpen: false,
+    rosterCollapsed: false,
+    openRosterGroups: { formal: true },
     caidao: null,
     tlFilter: 'all',
     openTiers: {},
     openCases: {},
-    trpgCharId: (function () { for (var i = 0; i < CHARS.length; i++) if (CHARS[i].playable === true) return CHARS[i].id; return null; })(),
-    trpgTarget: 60,
-    trpgSkill: '',
-    trpgLogs: [],
-    banterTag: 'all',
-    kpOpen: store.get(KP_SK.kpOpen || 'sy04.kpOpen') === '1',
-    kpModuleId: store.get(KP_SK.moduleId || 'sy04.kpModuleId') || 'G-01',
-    kpTab: 'scene',
-    kpPlTab: 'plCard',
-    kpSceneIdx: 0,
-    kpSilence: 100,
-    kpCaidao: 0,
-    kpTimerSec: (KP.counters && KP.counters.qingjiao && KP.counters.qingjiao.durationSec) || 180,
-    kpTimerRunning: false,
-    kpTimerExpired: false,
-    kpToast: null,
-    kpDelivered: (function () {
-      try {
-        var raw = store.get(KP_SK.delivered || 'sy04.kpDelivered');
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) { return {}; }
-    })(),
-    kpCopiedId: '',
-    kpCopyStatus: '',
     kpHighlightClause: '',
-    _kpInitialized: false,
     larpMode: false
   };
   var timers = { hint: 0, bulk: 0, ghost: 0, lost: 0, glitch: 0, glitchOff: 0, redact: [], tlRedact: [] };
@@ -7975,7 +7428,7 @@ window.SY04 = window.SY04 || {};
   }
 
   /* ======================================================================
-     模式切换（档案总览 / 跑团台 / 剧本杀）
+     模式切换（档案总览 / 汐川地图 / 剧本杀）
      ====================================================================== */
   function syncModeView() {
     var mode = clampMode(state.appMode);
@@ -7985,13 +7438,10 @@ window.SY04 = window.SY04 || {};
     if (app) {
       app.setAttribute('data-mode', mode);
       app.classList.toggle('is-larp-active', mode === 'larp');
-      app.classList.toggle('is-trpg-active', mode === 'trpg');
     }
     var cm = $('cityMap');
-    var kp = $('kpConsole');
     var larp = $('larpStage');
     if (cm) cm.hidden = (mode !== 'map');
-    if (kp) kp.hidden = (mode !== 'trpg');
     if (larp) larp.hidden = (mode !== 'larp');
 
     var ms = $('modeSwitch');
@@ -8001,7 +7451,6 @@ window.SY04 = window.SY04 || {};
       });
     }
     if (mode === 'map' && S.renderCityMap) S.renderCityMap();
-    if (mode === 'trpg' && S.renderKpConsole) S.renderKpConsole();
     if (mode === 'larp' && S.renderLarpStage) S.renderLarpStage();
   }
 
@@ -8101,7 +7550,6 @@ window.SY04 = window.SY04 || {};
 
   function renderStaticCopy() {
     if ($('mapNavBtn')) $('mapNavBtn').textContent = txt(UC.mapNavBtn || '汐川地图');
-    if ($('kpNavBtn')) $('kpNavBtn').textContent = txt(KP.navBtnLabel || '跑团台');
     if ($('larpNavBtn')) $('larpNavBtn').textContent = '剧本杀';
     $('handbookBtn').textContent = txt(UC.handbookBtn);
     $('backGateBtn').textContent = txt(UC.backToGateBtn);
@@ -8143,6 +7591,12 @@ window.SY04 = window.SY04 || {};
     $('gateBtn').addEventListener('click', S.passGate);
     $('backGateBtn').addEventListener('click', S.showGate);
     $('handbookBtn').addEventListener('click', function () { S.openHandbook(); });
+    if ($('rosterToggleBtn')) {
+      $('rosterToggleBtn').addEventListener('click', function () {
+        state.rosterCollapsed = !state.rosterCollapsed;
+        S.renderRoster();
+      });
+    }
 
     var ms = $('modeSwitch');
     if (ms) {
@@ -8396,28 +7850,100 @@ window.SY04 = window.SY04 || {};
     return out;
   }
 
+  var ROSTER_GROUP_ORDER = ['formal', 'anchor_slot', 'external', 'other_dept', 'liaison', 'guest', 'case_linked'];
+
+  function makeRosterRow(c) {
+    var li = el('li');
+    var active = c.id === state.selectedId;
+    var b = el('button', 'roster-item' + (active ? ' is-active' : '') + (c.group !== 'formal' ? ' is-ext' : ''));
+    b.type = 'button';
+    if (active) b.setAttribute('aria-current', 'true');
+    var top = el('span', 'ri-top');
+    top.appendChild(el('span', 'ri-name', displayName(c)));
+    top.appendChild(el('span', 'ri-id', c.id));
+    b.appendChild(top);
+    var subParts = [];
+    if (c.alias && c.alias.length) subParts.push(c.name);
+    if (c.roleTag) subParts.push(c.roleTag);
+    b.appendChild(el('span', 'ri-sub', subParts.join(' · ')));
+    b.addEventListener('click', function () { selectChar(c.id, true); });
+    li.appendChild(b);
+    return li;
+  }
+
   function renderRoster() {
+    var collapsed = !!state.rosterCollapsed;
+    var rBody = $('rosterBody');
+    var rTog = $('rosterToggleBtn');
+    var rBar = $('rosterCollapsedBar');
+    var rPanel = $('rosterPanel');
+    if (rPanel) rPanel.classList.toggle('is-collapsed', collapsed);
+    if (rTog) {
+      rTog.textContent = collapsed ? '展开名册' : '收起名册';
+      rTog.setAttribute('aria-expanded', String(!collapsed));
+    }
+    if (rBody) rBody.hidden = collapsed;
+    if (rBar) {
+      rBar.hidden = !collapsed;
+      if (collapsed) {
+        var cur = byId(state.selectedId);
+        rBar.textContent = (cur ? ('当前查阅：' + displayName(cur) + '（' + cur.id + '）') : '名册已收起') + ' · 共 ' + CHARS.length + ' 份留档';
+      }
+    }
+    if (collapsed) return;
+
     var list = clear($('rosterList'));
     var items = filteredChars();
+    var q = state.query.replace(/^\s+|\s+$/g, '');
+    var useGrouped = (state.filter === 'all' && !q);
 
-    each(items, function (c) {
-      var li = el('li');
-      var active = c.id === state.selectedId;
-      var b = el('button', 'roster-item' + (active ? ' is-active' : '') + (c.group !== 'formal' ? ' is-ext' : ''));
-      b.type = 'button';
-      if (active) b.setAttribute('aria-current', 'true');
-      var top = el('span', 'ri-top');
-      top.appendChild(el('span', 'ri-name', displayName(c)));
-      top.appendChild(el('span', 'ri-id', c.id));
-      b.appendChild(top);
-      var subParts = [];
-      if (c.alias && c.alias.length) subParts.push(c.name);
-      if (c.roleTag) subParts.push(c.roleTag);
-      b.appendChild(el('span', 'ri-sub', subParts.join(' · ')));
-      b.addEventListener('click', function () { selectChar(c.id, true); });
-      li.appendChild(b);
-      list.appendChild(li);
-    });
+    if (useGrouped && items.length) {
+      if (!state.openRosterGroups) state.openRosterGroups = { formal: true };
+      var buckets = {};
+      each(items, function (c) {
+        var g = c.group || 'guest';
+        if (!buckets[g]) buckets[g] = [];
+        buckets[g].push(c);
+      });
+      var orderedGroups = ROSTER_GROUP_ORDER.slice();
+      each(keys(buckets), function (gk) {
+        if (orderedGroups.indexOf(gk) === -1) orderedGroups.push(gk);
+      });
+
+      each(orderedGroups, function (gk) {
+        var grpItems = buckets[gk];
+        if (!grpItems || !grpItems.length) return;
+        var isOpen = !!state.openRosterGroups[gk];
+        var gLi = el('li', 'roster-group' + (isOpen ? ' is-open' : ''));
+        var gLabel = US[FILTER_KEYS[gk]] || (L.groupBadges && L.groupBadges[gk]) || gk;
+        var gBtn = el('button', 'roster-group-hdr');
+        gBtn.type = 'button';
+        gBtn.setAttribute('aria-expanded', String(isOpen));
+        gBtn.appendChild(el('span', 'rg-name', gLabel));
+        var gRight = el('span', 'rg-right');
+        gRight.appendChild(el('span', 'rg-count', String(grpItems.length)));
+        gRight.appendChild(el('span', 'rg-arrow', isOpen ? '▾' : '▸'));
+        gBtn.appendChild(gRight);
+        gBtn.addEventListener('click', function () {
+          state.openRosterGroups[gk] = !state.openRosterGroups[gk];
+          renderRoster();
+        });
+        gLi.appendChild(gBtn);
+
+        if (isOpen) {
+          var subUl = el('ul', 'roster-group-body');
+          each(grpItems, function (c) {
+            subUl.appendChild(makeRosterRow(c));
+          });
+          gLi.appendChild(subUl);
+        }
+        list.appendChild(gLi);
+      });
+    } else {
+      each(items, function (c) {
+        list.appendChild(makeRosterRow(c));
+      });
+    }
 
     var gNote = $('externalNote');
     var noteMap = {
@@ -8454,21 +7980,15 @@ window.SY04 = window.SY04 || {};
   }
 
   function selectChar(id, scrollOnMobile) {
-    if (!byId(id)) return;
+    var picked = byId(id);
+    if (!picked) return;
     clearRedactTimers('redact');
     state.selectedId = id;
+    if (!state.openRosterGroups) state.openRosterGroups = { formal: true };
+    if (picked.group) state.openRosterGroups[picked.group] = true;
     renderRoster();
-    var picked = byId(id);
-    if (picked && picked.playable === true) {
-      state.trpgCharId = id;
-      state.trpgSkill = '';
-      if (picked.metrics && picked.metrics.length) {
-        state.trpgTarget = Number(picked.metrics[0][isDark() ? 'v3' : 'v1']) || 60;
-      }
-    }
     renderDossier();
     S.markRelSelection();
-    S.renderTrpgDesk();
     if (scrollOnMobile && window.innerWidth <= 900) {
       var dz = $('dossier');
       if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
@@ -8771,20 +8291,7 @@ window.SY04 = window.SY04 || {};
       var trCard = el('section', 'trpg-char-card');
       var trHead = el('div', 'trpg-char-head');
       trHead.appendChild(el('h3', 'sec-title trpg-char-title', c.playable === true ? L.trpgCardTitle : L.trpgNpcCardTitle));
-      if (c.playable === true) {
-        var rBtn = el('button', 'btn-line trpg-jump-btn', L.trpgRollShortcut);
-        rBtn.type = 'button';
-        rBtn.addEventListener('click', function () {
-          state.trpgCharId = c.id;
-          state.trpgSkill = '';
-          if (c.metrics && c.metrics.length) state.trpgTarget = Number(c.metrics[0][isDark() ? 'v3' : 'v1']) || 60;
-          if (S.setAppMode) S.setAppMode('trpg');
-          else if (S.renderKpConsole) S.renderKpConsole();
-        });
-        trHead.appendChild(rBtn);
-      } else {
-        trHead.appendChild(el('span', 'tl-badge', L.npcBadge));
-      }
+      trHead.appendChild(el('span', 'tl-badge', c.playable === true ? (L.playableBadge || '常驻核心') : L.npcBadge));
       trCard.appendChild(trHead);
 
       var tdl = el('dl', 'def-dl trpg-dl');
@@ -9164,13 +8671,28 @@ window.SY04 = window.SY04 || {};
     var dims = UCH.relationsDimensions || {};
     if (state.dim !== 'all' && !dims[state.dim]) state.dim = 'all';
 
+    var isOpen = !!state.relOpen;
     var head = el('div', 'rel-head');
     var hl = el('div');
     hl.appendChild(el('p', 'kicker', L.relationsKicker));
     hl.appendChild(el('h2', 'panel-title', UCH.relationsTitle));
-    hl.appendChild(el('p', 'panel-sub', UCH.relationsSubtitle));
+    hl.appendChild(el('p', 'panel-sub', isOpen ? UCH.relationsSubtitle : (UCH.relationsCollapsedHint || UCH.relationsSubtitle)));
     head.appendChild(hl);
+
+    var togBtn = el('button', 'btn-line rel-toggle-btn', isOpen ? (UCH.relationsCollapseBtn || '收起关系图') : (UCH.relationsExpandBtn || '展开关系图'));
+    togBtn.type = 'button';
+    togBtn.setAttribute('aria-expanded', String(isOpen));
+    togBtn.addEventListener('click', function () {
+      state.relOpen = !state.relOpen;
+      renderRelations();
+    });
+    head.appendChild(togBtn);
     sec.appendChild(head);
+
+    if (!isOpen) {
+      sec.appendChild(el('p', 'rel-collapsed-note', UCH.relationsCoreOnlyNote || UCH.relationsCollapsedHint));
+      return;
+    }
 
     var filters = el('div', 'dim-filters');
     filters.setAttribute('role', 'group');
@@ -9443,929 +8965,6 @@ window.SY04 = window.SY04 || {};
   }
 
   S.renderOrgMap = renderOrgMap;
-})(window.SY04);
-
-(function (S) {
-  'use strict';
-  var UTR = S.UTR, L = S.L;
-  var txt = S.txt, asList = S.asList, el = S.el, each = S.each, keys = S.keys;
-  var displayName = S.displayName, playableChars = S.playableChars, isDark = S.isDark;
-  var state = S.state;
-
-  function d100Judge(roll, target) {
-    var out = UTR.outcomes || {};
-    var notes = UTR.outcomeNotes || {};
-    var key = 'fail';
-    if (roll <= 5 && roll <= target) key = 'crit';
-    else if (roll >= 96 && (target < 50 || roll === 100)) key = 'fumble';
-    else if (roll <= Math.max(1, Math.floor(target / 5))) key = 'extreme';
-    else if (roll <= Math.max(1, Math.floor(target / 2))) key = 'hard';
-    else if (roll <= target) key = 'ok';
-    return { key: key, label: txt(out[key] || key), note: txt(notes[key] || '') };
-  }
-
-  function pushTrpgLog(entry) {
-    state.trpgLogs.unshift(entry);
-    if (state.trpgLogs.length > 8) state.trpgLogs.length = 8;
-  }
-
-  function renderDiceRoller(parent, forcedTier) {
-    var pls = playableChars();
-    var c = null;
-    each(pls, function (p) { if (p.id === state.trpgCharId) c = p; });
-    if (!c && pls.length) { c = pls[0]; state.trpgCharId = c.id; }
-
-    var mKey = forcedTier || (isDark() ? 'v3' : 'v1');
-    var tierBadge = mKey === 'v3' ? (UTR.tierDeepTag || '里层 v3') : (UTR.tierSurfaceTag || '表层 v1');
-
-    var roller = el('aside', 'kp-dice-box');
-
-    var topHead = el('div', 'kp-dice-head');
-    topHead.appendChild(el('span', 'trpg-meta-label', UTR.activeCharLabel || '4-PL 检定骰盘'));
-    topHead.appendChild(el('span', 'tl-badge', tierBadge));
-    roller.appendChild(topHead);
-
-    var plBar = el('div', 'kp-pl-pills');
-    plBar.setAttribute('role', 'group');
-    each(pls, function (pl) {
-      var pb = el('button', 'btn-line kp-pl-pill', displayName(pl));
-      pb.type = 'button';
-      pb.setAttribute('aria-pressed', String(c && pl.id === c.id));
-      pb.addEventListener('click', function () {
-        state.trpgCharId = pl.id;
-        state.trpgSkill = '';
-        if (pl.metrics && pl.metrics.length) state.trpgTarget = Number(pl.metrics[0][mKey]) || 60;
-        if (S.renderKpConsole) S.renderKpConsole();
-      });
-      plBar.appendChild(pb);
-    });
-    roller.appendChild(plBar);
-
-    if (c && c.metrics && c.metrics.length) {
-      var skills = el('div', 'kp-skill-pills');
-      each(c.metrics, function (m) {
-        var val = Number(m[mKey]) || 0;
-        var sb = el('button', 'chip trpg-skill-btn' + (state.trpgSkill === m.key ? ' is-active' : ''), m.key + ' ' + val);
-        sb.type = 'button';
-        sb.addEventListener('click', function () {
-          state.trpgSkill = m.key;
-          state.trpgTarget = val;
-          if (S.renderKpConsole) S.renderKpConsole();
-        });
-        skills.appendChild(sb);
-      });
-      roller.appendChild(skills);
-    }
-
-    var kpCfg = window.KP_RULES_DATA || {};
-    var cdCfg = (kpCfg.counters && kpCfg.counters.caidao) || {};
-    if (c && c.id === 'SY04-02' && state.kpCaidao >= 3) {
-      var cdBar = el('div', 'trpg-caidao-bar');
-      cdBar.appendChild(el('span', 'trpg-caidao-note', cdCfg.fullBuffText || '气压满 3 档：圆场 -20｜拆条 +15'));
-      var cdActs = el('div', 'trpg-caidao-acts');
-      var bSoc = el('button', 'btn-line kp-mini-btn is-accent', cdCfg.applySocialBtn || '圆场 -20');
-      bSoc.type = 'button';
-      bSoc.addEventListener('click', function () {
-        var base = 25;
-        each(c.metrics || [], function (m) { if (m.key === '社交圆场') base = Number(m[mKey]) || 25; });
-        state.trpgTarget = Math.max(1, base - 20);
-        state.trpgSkill = '社交圆场（气压 -20）';
-        if (S.renderKpConsole) S.renderKpConsole();
-      });
-      var bRul = el('button', 'btn-line kp-mini-btn is-brass', cdCfg.applyRuleBtn || '拆条 +15');
-      bRul.type = 'button';
-      bRul.addEventListener('click', function () {
-        var base = 82;
-        each(c.metrics || [], function (m) { if (m.key === '规则抗性') base = Number(m[mKey]) || 82; });
-        state.trpgTarget = Math.min(99, base + 15);
-        state.trpgSkill = '规则拆条（气压 +15）';
-        if (S.renderKpConsole) S.renderKpConsole();
-      });
-      cdActs.appendChild(bSoc);
-      cdActs.appendChild(bRul);
-      cdBar.appendChild(cdActs);
-      roller.appendChild(cdBar);
-    }
-
-    var tRow = el('div', 'kp-target-line');
-    var tLab = el('label', 'trpg-meta-label', '目标值 (≤成功)');
-    tLab.setAttribute('for', 'trpgTargetInput');
-    var tIn = document.createElement('input');
-    tIn.id = 'trpgTargetInput';
-    tIn.type = 'number';
-    tIn.min = '1';
-    tIn.max = '99';
-    tIn.className = 'trpg-num-input';
-    tIn.value = String(state.trpgTarget || 60);
-    tIn.addEventListener('change', function () {
-      var v = parseInt(tIn.value, 10);
-      if (isNaN(v)) v = 60;
-      if (v < 1) v = 1;
-      if (v > 99) v = 99;
-      state.trpgTarget = v;
-      state.trpgSkill = '';
-      tIn.value = String(v);
-    });
-    tRow.appendChild(tLab);
-    tRow.appendChild(tIn);
-    roller.appendChild(tRow);
-
-    var btns = el('div', 'kp-dice-btns');
-    function makeRollBtn(label, cls, fn) {
-      var b = el('button', 'btn-line trpg-roll-btn ' + (cls || ''), label);
-      b.type = 'button';
-      b.addEventListener('click', function () { fn(); if (S.renderKpConsole) S.renderKpConsole(); });
-      btns.appendChild(b);
-    }
-    makeRollBtn('D100', 'is-primary', function () {
-      var r = Math.floor(Math.random() * 100) + 1;
-      var t = state.trpgTarget || 60;
-      var j = d100Judge(r, t);
-      pushTrpgLog({
-        kind: 'd100',
-        who: c ? displayName(c) : '—',
-        skill: state.trpgSkill || UTR.skillCustomLabel || '自定义',
-        roll: r + '/' + t,
-        badge: j.label,
-        tone: j.key,
-        note: j.note
-      });
-    });
-    makeRollBtn('憋笑检定', '', function () {
-      var r = Math.floor(Math.random() * 100) + 1;
-      var t = 60;
-      if (c && c.metrics && c.metrics.length) t = Number(c.metrics[c.metrics.length - 1][mKey]) || 60;
-      var j = d100Judge(r, t);
-      pushTrpgLog({
-        kind: 'quiet',
-        who: c ? displayName(c) : '—',
-        skill: UTR.quietRollLabel || '憋笑/静默',
-        roll: r + '/' + t,
-        badge: j.label,
-        tone: j.key,
-        note: j.note
-      });
-    });
-    makeRollBtn('1D6', '', function () {
-      var r = Math.floor(Math.random() * 6) + 1;
-      pushTrpgLog({ kind: 'd6', who: c ? displayName(c) : '—', skill: '1D6', roll: String(r), badge: '', tone: 'plain', note: '' });
-    });
-    makeRollBtn('2D6', '', function () {
-      var a = Math.floor(Math.random() * 6) + 1;
-      var b = Math.floor(Math.random() * 6) + 1;
-      pushTrpgLog({ kind: '2d6', who: c ? displayName(c) : '—', skill: '2D6', roll: a + '+' + b + '=' + (a + b), badge: '', tone: 'plain', note: '' });
-    });
-    roller.appendChild(btns);
-
-    var logWrap = el('div', 'trpg-logs');
-    var logHead = el('div', 'kp-log-head');
-    logHead.appendChild(el('span', 'trpg-meta-label', UTR.logPrefix || '骰录'));
-    var clrBtn = el('button', 'btn-quiet kp-log-clr', UTR.clearLogBtn || '清空');
-    clrBtn.type = 'button';
-    clrBtn.disabled = !state.trpgLogs.length;
-    clrBtn.addEventListener('click', function () { state.trpgLogs = []; if (S.renderKpConsole) S.renderKpConsole(); });
-    logHead.appendChild(clrBtn);
-    logWrap.appendChild(logHead);
-
-    if (!state.trpgLogs.length) {
-      logWrap.appendChild(el('p', 'trpg-empty', '选人点属性即可掷骰；KP 暗骰与桥洞抽签也会同步记录在此。'));
-    } else {
-      var ul = el('ul', 'trpg-log-list');
-      each(state.trpgLogs, function (lg, idx) {
-        var li = el('li', 'trpg-log-item' + (idx === 0 ? ' is-latest' : '') + ' is-' + lg.tone);
-        var top = el('div', 'trpg-log-top');
-        top.appendChild(el('span', 'trpg-log-who', lg.who + ' \u00b7 ' + lg.skill));
-        top.appendChild(el('span', 'trpg-log-val', lg.roll));
-        if (lg.badge) top.appendChild(el('span', 'trpg-outcome is-' + lg.tone, lg.badge));
-        li.appendChild(top);
-        if (lg.note) li.appendChild(el('p', 'trpg-log-note', lg.note));
-        ul.appendChild(li);
-      });
-      logWrap.appendChild(ul);
-    }
-    roller.appendChild(logWrap);
-    parent.appendChild(roller);
-  }
-
-  function renderBanterPanel(parent) {
-    var box = el('div', 'kp-banter-wrap');
-    var bfMap = UTR.banterFilters || {};
-    var bfRow = el('div', 'trpg-b-filters');
-    bfRow.setAttribute('role', 'group');
-    each(keys(bfMap), function (bk) {
-      var bb = el('button', 'dim-btn', bfMap[bk]);
-      bb.type = 'button';
-      bb.setAttribute('aria-pressed', String(state.banterTag === bk));
-      bb.addEventListener('click', function () {
-        state.banterTag = bk;
-        if (S.renderKpConsole) S.renderKpConsole();
-      });
-      bfRow.appendChild(bb);
-    });
-    box.appendChild(bfRow);
-
-    var cards = el('div', 'kp-banter-grid');
-    each(asList(UTR.banterCards), function (bc) {
-      if (state.banterTag !== 'all' && bc.tag !== state.banterTag) return;
-      var item = el('article', 'trpg-b-card');
-      var top = el('div', 'trpg-b-top');
-      top.appendChild(el('span', 'trpg-b-speaker', bc.speaker));
-      top.appendChild(el('span', 'tl-badge', bfMap[bc.tag] || bc.tag));
-      item.appendChild(top);
-      item.appendChild(el('p', 'trpg-b-line', bc.line));
-      if (bc.ctx) item.appendChild(el('p', 'trpg-b-ctx', bc.ctx));
-      cards.appendChild(item);
-    });
-    box.appendChild(cards);
-    parent.appendChild(box);
-  }
-
-  S.pushTrpgLog = pushTrpgLog;
-  S.renderDiceRoller = renderDiceRoller;
-  S.renderBanterPanel = renderBanterPanel;
-  S.renderTrpgDesk = function () {
-    if (state.appMode === 'trpg' && S.renderKpConsole) S.renderKpConsole();
-  };
-})(window.SY04);
-
-(function (S) {
-  'use strict';
-  var CHARS = S.CHARS;
-  var $ = S.$, txt = S.txt, asList = S.asList, el = S.el, clear = S.clear, each = S.each, keys = S.keys;
-  var store = S.store, displayName = S.displayName, playableChars = S.playableChars;
-  var state = S.state;
-
-  var KP = window.KP_RULES_DATA || {};
-  var TABS = KP.tabs || {};
-  var C_CFG = KP.counters || {};
-  var S_CFG = C_CFG.silence || {};
-  var D_CFG = C_CFG.caidao || {};
-  var Q_CFG = C_CFG.qingjiao || {};
-  var Y_CFG = C_CFG.yusir || {};
-  var SK = KP.storageKeys || {};
-
-  var qjInterval = 0;
-
-  function listModules() {
-    var mods = window.MODULES || {};
-    var ids = keys(mods).sort();
-    var out = [];
-    each(ids, function (id) {
-      if (mods[id] && mods[id].id) out.push(mods[id]);
-    });
-    return out;
-  }
-
-  function currentModule() {
-    var mods = listModules();
-    if (!mods.length) return null;
-    for (var i = 0; i < mods.length; i++) {
-      if (mods[i].id === state.kpModuleId) return mods[i];
-    }
-    for (var j = 0; j < mods.length; j++) {
-      if (mods[j].id === 'G-01') { state.kpModuleId = 'G-01'; return mods[j]; }
-    }
-    state.kpModuleId = mods[0].id;
-    return mods[0];
-  }
-
-  function resetModuleState(mod) {
-    if (!mod) return;
-    var init = mod.initialCounters || {};
-    state.kpSceneIdx = 0;
-    state.kpSilence = typeof init.silence === 'number' ? init.silence : 100;
-    state.kpCaidao = typeof init.caidao === 'number' ? init.caidao : 0;
-    stopTimer();
-    state.kpTimerSec = Q_CFG.durationSec || 180;
-    state.kpTimerExpired = false;
-    state.kpToast = null;
-    if (SK.moduleId) store.set(SK.moduleId, mod.id);
-  }
-
-  function fmtClock(sec) {
-    var s = Math.max(0, sec);
-    var m = Math.floor(s / 60);
-    var r = s % 60;
-    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
-  }
-
-  function syncClockDom() {
-    var clk = $('kpQjClock');
-    if (clk) {
-      clk.textContent = fmtClock(state.kpTimerSec);
-      clk.classList.toggle('is-expired', !!state.kpTimerExpired);
-    }
-  }
-
-  function stopTimer() {
-    if (qjInterval) {
-      window.clearInterval(qjInterval);
-      qjInterval = 0;
-    }
-    state.kpTimerRunning = false;
-  }
-
-  function startTimer() {
-    if (state.kpTimerRunning) return;
-    if (state.kpTimerSec <= 0) state.kpTimerSec = Q_CFG.durationSec || 180;
-    state.kpTimerExpired = false;
-    state.kpTimerRunning = true;
-    qjInterval = window.setInterval(function () {
-      if (state.kpTimerSec > 0) {
-        state.kpTimerSec -= 1;
-        if (state.kpTimerSec === 0) {
-          state.kpTimerExpired = true;
-          stopTimer();
-          state.kpToast = { tone: 'danger', title: '青椒三分钟已到', desc: Q_CFG.expiredHint || '建议立刻执行 1D6 丢物暗骰！' };
-          renderKpConsole();
-          return;
-        }
-        syncClockDom();
-      } else {
-        stopTimer();
-      }
-    }, 1000);
-    renderKpConsole();
-  }
-
-  function rollQingjiao() {
-    var r = Math.floor(Math.random() * 6) + 1;
-    var rows = asList(Q_CFG.rollTable);
-    var hit = rows[0] || { tone: 'warn', title: String(r), desc: '', publicTag: '' };
-    each(rows, function (row) {
-      if (r >= row.min && r <= row.max) hit = row;
-    });
-    state.kpTimerExpired = false;
-    state.kpToast = {
-      tone: hit.tone === 'warn' ? 'danger' : 'brass',
-      title: '青椒丢物暗骰 1D6 = ' + r + '｜' + txt(hit.title),
-      desc: hit.desc
-    };
-    if (S.pushTrpgLog) {
-      S.pushTrpgLog({
-        kind: 'kp',
-        who: Q_CFG.logWho || 'KP · 青椒',
-        skill: Q_CFG.logSkill || '丢物暗骰',
-        roll: '1D6=' + r,
-        badge: hit.publicTag || '',
-        tone: hit.tone === 'crit' ? 'crit' : (hit.tone === 'ok' ? 'ok' : 'fail'),
-        note: hit.title
-      });
-    }
-    renderKpConsole();
-  }
-
-  function rollYusir() {
-    var r = Math.floor(Math.random() * 6) + 1;
-    var rows = asList(Y_CFG.table);
-    var hit = rows[0] || { roll: r, title: String(r), desc: '', publicTag: '' };
-    each(rows, function (row) {
-      if (row.roll === r) hit = row;
-    });
-    state.kpToast = {
-      tone: 'brass',
-      title: '俞sir 桥洞突发 1D6 = ' + r + '｜' + txt(hit.title),
-      desc: hit.desc
-    };
-    if (S.pushTrpgLog) {
-      S.pushTrpgLog({
-        kind: 'kp',
-        who: Y_CFG.logWho || '俞sir',
-        skill: Y_CFG.logSkill || '桥洞乌龙',
-        roll: '1D6=' + r,
-        badge: hit.publicTag || '',
-        tone: 'hard',
-        note: hit.title
-      });
-    }
-    renderKpConsole();
-  }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-9999px';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copyPlain(text, tagId) {
-    function markDone(ok) {
-      state.kpCopiedId = tagId;
-      state.kpCopyStatus = ok ? 'ok' : 'fail';
-      renderKpConsole();
-      window.setTimeout(function () {
-        if (state.kpCopiedId === tagId) {
-          state.kpCopiedId = '';
-          state.kpCopyStatus = '';
-          renderKpConsole();
-        }
-      }, 1800);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { markDone(true); }, function () { markDone(fallbackCopy(text)); });
-    } else {
-      markDone(fallbackCopy(text));
-    }
-  }
-
-  function saveDelivered() {
-    if (!SK.delivered) return;
-    try { store.set(SK.delivered, JSON.stringify(state.kpDelivered || {})); } catch (e) { /* 静默 */ }
-  }
-
-  /* ======================================================================
-     紧凑 4-Pill 顶部状态条（KP 主持视图）
-     ====================================================================== */
-  function renderCounterStrip(sec) {
-    var strip = el('div', 'kp-strip');
-
-    // 1. 社会静默率
-    var sil = state.kpSilence;
-    var warnAt = typeof S_CFG.warnAt === 'number' ? S_CFG.warnAt : 40;
-    var silTone = sil <= 0 ? 'danger' : (sil <= warnAt ? 'warn' : 'ok');
-    var p1 = el('div', 'kp-pill is-' + silTone);
-    var p1Top = el('div', 'kp-pill-top');
-    p1Top.appendChild(el('span', 'kp-pill-label', S_CFG.label || '社会静默率'));
-    p1Top.appendChild(el('strong', 'kp-pill-val is-' + silTone, sil + '/100'));
-    p1.appendChild(p1Top);
-    var bar = el('div', 'kp-meter');
-    var fill = el('div', 'kp-meter-fill is-' + silTone);
-    fill.style.width = Math.max(0, Math.min(100, sil)) + '%';
-    bar.appendChild(fill);
-    p1.appendChild(bar);
-    var p1Btns = el('div', 'kp-pill-btns');
-    function addSil(lbl, d, cls) {
-      var b = el('button', 'btn-line kp-chip-btn ' + (cls || ''), lbl);
-      b.type = 'button';
-      b.addEventListener('click', function () {
-        state.kpSilence = Math.max(0, Math.min(100, state.kpSilence + d));
-        renderKpConsole();
-      });
-      p1Btns.appendChild(b);
-    }
-    addSil('-15', -15, 'is-accent');
-    addSil('-5', -5, '');
-    addSil('+5', 5, '');
-    addSil(S_CFG.resetLabel || '满', 100, '');
-    p1.appendChild(p1Btns);
-    strip.appendChild(p1);
-
-    // 2. 菜刀气压
-    var cd = state.kpCaidao;
-    var cdTone = cd >= 3 ? 'danger' : (cd === 2 ? 'warn' : 'ok');
-    var p2 = el('div', 'kp-pill is-' + cdTone);
-    var p2Top = el('div', 'kp-pill-top');
-    p2Top.appendChild(el('span', 'kp-pill-label', D_CFG.label || '菜刀气压'));
-    p2Top.appendChild(el('strong', 'kp-pill-val is-' + cdTone, cd + '/3'));
-    p2.appendChild(p2Top);
-    var pBars = el('div', 'kp-pressure-bars');
-    for (var i = 1; i <= 3; i++) {
-      pBars.appendChild(el('span', 'kp-p-seg' + (cd >= i ? (cd >= 3 ? ' is-max' : ' is-on') : '')));
-    }
-    p2.appendChild(pBars);
-    var p2Btns = el('div', 'kp-pill-btns');
-    var bCm = el('button', 'btn-line kp-chip-btn', '-1');
-    bCm.type = 'button';
-    bCm.disabled = cd <= 0;
-    bCm.addEventListener('click', function () { state.kpCaidao = Math.max(0, state.kpCaidao - 1); renderKpConsole(); });
-    var bCp = el('button', 'btn-line kp-chip-btn is-accent', '+1');
-    bCp.type = 'button';
-    bCp.disabled = cd >= 3;
-    bCp.addEventListener('click', function () { state.kpCaidao = Math.min(3, state.kpCaidao + 1); renderKpConsole(); });
-    var bCr = el('button', 'btn-line kp-chip-btn is-brass', D_CFG.restBtn || '休整');
-    bCr.type = 'button';
-    bCr.addEventListener('click', function () { state.kpCaidao = 0; renderKpConsole(); });
-    p2Btns.appendChild(bCm);
-    p2Btns.appendChild(bCp);
-    p2Btns.appendChild(bCr);
-    p2.appendChild(p2Btns);
-    strip.appendChild(p2);
-
-    // 3. 青椒三分钟丢物
-    var p3 = el('div', 'kp-pill' + (state.kpTimerExpired ? ' is-danger' : ''));
-    var p3Top = el('div', 'kp-pill-top');
-    p3Top.appendChild(el('span', 'kp-pill-label', Q_CFG.label || '青椒丢物'));
-    var clk = el('strong', 'kp-pill-val' + (state.kpTimerExpired ? ' is-danger' : ''), fmtClock(state.kpTimerSec));
-    clk.id = 'kpQjClock';
-    p3Top.appendChild(clk);
-    p3.appendChild(p3Top);
-    var p3Btns = el('div', 'kp-pill-btns');
-    var bQt = el('button', 'btn-line kp-chip-btn', state.kpTimerRunning ? (Q_CFG.pauseBtn || '暂停') : (Q_CFG.startBtn || '计时'));
-    bQt.type = 'button';
-    bQt.addEventListener('click', function () {
-      if (state.kpTimerRunning) { stopTimer(); renderKpConsole(); }
-      else startTimer();
-    });
-    var bQr = el('button', 'btn-line kp-chip-btn', Q_CFG.resetTimerBtn || '归位');
-    bQr.type = 'button';
-    bQr.addEventListener('click', function () {
-      stopTimer();
-      state.kpTimerSec = Q_CFG.durationSec || 180;
-      state.kpTimerExpired = false;
-      renderKpConsole();
-    });
-    var bQd = el('button', 'btn-line kp-chip-btn ' + (state.kpTimerExpired ? 'is-accent' : 'is-brass'), Q_CFG.rollBtn || '1D6 暗骰');
-    bQd.type = 'button';
-    bQd.addEventListener('click', rollQingjiao);
-    p3Btns.appendChild(bQt);
-    p3Btns.appendChild(bQr);
-    p3Btns.appendChild(bQd);
-    p3.appendChild(p3Btns);
-    strip.appendChild(p3);
-
-    // 4. 俞sir 桥洞乌龙
-    var p4 = el('div', 'kp-pill');
-    var p4Top = el('div', 'kp-pill-top');
-    p4Top.appendChild(el('span', 'kp-pill-label', Y_CFG.label || '俞sir 桥洞'));
-    p4Top.appendChild(el('span', 'kp-pill-sub', '突发事件'));
-    p4.appendChild(p4Top);
-    var p4Btns = el('div', 'kp-pill-btns');
-    var bYu = el('button', 'btn-line kp-chip-btn is-accent', Y_CFG.rollBtn || '1D6 乌龙');
-    bYu.type = 'button';
-    bYu.addEventListener('click', rollYusir);
-    p4Btns.appendChild(bYu);
-    p4.appendChild(p4Btns);
-    strip.appendChild(p4);
-
-    sec.appendChild(strip);
-
-    // 紧凑抽签/暗骰提示条（可随时关闭，不占常驻版面）
-    if (state.kpToast) {
-      var toast = el('div', 'kp-toast is-' + (state.kpToast.tone || 'brass'));
-      var tBody = el('div', 'kp-toast-body');
-      tBody.appendChild(el('strong', 'kp-toast-title', state.kpToast.title));
-      if (state.kpToast.desc) tBody.appendChild(el('p', 'kp-toast-desc', state.kpToast.desc));
-      toast.appendChild(tBody);
-      var tClose = el('button', 'btn-quiet kp-toast-close', '收起');
-      tClose.type = 'button';
-      tClose.addEventListener('click', function () { state.kpToast = null; renderKpConsole(); });
-      toast.appendChild(tClose);
-      sec.appendChild(toast);
-    }
-  }
-
-  /* ======================================================================
-     左列主视图：KP 4 标签页（场景朗读 / 线索投放 / 简报与结局 / 桌边梗库）
-     ====================================================================== */
-  function renderKpLeft(col, mod) {
-    if (!state.kpTab) state.kpTab = 'scene';
-    var tabBar = el('div', 'kp-tabs');
-    tabBar.setAttribute('role', 'tablist');
-    var tabList = [
-      { id: 'scene', label: TABS.scene || '场景与朗读' },
-      { id: 'handouts', label: (TABS.handouts || '线索投放') + ' (' + asList(mod.handouts).length + ')' },
-      { id: 'brief', label: TABS.brief || '简报与结局' },
-      { id: 'banter', label: TABS.banter || '桌边梗库' }
-    ];
-    each(tabList, function (tb) {
-      var b = el('button', 'btn-line kp-tab-btn', tb.label);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(state.kpTab === tb.id));
-      b.addEventListener('click', function () { state.kpTab = tb.id; renderKpConsole(); });
-      tabBar.appendChild(b);
-    });
-    col.appendChild(tabBar);
-
-    /* ---- Tab 1: 场景与朗读 ---- */
-    if (state.kpTab === 'scene') {
-      var scenes = asList(mod.scenes);
-      if (!scenes.length) {
-        col.appendChild(el('p', 'tl-empty', '当前模组暂无场景数据。'));
-        return;
-      }
-      if (state.kpSceneIdx >= scenes.length) state.kpSceneIdx = 0;
-      if (state.kpSceneIdx < 0) state.kpSceneIdx = 0;
-      var sc = scenes[state.kpSceneIdx];
-
-      var sNav = el('div', 'kp-scene-nav');
-      var sPills = el('div', 'kp-scene-tabs');
-      each(scenes, function (item, idx) {
-        var sb = el('button', 'btn-line kp-scene-tab', (item.label || item.id) + ' ' + item.title);
-        sb.type = 'button';
-        sb.setAttribute('aria-pressed', String(idx === state.kpSceneIdx));
-        sb.addEventListener('click', function () { state.kpSceneIdx = idx; renderKpConsole(); });
-        sPills.appendChild(sb);
-      });
-      sNav.appendChild(sPills);
-
-      var stepWrap = el('div', 'kp-scene-step-btns');
-      var prevB = el('button', 'btn-line kp-chip-btn', KP.scenes.prevBtn || '上一幕');
-      prevB.type = 'button';
-      prevB.disabled = state.kpSceneIdx <= 0;
-      prevB.addEventListener('click', function () { state.kpSceneIdx -= 1; renderKpConsole(); });
-      var nextB = el('button', 'btn-line kp-chip-btn', KP.scenes.nextBtn || '下一幕');
-      nextB.type = 'button';
-      nextB.disabled = state.kpSceneIdx >= scenes.length - 1;
-      nextB.addEventListener('click', function () { state.kpSceneIdx += 1; renderKpConsole(); });
-      stepWrap.appendChild(prevB);
-      stepWrap.appendChild(nextB);
-      sNav.appendChild(stepWrap);
-      col.appendChild(sNav);
-
-      var sCard = el('article', 'kp-scene-card');
-      if (sc.readAloud) {
-        var raHead = el('div', 'kp-block-row');
-        raHead.appendChild(el('span', 'kp-block-label', KP.scenes.readAloudLabel || '朗读稿'));
-        var raTag = 'ra-' + mod.id + '-' + sc.id;
-        var raCopied = state.kpCopiedId === raTag && state.kpCopyStatus === 'ok';
-        var cpRa = el('button', 'btn-line kp-chip-btn' + (raCopied ? ' is-brass' : ''),
-          raCopied ? (KP.scenes.copiedReadAloudBtn || '已复制') : (KP.scenes.copyReadAloudBtn || '复制朗读稿'));
-        cpRa.type = 'button';
-        cpRa.addEventListener('click', function () { copyPlain(sc.readAloud, raTag); });
-        raHead.appendChild(cpRa);
-        sCard.appendChild(raHead);
-        sCard.appendChild(el('div', 'kp-read-aloud', sc.readAloud));
-      }
-
-      if (sc.kpNotes) {
-        sCard.appendChild(el('p', 'kp-block-label kp-mt', KP.scenes.kpNotesLabel || 'KP 实战备忘'));
-        sCard.appendChild(el('div', 'kp-kp-notes', sc.kpNotes));
-      }
-
-      var checks = asList(sc.npcChecks);
-      if (checks.length) {
-        sCard.appendChild(el('p', 'kp-block-label kp-mt', KP.scenes.npcChecksLabel || '检定与 NPC 提示'));
-        var ul = el('ul', 'kp-npc-hints');
-        each(checks, function (line) { ul.appendChild(el('li', null, line)); });
-        sCard.appendChild(ul);
-      }
-
-      var clauses = asList(sc.clauses);
-      if (clauses.length) {
-        var clRow = el('div', 'kp-clause-inline');
-        clRow.appendChild(el('span', 'kp-block-label', KP.scenes.clausesLabel || '手册条款'));
-        each(clauses, function (cl) {
-          var cb = el('button', 'btn-line kp-clause-btn', cl);
-          cb.type = 'button';
-          cb.title = txt(KP.scenes.clauseJumpHint);
-          cb.addEventListener('click', function () { if (S.openHandbook) S.openHandbook(cl); });
-          clRow.appendChild(cb);
-        });
-        sCard.appendChild(clRow);
-      }
-
-      col.appendChild(sCard);
-      return;
-    }
-
-    /* ---- Tab 2: 线索投放 ---- */
-    if (state.kpTab === 'handouts') {
-      var handouts = asList(mod.handouts);
-      var hGrid = el('div', 'kp-ho-grid');
-      each(handouts, function (ho) {
-        var delivKey = mod.id + ':' + ho.id;
-        var isDeliv = !!(state.kpDelivered && state.kpDelivered[delivKey]);
-        var isCopied = state.kpCopiedId === ho.id;
-        var hc = el('article', 'kp-ho-card' + (isDeliv ? ' is-delivered' : ''));
-        var hTop = el('div', 'kp-ho-top');
-        hTop.appendChild(el('span', 'tl-ho-id', ho.id));
-        hTop.appendChild(el('strong', 'kp-ho-title', ho.title));
-        if (ho.targetScene) hTop.appendChild(el('span', 'tl-badge', ho.targetScene));
-        hTop.appendChild(el('span', 'tl-badge' + (isDeliv ? ' tl-badge--module' : ''), isDeliv ? KP.handouts.deliveredBadge : KP.handouts.pendingBadge));
-        hc.appendChild(hTop);
-        hc.appendChild(el('pre', 'kp-ho-body', ho.body));
-
-        var hActs = el('div', 'kp-ho-actions');
-        var cpText = isCopied ? (state.kpCopyStatus === 'ok' ? KP.handouts.copiedBtn : KP.handouts.copyFailBtn) : KP.handouts.copyBtn;
-        var cpBtn = el('button', 'btn-line kp-copy-btn' + (isCopied && state.kpCopyStatus === 'ok' ? ' is-copied' : ''), cpText);
-        cpBtn.type = 'button';
-        cpBtn.addEventListener('click', function () {
-          copyPlain('【线索卡 ' + txt(ho.id) + '｜' + txt(ho.title) + '】\n' + txt(ho.body), ho.id);
-        });
-        var dvBtn = el('button', 'btn-line', isDeliv ? KP.handouts.deliveredBtn : KP.handouts.markDeliveredBtn);
-        dvBtn.type = 'button';
-        dvBtn.addEventListener('click', function () {
-          state.kpDelivered = state.kpDelivered || {};
-          state.kpDelivered[delivKey] = !isDeliv;
-          saveDelivered();
-          renderKpConsole();
-        });
-        hActs.appendChild(cpBtn);
-        hActs.appendChild(dvBtn);
-        hc.appendChild(hActs);
-        hGrid.appendChild(hc);
-      });
-      col.appendChild(hGrid);
-      return;
-    }
-
-    /* ---- Tab 3: 简报、NPC 与结局 ---- */
-    if (state.kpTab === 'brief') {
-      var bGrid = el('div', 'kp-brief-grid');
-      var cCard = el('article', 'kp-brief-card is-cover');
-      cCard.appendChild(el('p', 'kp-block-label', KP.coverBriefLabel));
-      cCard.appendChild(el('p', 'kp-brief-body', mod.coverBriefing));
-      bGrid.appendChild(cCard);
-
-      var tCard = el('article', 'kp-brief-card is-truth');
-      tCard.appendChild(el('p', 'kp-block-label', KP.kpTruthLabel));
-      tCard.appendChild(el('p', 'kp-brief-body', mod.kpTruth));
-      bGrid.appendChild(tCard);
-      col.appendChild(bGrid);
-
-      var npcs = asList(mod.npcs);
-      if (npcs.length) {
-        col.appendChild(el('p', 'kp-block-label kp-mt', KP.npcSection.heading));
-        var nGrid = el('div', 'kp-npc-list');
-        each(npcs, function (npc) {
-          var nc = el('article', 'kp-npc-card');
-          nc.appendChild(el('h4', 'kp-npc-name', npc.name + (npc.role ? (' · ' + npc.role) : '')));
-          if (npc.attitude) {
-            var p1 = el('p', 'kp-npc-line');
-            p1.appendChild(el('strong', null, KP.npcSection.attitudeLabel));
-            p1.appendChild(document.createTextNode(txt(npc.attitude)));
-            nc.appendChild(p1);
-          }
-          if (npc.counterTip) {
-            var p2 = el('p', 'kp-npc-line');
-            p2.appendChild(el('strong', null, KP.npcSection.counterLabel));
-            p2.appendChild(document.createTextNode(txt(npc.counterTip)));
-            nc.appendChild(p2);
-          }
-          nGrid.appendChild(nc);
-        });
-        col.appendChild(nGrid);
-      }
-
-      var endings = asList(mod.endings);
-      if (endings.length) {
-        col.appendChild(el('p', 'kp-block-label kp-mt', KP.endings.heading));
-        var eGrid = el('div', 'kp-endings-stack');
-        each(endings, function (end) {
-          var matched = state.kpSilence >= (end.minSilence || 0) && state.kpSilence <= (end.maxSilence != null ? end.maxSilence : 100);
-          var ec = el('article', 'kp-ending-card' + (matched ? ' is-matched' : ''));
-          var eTop = el('div', 'kp-ending-top');
-          eTop.appendChild(el('h4', 'kp-ending-title', end.title));
-          if (matched) eTop.appendChild(el('span', 'tl-badge tl-badge--anchor', KP.endings.matchedBadge));
-          ec.appendChild(eTop);
-          ec.appendChild(el('p', 'kp-ending-cond', txt(KP.endings.conditionPrefix) + txt(end.condition)));
-          ec.appendChild(el('p', 'kp-ending-body', end.summary));
-          eGrid.appendChild(ec);
-        });
-        col.appendChild(eGrid);
-      }
-      return;
-    }
-
-    /* ---- Tab 4: 桌边梗库 ---- */
-    if (S.renderBanterPanel) S.renderBanterPanel(col);
-  }
-
-  /* ======================================================================
-     左列主视图：PL 玩家防剧透视图（无 KP 剧透）
-     ====================================================================== */
-  function renderPlLeft(col) {
-    if (!state.kpPlTab) state.kpPlTab = 'plCard';
-    var tabBar = el('div', 'kp-tabs');
-    each([
-      { id: 'plCard', label: TABS.plCard || 'PL 出勤卡' },
-      { id: 'banter', label: TABS.banter || '桌边梗库' }
-    ], function (tb) {
-      var b = el('button', 'btn-line kp-tab-btn', tb.label);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(state.kpPlTab === tb.id));
-      b.addEventListener('click', function () { state.kpPlTab = tb.id; renderKpConsole(); });
-      tabBar.appendChild(b);
-    });
-    col.appendChild(tabBar);
-
-    if (state.kpPlTab === 'banter') {
-      if (S.renderBanterPanel) S.renderBanterPanel(col);
-      return;
-    }
-
-    var pls = playableChars();
-    var c = null;
-    each(pls, function (p) { if (p.id === state.trpgCharId) c = p; });
-    if (!c && pls.length) c = pls[0];
-    if (!c) return;
-
-    var card = el('article', 'kp-scene-card');
-    card.appendChild(el('h3', 'kp-scene-title', displayName(c) + '（' + c.name + ' · ' + c.id + '）'));
-    if (c.coverIdentity) {
-      card.appendChild(el('p', 'kp-block-label kp-mt', '对外马甲'));
-      card.appendChild(el('p', 'kp-brief-body', txt(c.coverIdentity.deptFake) + ' · ' + txt(c.coverIdentity.titleFake) + ' — ' + txt(c.coverIdentity.cardLine)));
-    }
-    if (c.trpg) {
-      card.appendChild(el('p', 'kp-block-label kp-mt', '固有被动'));
-      card.appendChild(el('p', 'kp-brief-body', c.trpg.passive));
-      card.appendChild(el('p', 'kp-block-label kp-mt', '减值与雷区'));
-      card.appendChild(el('p', 'kp-brief-body', c.trpg.flaw));
-    }
-    if (c.speech && c.speech.catchphrases && c.speech.catchphrases.length) {
-      card.appendChild(el('p', 'kp-block-label kp-mt', '常用口癖'));
-      var chips = el('div', 'chips');
-      each(c.speech.catchphrases, function (p) { chips.appendChild(el('span', 'chip', p)); });
-      card.appendChild(chips);
-    }
-    col.appendChild(card);
-  }
-
-  /* ======================================================================
-     渲染主入口（#kpConsole）
-     ====================================================================== */
-  function renderKpConsole() {
-    var sec = $('kpConsole');
-    if (!sec) return;
-    clear(sec);
-
-    var kpMode = state.clearance >= 2 || !!state.kpOpen;
-    var mods = listModules();
-    var mod = currentModule();
-    if (!state._kpInitialized && mod) {
-      state._kpInitialized = true;
-      var init = mod.initialCounters || {};
-      state.kpSilence = typeof init.silence === 'number' ? init.silence : 100;
-      state.kpCaidao = typeof init.caidao === 'number' ? init.caidao : 0;
-    }
-
-    // 顶部精简标题与操作条
-    var head = el('div', 'kp-head');
-    var hm = el('div', 'kp-head-main');
-    hm.appendChild(el('p', 'kicker', KP.kicker));
-    hm.appendChild(el('h2', 'panel-title', kpMode ? (KP.titleKp || '跑团主持台') : (KP.titlePl || '跑团出勤台')));
-    hm.appendChild(el('p', 'panel-sub', kpMode ? KP.subtitleKp : KP.subtitlePl));
-    head.appendChild(hm);
-
-    var hActs = el('div', 'kp-head-actions');
-    if (kpMode && mods.length && mod) {
-      var sel = document.createElement('select');
-      sel.id = 'kpModuleSelect';
-      sel.className = 'kp-select';
-      sel.setAttribute('aria-label', KP.moduleSelectorLabel || '选择模组');
-      each(mods, function (m) {
-        var opt = document.createElement('option');
-        opt.value = m.id;
-        opt.textContent = m.id + '｜' + m.title + '（' + (m.tierActual || m.tierShown) + '级）';
-        if (m.id === mod.id) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      sel.addEventListener('change', function () {
-        state.kpModuleId = sel.value;
-        resetModuleState(currentModule());
-        renderKpConsole();
-      });
-      hActs.appendChild(sel);
-
-      var rstBtn = el('button', 'btn-line kp-toggle-btn', KP.resetModuleBtn || '重置本场');
-      rstBtn.type = 'button';
-      rstBtn.addEventListener('click', function () { resetModuleState(mod); renderKpConsole(); });
-      hActs.appendChild(rstBtn);
-    }
-
-    if (state.clearance === 1) {
-      var togBtn = el('button', 'btn-line kp-toggle-btn' + (kpMode ? '' : ' is-accent'),
-        kpMode ? (KP.closeSwitchLabel || '切回 PL 视图') : (KP.openSwitchLabel || '开启 KP 视图'));
-      togBtn.type = 'button';
-      togBtn.addEventListener('click', function () {
-        state.kpOpen = !kpMode;
-        if (SK.kpOpen) store.set(SK.kpOpen, state.kpOpen ? '1' : '0');
-        renderKpConsole();
-      });
-      hActs.appendChild(togBtn);
-    }
-
-    var backBtn = el('button', 'btn-quiet kp-toggle-btn', KP.backArchiveLabel || '返回档案');
-    backBtn.type = 'button';
-    backBtn.addEventListener('click', function () {
-      if (S.setAppMode) S.setAppMode('archive');
-    });
-    hActs.appendChild(backBtn);
-
-    head.appendChild(hActs);
-    sec.appendChild(head);
-
-    if (kpMode && mod) {
-      renderCounterStrip(sec);
-    }
-
-    // 主体 2 列：左侧内容（场景/线索/简报/梗库） + 右侧常驻 4-PL 检定骰盘
-    var board = el('div', 'kp-board');
-    var leftCol = el('div', 'kp-board-main');
-    if (kpMode) {
-      if (!mods.length || !mod) leftCol.appendChild(el('p', 'tl-empty', KP.moduleEmpty));
-      else renderKpLeft(leftCol, mod);
-    } else {
-      renderPlLeft(leftCol);
-    }
-    board.appendChild(leftCol);
-
-    var diceTier = (kpMode && mod && mod.metricTier) ? mod.metricTier : (state.clearance >= 2 ? 'v3' : 'v1');
-    if (S.renderDiceRoller) S.renderDiceRoller(board, diceTier);
-
-    sec.appendChild(board);
-  }
-
-  S.renderKpConsole = renderKpConsole;
 })(window.SY04);
 
 (function (S) {
@@ -10735,11 +9334,12 @@ window.SY04 = window.SY04 || {};
   }
 
   /* ======================================================================
-     团建去向推演
+     常去地点与团建去向备忘录（只读记录）
      ====================================================================== */
   function renderOuting() {
     var sec = clear($('outing'));
     var venues = UO.venues || {};
+    var vKeys = keys(venues);
 
     var head = el('div', 'out-head');
     var hl = el('div');
@@ -10750,53 +9350,47 @@ window.SY04 = window.SY04 || {};
     sec.appendChild(head);
     sec.appendChild(el('p', 'out-intro', UO.intro));
 
-    var vb = el('div', 'venues');
-    vb.setAttribute('role', 'group');
-    vb.setAttribute('aria-label', txt(UO.title));
-    each(keys(venues), function (k) {
-      var b = el('button', 'venue-btn', venues[k]);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(state.venue === k));
-      b.addEventListener('click', function () {
-        state.venue = k;
-        renderOuting();
-        var res = $('outing').querySelector('.out-result');
-        if (res && !reduced()) res.classList.add('is-in');
-      });
-      vb.appendChild(b);
-    });
-    sec.appendChild(vb);
+    var cd = hasEgg('caidao_alert');
+    var grid = el('div', 'outing-memo-grid');
+    each(vKeys, function (k) {
+      var preset = PRESETS[k];
+      if (!preset) return;
+      var comp = txt(preset.compatibility);
+      var tone = (comp.indexOf('极高') !== -1) ? ' is-safe' : ((comp.indexOf('高危') !== -1 || comp.indexOf('极低') !== -1) ? ' is-warn' : '');
+      var card = el('article', 'outing-memo-card' + tone);
 
-    var res = el('div', 'out-result');
-    res.setAttribute('aria-live', 'polite');
-    var preset = state.venue ? PRESETS[state.venue] : null;
-    if (!preset) {
-      res.appendChild(el('p', 'out-empty', UO.promptEmpty));
-    } else {
-      var dl = el('dl', 'out-dl');
-      dl.appendChild(el('dt', null, L.compatibility));
-      dl.appendChild(el('dd', null, preset.compatibility));
-      dl.appendChild(el('dt', null, UO.roomSplitLabel));
-      var dd = el('dd');
+      var ch = el('div', 'outing-memo-head');
+      ch.appendChild(el('h3', 'outing-memo-title', venues[k]));
+      ch.appendChild(el('span', 'outing-memo-compat', txt(L.compatibility) + '：' + comp));
+      card.appendChild(ch);
+
+      var dl = el('dl', 'outing-memo-dl');
+      var r1 = el('div', 'outing-memo-row');
+      r1.appendChild(el('dt', null, UO.roomSplitLabel));
+      var dd1 = el('dd');
       var sl = el('ul', 'split-list');
       each(txt(preset.split).split('|'), function (part) {
         part = part.replace(/^\s+|\s+$/g, '');
         if (part) sl.appendChild(el('li', null, part));
       });
-      dd.appendChild(sl);
-      dl.appendChild(dd);
-      dl.appendChild(el('dt', null, UO.triggerLabel));
-      dl.appendChild(el('dd', null, preset.events));
-      res.appendChild(dl);
+      dd1.appendChild(sl);
+      r1.appendChild(dd1);
+      dl.appendChild(r1);
 
-      var cd = hasEgg('caidao_alert');
-      if (cd && cd.easterEggData && cd.easterEggData.alertVenue === state.venue) {
+      var r2 = el('div', 'outing-memo-row');
+      r2.appendChild(el('dt', null, UO.triggerLabel));
+      r2.appendChild(el('dd', null, preset.events));
+      dl.appendChild(r2);
+      card.appendChild(dl);
+
+      if (cd && cd.easterEggData && cd.easterEggData.alertVenue === k) {
         var al = el('p', 'out-alert');
         al.appendChild(S.makePressure(true));
-        res.appendChild(al);
+        card.appendChild(al);
       }
-    }
-    sec.appendChild(res);
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
 
     sec.appendChild(el('p', 'out-foot', UO.disclaimer));
     if (isDark()) sec.appendChild(el('p', 'out-foot out-foot--lv3', UO.lv3Footnote));
@@ -12497,24 +11091,25 @@ window.SY04 = window.SY04 || {};
       var lmG = sv('g', { 'class': 'cm-layer-landmarks' });
       each(asList(data.landmarks), function (lm) {
         var isSel = sel.type === 'landmark' && sel.id === lm.id;
-        var showDeep = dark || (lm.clearance || 1) <= lv;
+        var showDeep = dark || !!lm.hideLinksLv1 || (lm.clearance || 1) <= lv;
+        var lmKind = (dark && lm.kindLv3) ? lm.kindLv3 : (lm.kind || 'life');
         var labelText = dark ? lm.nameLv3 : lm.nameLv1;
         var g = sv('g', {
-          'class': 'cm-clickable cm-lm kind-' + (lm.kind || 'life') + (isSel ? ' is-selected' : ''),
+          'class': 'cm-clickable cm-lm kind-' + lmKind + (isSel ? ' is-selected' : ''),
           transform: 'translate(' + lm.x + ' ' + lm.y + ')',
           tabindex: '0',
           role: 'button',
           'aria-label': labelText
         });
-        if (lm.kind === 'intel') {
+        if (lmKind === 'intel') {
           g.appendChild(sv('polygon', { points: '0,-9 8,0 0,9 -8,0', 'class': 'cm-lm-shape kind-intel' }));
           g.appendChild(sv('circle', { cx: 0, cy: 0, r: 2.5, 'class': 'cm-lm-core-intel' }));
-        } else if (lm.kind === 'case') {
+        } else if (lmKind === 'case') {
           g.appendChild(sv('polygon', { points: '0,-8 7,5 -7,5', 'class': 'cm-lm-shape kind-case' }));
-        } else if (lm.kind === 'liaison') {
+        } else if (lmKind === 'liaison') {
           g.appendChild(sv('rect', { x: -5.5, y: -5.5, width: 11, height: 11, 'class': 'cm-lm-shape kind-liaison' }));
         } else {
-          g.appendChild(sv('circle', { cx: 0, cy: 0, r: 5.5, 'class': 'cm-lm-shape kind-' + (lm.kind || 'life') }));
+          g.appendChild(sv('circle', { cx: 0, cy: 0, r: 5.5, 'class': 'cm-lm-shape kind-' + lmKind }));
         }
         g.appendChild(sv('text', {
           x: lm.labelDx || 12,
@@ -12665,7 +11260,7 @@ window.SY04 = window.SY04 || {};
       row('业务职能', dark ? item.roleLv3 : item.roleLv1);
       if (dark || item.deptCode !== 'SY-04') row('跨区关系', item.rivalryNote);
     } else if (sel.type === 'landmark') {
-      row('所在位置', item.address);
+      row('所在位置', (!dark && item.addressLv1) ? item.addressLv1 : item.address);
       row('地点概况', dark ? item.descLv3 : item.descLv1);
     } else if (sel.type === 'rivalry') {
       row('关系性质', item.shortLabel);
@@ -12678,9 +11273,10 @@ window.SY04 = window.SY04 || {};
     }
     box.appendChild(dl);
 
-    /* 关联跳转按钮（直达人员槽位或事件台账） */
+    /* 关联跳转按钮（直达人员槽位或事件台账；Lv.1 伪装地标不提前泄露里层关联） */
+    var hideLinks = !!(item.hideLinksLv1 && !dark);
     var acts = el('div', 'cm-ins-acts');
-    if (item.charId && S.byId && S.byId(item.charId)) {
+    if (!hideLinks && item.charId && S.byId && S.byId(item.charId)) {
       var ch = S.byId(item.charId);
       var bCh = el('button', 'btn-line cm-ins-btn', '查看关联人物 / 槽位：' + S.displayName(ch));
       bCh.type = 'button';
@@ -12692,12 +11288,21 @@ window.SY04 = window.SY04 || {};
       });
       acts.appendChild(bCh);
     }
-    if (item.cases && item.cases.length) {
+    if (!hideLinks && item.cases && item.cases.length) {
+      var tlCases = asList(S.TL && S.TL.cases);
       each(item.cases, function (cid) {
+        var cObj = null;
+        for (var ci = 0; ci < tlCases.length; ci++) {
+          if (tlCases[ci].id === cid) { cObj = tlCases[ci]; break; }
+        }
+        if (cObj && (cObj.clearance || 1) > state.clearance) return;
         var bCase = el('button', 'btn-line cm-ins-btn', '关联案件 ' + cid);
         bCase.type = 'button';
         bCase.addEventListener('click', function () {
           state.tlFilter = 'all';
+          if (!state.openTiers) state.openTiers = {};
+          var tCode = (cObj && (cObj.tier || cObj.tierActual)) || cid.charAt(0) || 'G';
+          state.openTiers[tCode] = true;
           state.openCases[cid] = true;
           if (S.setAppMode) S.setAppMode('archive', { noScroll: true });
           if (S.renderTimeline) S.renderTimeline();
