@@ -85,7 +85,7 @@
   <text x="368" y="128" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">高新西区</text>
   <text x="368" y="141" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">ZONE-02 // 904207</text>
   <polygon points="524,62 992,62 1032,334 748,328 552,248" fill="rgba(154, 118, 56, 0.07)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
-  <text x="756" y="86" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">滨江 CBD</text>
+  <text x="756" y="86" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">滨江商务区</text>
   <text x="756" y="99" text-anchor="middle" fill="#666158" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="8.5" letter-spacing="1" opacity="0.7">ZONE-03 // 904319</text>
   <polygon points="374,308 614,328 738,440 688,518 388,504" fill="rgba(162, 59, 50, 0.065)" stroke="#CFC7B8" stroke-width="1" stroke-dasharray="5 4"/>
   <text x="526" y="332" text-anchor="middle" fill="#666158" font-family='"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif' font-size="12.5" font-weight="600" letter-spacing="2" opacity="0.88">静港老城区</text>
@@ -172,7 +172,7 @@
   </g>
   <g transform="translate(318 474)">
     <polygon points="0,-7 6.5,5 -6.5,5" fill="#FAF8F2" stroke="#A23B32" stroke-width="1.4"/>
-    <text x="-12" y="4" text-anchor="end" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">便利蜂（24h 便利店）</text>
+    <text x="-12" y="4" text-anchor="end" fill="#1E2022" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="10.5" stroke="#FAF8F2" stroke-width="3.5" paint-order="stroke">夜蜂便利（24h 便利店）</text>
   </g>
   <g transform="translate(438 598)">
     <circle cx="0" cy="0" r="5.5" fill="#FAF8F2" stroke="#1E2022" stroke-width="1.3"/>
@@ -210,7 +210,7 @@
     <line x1="0" y1="-11" x2="0" y2="11" stroke="#666158" stroke-width="0.8" opacity="0.6"/>
     <circle cx="0" cy="0" r="6" fill="#FAF8F2" stroke="#9A7638" stroke-width="2.2"/>
     <rect x="22" y="-20" width="138" height="34" rx="2" fill="#FAF8F2" stroke="#9A7638" stroke-width="1.1"/>
-    <text x="30" y="-7" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">HDRA · 滨江商务区 CBD</text>
+    <text x="30" y="-7" fill="#1E2022" font-family='ui-monospace,"SFMono-Regular",Consolas,monospace' font-size="10.5" font-weight="700">HDRA · 滨江核心商务区</text>
     <text x="30" y="7" fill="#666158" font-family='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif' font-size="9.5">衡度风控与合规事务所</text>
   </g>
   <g transform="translate(526 412)">

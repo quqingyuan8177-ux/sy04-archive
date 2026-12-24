@@ -43,6 +43,7 @@ $AppOrder = @(
   "src\app\org.js",
   "src\app\ledger.js",
   "src\app\handbook.js",
+  "src\app\glossary.js",
   "src\app\larp_stage.js",
   "src\app\city_map.js"
 )
@@ -52,7 +53,7 @@ $RequiredDomIds = @(
   "archiveNavBtn", "mapNavBtn", "larpNavBtn", "clearanceSwitch",
   "handbookBtn", "backGateBtn", "rosterList", "searchInput", "dept",
   "dossier", "orgMap", "relations", "timeline", "outing",
-  "cityMap", "larpStage", "handbook", "hbBody"
+  "cityMap", "larpStage", "handbook", "hbBody", "glossaryBtn", "glossary", "glBody"
 )
 
 function Read-Utf8($path) {

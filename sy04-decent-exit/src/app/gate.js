@@ -63,6 +63,7 @@
     state.entered = false;
     store.set(KEY_ENTERED, '0');
     S.closeHandbook(true);
+    if (S.closeGlossary) S.closeGlossary(true);
     clearRedactTimers();
     S.stopGhost();
     S.stopLost();

@@ -35,6 +35,7 @@ DATA_ORDER = [
     "data/relationships.js",
     "data/incidents.js",
     "data/city_map.js",
+    "data/glossary.js",
 ]
 
 APP_ORDER = [
@@ -45,6 +46,7 @@ APP_ORDER = [
     "src/app/org.js",
     "src/app/ledger.js",
     "src/app/handbook.js",
+    "src/app/glossary.js",
     "src/app/larp_stage.js",
     "src/app/city_map.js",
 ]
@@ -54,7 +56,7 @@ REQUIRED_DOM_IDS = [
     "archiveNavBtn", "mapNavBtn", "larpNavBtn", "clearanceSwitch",
     "handbookBtn", "backGateBtn", "rosterList", "searchInput", "dept",
     "dossier", "orgMap", "relations", "timeline", "outing",
-    "cityMap", "larpStage", "handbook", "hbBody"
+    "cityMap", "larpStage", "handbook", "hbBody", "glossaryBtn", "glossary", "glBody"
 ]
 
 

@@ -64,6 +64,7 @@
           <button id="larpNavBtn" class="mode-btn" type="button" data-mode="larp" aria-pressed="false">剧本杀</button>
         </div>
         <div class="clearance" id="clearanceSwitch" role="group"></div>
+        <button id="glossaryBtn" class="btn-quiet" type="button" aria-haspopup="dialog"></button>
         <button id="handbookBtn" class="btn-quiet" type="button" aria-haspopup="dialog"></button>
         <button id="backGateBtn" class="btn-quiet" type="button"></button>
       </div>
@@ -126,11 +127,22 @@
     </article>
   </div>
 
+
+  <!-- ===== 专有名词速查弹窗 ===== -->
+  <div id="glossary" class="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <article class="modal-sheet gl-sheet" id="glSheet" role="dialog" aria-modal="true" aria-labelledby="glTitle" tabindex="-1">
+      <button class="modal-close" id="glClose" type="button" data-close="1"></button>
+      <div id="glBody"></div>
+    </article>
+  </div>
+
   <script src="../data/world.js"></script>
   <script src="../data/characters.js"></script>
   <script src="../data/relationships.js"></script>
   <script src="../data/incidents.js"></script>
   <script src="../data/city_map.js"></script>
+  <script src="../data/glossary.js"></script>
   <script src="../modules/larp_R04.js"></script>
   <script src="app/main.js"></script>
   <script src="app/gate.js"></script>
@@ -139,6 +151,7 @@
   <script src="app/org.js"></script>
   <script src="app/ledger.js"></script>
   <script src="app/handbook.js"></script>
+  <script src="app/glossary.js"></script>
   <script src="app/larp_stage.js"></script>
   <script src="app/city_map.js"></script>
 </body>

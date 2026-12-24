@@ -133,6 +133,8 @@ window.SY04 = window.SY04 || {};
     relOpen: false,
     rosterCollapsed: false,
     openRosterGroups: { formal: true },
+    openGlossaryGroups: {},
+    glossaryQuery: '',
     caidao: null,
     tlFilter: 'all',
     openTiers: {},
@@ -278,6 +280,7 @@ window.SY04 = window.SY04 || {};
     syncModeView();
     renderFooter();
     if (!$('handbook').hidden) S.renderHandbook();
+    if ($('glossary') && !$('glossary').hidden && S.renderGlossary) S.renderGlossary();
   }
 
   function showSwitchHint(lv) {
@@ -291,6 +294,7 @@ window.SY04 = window.SY04 || {};
   function renderStaticCopy() {
     if ($('mapNavBtn')) $('mapNavBtn').textContent = txt(UC.mapNavBtn || '汐川地图');
     if ($('larpNavBtn')) $('larpNavBtn').textContent = '剧本杀';
+    if ($('glossaryBtn')) $('glossaryBtn').textContent = txt(UC.glossaryBtn || '名词词典');
     $('handbookBtn').textContent = txt(UC.handbookBtn);
     $('backGateBtn').textContent = txt(UC.backToGateBtn);
 
@@ -330,6 +334,7 @@ window.SY04 = window.SY04 || {};
   function bind() {
     $('gateBtn').addEventListener('click', S.passGate);
     $('backGateBtn').addEventListener('click', S.showGate);
+    if ($('glossaryBtn')) $('glossaryBtn').addEventListener('click', function () { if (S.openGlossary) S.openGlossary(); });
     $('handbookBtn').addEventListener('click', function () { S.openHandbook(); });
     if ($('rosterToggleBtn')) {
       $('rosterToggleBtn').addEventListener('click', function () {
@@ -368,7 +373,18 @@ window.SY04 = window.SY04 || {};
       var t = e.target;
       if (t && t.getAttribute && t.getAttribute('data-close')) S.closeHandbook();
     });
+    if ($('glossary')) {
+      $('glossary').addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-close') && S.closeGlossary) S.closeGlossary();
+      });
+    }
     document.addEventListener('keydown', function (e) {
+      if ($('glossary') && !$('glossary').hidden) {
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); S.closeGlossary(); }
+        else if (e.key === 'Tab') S.trapGlossaryFocus(e);
+        return;
+      }
       if ($('handbook').hidden) return;
       if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); S.closeHandbook(); }
       else if (e.key === 'Tab') S.trapFocus(e);
