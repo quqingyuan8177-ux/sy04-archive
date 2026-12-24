@@ -31,8 +31,6 @@ window.SY04 = window.SY04 || {};
   var LD = L.dept || {};
   var HB = W.handbook || {};
   var PRESETS = W.outingPresets || {};
-  var KP = window.KP_RULES_DATA || {};
-  var KP_SK = KP.storageKeys || {};
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   var root = document.documentElement;
@@ -58,7 +56,7 @@ window.SY04 = window.SY04 || {};
   var KEY_MODE = 'sy04.appMode';
 
   function clampLv(n) { return n >= 3 ? 3 : (n === 2 ? 2 : 1); }
-  function clampMode(m) { return (m === 'map' || m === 'trpg' || m === 'larp') ? m : 'archive'; }
+  function clampMode(m) { return (m === 'map' || m === 'larp') ? m : 'archive'; }
   function $(id) { return document.getElementById(id); }
   function txt(v) { return v == null ? '' : String(v); }
   function asList(v) {
@@ -132,37 +130,14 @@ window.SY04 = window.SY04 || {};
     query: '',
     filter: 'all',
     dim: 'all',
-    venue: null,
+    relOpen: false,
+    rosterCollapsed: false,
+    openRosterGroups: { formal: true },
     caidao: null,
     tlFilter: 'all',
     openTiers: {},
     openCases: {},
-    trpgCharId: (function () { for (var i = 0; i < CHARS.length; i++) if (CHARS[i].playable === true) return CHARS[i].id; return null; })(),
-    trpgTarget: 60,
-    trpgSkill: '',
-    trpgLogs: [],
-    banterTag: 'all',
-    kpOpen: store.get(KP_SK.kpOpen || 'sy04.kpOpen') === '1',
-    kpModuleId: store.get(KP_SK.moduleId || 'sy04.kpModuleId') || 'G-01',
-    kpTab: 'scene',
-    kpPlTab: 'plCard',
-    kpSceneIdx: 0,
-    kpSilence: 100,
-    kpCaidao: 0,
-    kpTimerSec: (KP.counters && KP.counters.qingjiao && KP.counters.qingjiao.durationSec) || 180,
-    kpTimerRunning: false,
-    kpTimerExpired: false,
-    kpToast: null,
-    kpDelivered: (function () {
-      try {
-        var raw = store.get(KP_SK.delivered || 'sy04.kpDelivered');
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) { return {}; }
-    })(),
-    kpCopiedId: '',
-    kpCopyStatus: '',
     kpHighlightClause: '',
-    _kpInitialized: false,
     larpMode: false
   };
   var timers = { hint: 0, bulk: 0, ghost: 0, lost: 0, glitch: 0, glitchOff: 0, redact: [], tlRedact: [] };
@@ -193,7 +168,7 @@ window.SY04 = window.SY04 || {};
   }
 
   /* ======================================================================
-     模式切换（档案总览 / 跑团台 / 剧本杀）
+     模式切换（档案总览 / 汐川地图 / 剧本杀）
      ====================================================================== */
   function syncModeView() {
     var mode = clampMode(state.appMode);
@@ -203,13 +178,10 @@ window.SY04 = window.SY04 || {};
     if (app) {
       app.setAttribute('data-mode', mode);
       app.classList.toggle('is-larp-active', mode === 'larp');
-      app.classList.toggle('is-trpg-active', mode === 'trpg');
     }
     var cm = $('cityMap');
-    var kp = $('kpConsole');
     var larp = $('larpStage');
     if (cm) cm.hidden = (mode !== 'map');
-    if (kp) kp.hidden = (mode !== 'trpg');
     if (larp) larp.hidden = (mode !== 'larp');
 
     var ms = $('modeSwitch');
@@ -219,7 +191,6 @@ window.SY04 = window.SY04 || {};
       });
     }
     if (mode === 'map' && S.renderCityMap) S.renderCityMap();
-    if (mode === 'trpg' && S.renderKpConsole) S.renderKpConsole();
     if (mode === 'larp' && S.renderLarpStage) S.renderLarpStage();
   }
 
@@ -319,7 +290,6 @@ window.SY04 = window.SY04 || {};
 
   function renderStaticCopy() {
     if ($('mapNavBtn')) $('mapNavBtn').textContent = txt(UC.mapNavBtn || '汐川地图');
-    if ($('kpNavBtn')) $('kpNavBtn').textContent = txt(KP.navBtnLabel || '跑团台');
     if ($('larpNavBtn')) $('larpNavBtn').textContent = '剧本杀';
     $('handbookBtn').textContent = txt(UC.handbookBtn);
     $('backGateBtn').textContent = txt(UC.backToGateBtn);
@@ -361,6 +331,12 @@ window.SY04 = window.SY04 || {};
     $('gateBtn').addEventListener('click', S.passGate);
     $('backGateBtn').addEventListener('click', S.showGate);
     $('handbookBtn').addEventListener('click', function () { S.openHandbook(); });
+    if ($('rosterToggleBtn')) {
+      $('rosterToggleBtn').addEventListener('click', function () {
+        state.rosterCollapsed = !state.rosterCollapsed;
+        S.renderRoster();
+      });
+    }
 
     var ms = $('modeSwitch');
     if (ms) {

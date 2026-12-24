@@ -17,7 +17,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC_HTML = ROOT / "src" / "index.html"
 ROOT_HTML = ROOT / "index.html"
 DIST_HTML = ROOT / "dist" / "index.html"
-RULES_MD = ROOT / "rules" / "trpg_rules.md"
 
 CSS_ORDER = [
     "src/styles/base.css",
@@ -35,7 +34,6 @@ DATA_ORDER = [
     "data/characters.js",
     "data/relationships.js",
     "data/incidents.js",
-    "data/kp_rules.js",
     "data/city_map.js",
 ]
 
@@ -45,8 +43,6 @@ APP_ORDER = [
     "src/app/dossier.js",
     "src/app/relations.js",
     "src/app/org.js",
-    "src/app/trpg.js",
-    "src/app/kp_console.js",
     "src/app/ledger.js",
     "src/app/handbook.js",
     "src/app/larp_stage.js",
@@ -55,10 +51,10 @@ APP_ORDER = [
 
 REQUIRED_DOM_IDS = [
     "gate", "gateTitle", "gateBtn", "app", "brandTitle", "modeSwitch",
-    "archiveNavBtn", "mapNavBtn", "kpNavBtn", "larpNavBtn", "clearanceSwitch",
+    "archiveNavBtn", "mapNavBtn", "larpNavBtn", "clearanceSwitch",
     "handbookBtn", "backGateBtn", "rosterList", "searchInput", "dept",
     "dossier", "orgMap", "relations", "timeline", "outing",
-    "cityMap", "kpConsole", "larpStage", "handbook", "hbBody"
+    "cityMap", "larpStage", "handbook", "hbBody"
 ]
 
 
@@ -178,11 +174,9 @@ def verify(dist_text: str, module_files: list) -> int:
         if not re.search(rf'\bid=["\']{re.escape(dom_id)}["\']', dist_text):
             errors.append(f"缺少关键 DOM ID: #{dom_id}")
 
-    if not RULES_MD.exists():
-        errors.append(f"缺少规则书文件: {RULES_MD}")
-    for req_mod in ["modules/G-01.js", "modules/R-01.js", "modules/larp_R04.js"]:
+    for req_mod in ["modules/larp_R04.js"]:
         if req_mod not in module_files:
-            errors.append(f"缺少核心模组文件: {req_mod}")
+            errors.append(f"缺少核心剧本杀文件: {req_mod}")
 
     for rel in DATA_ORDER + module_files + APP_ORDER:
         txt = read_utf8(ROOT / rel)

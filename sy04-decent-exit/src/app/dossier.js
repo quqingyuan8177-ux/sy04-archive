@@ -47,28 +47,100 @@
     return out;
   }
 
+  var ROSTER_GROUP_ORDER = ['formal', 'anchor_slot', 'external', 'other_dept', 'liaison', 'guest', 'case_linked'];
+
+  function makeRosterRow(c) {
+    var li = el('li');
+    var active = c.id === state.selectedId;
+    var b = el('button', 'roster-item' + (active ? ' is-active' : '') + (c.group !== 'formal' ? ' is-ext' : ''));
+    b.type = 'button';
+    if (active) b.setAttribute('aria-current', 'true');
+    var top = el('span', 'ri-top');
+    top.appendChild(el('span', 'ri-name', displayName(c)));
+    top.appendChild(el('span', 'ri-id', c.id));
+    b.appendChild(top);
+    var subParts = [];
+    if (c.alias && c.alias.length) subParts.push(c.name);
+    if (c.roleTag) subParts.push(c.roleTag);
+    b.appendChild(el('span', 'ri-sub', subParts.join(' · ')));
+    b.addEventListener('click', function () { selectChar(c.id, true); });
+    li.appendChild(b);
+    return li;
+  }
+
   function renderRoster() {
+    var collapsed = !!state.rosterCollapsed;
+    var rBody = $('rosterBody');
+    var rTog = $('rosterToggleBtn');
+    var rBar = $('rosterCollapsedBar');
+    var rPanel = $('rosterPanel');
+    if (rPanel) rPanel.classList.toggle('is-collapsed', collapsed);
+    if (rTog) {
+      rTog.textContent = collapsed ? '展开名册' : '收起名册';
+      rTog.setAttribute('aria-expanded', String(!collapsed));
+    }
+    if (rBody) rBody.hidden = collapsed;
+    if (rBar) {
+      rBar.hidden = !collapsed;
+      if (collapsed) {
+        var cur = byId(state.selectedId);
+        rBar.textContent = (cur ? ('当前查阅：' + displayName(cur) + '（' + cur.id + '）') : '名册已收起') + ' · 共 ' + CHARS.length + ' 份留档';
+      }
+    }
+    if (collapsed) return;
+
     var list = clear($('rosterList'));
     var items = filteredChars();
+    var q = state.query.replace(/^\s+|\s+$/g, '');
+    var useGrouped = (state.filter === 'all' && !q);
 
-    each(items, function (c) {
-      var li = el('li');
-      var active = c.id === state.selectedId;
-      var b = el('button', 'roster-item' + (active ? ' is-active' : '') + (c.group !== 'formal' ? ' is-ext' : ''));
-      b.type = 'button';
-      if (active) b.setAttribute('aria-current', 'true');
-      var top = el('span', 'ri-top');
-      top.appendChild(el('span', 'ri-name', displayName(c)));
-      top.appendChild(el('span', 'ri-id', c.id));
-      b.appendChild(top);
-      var subParts = [];
-      if (c.alias && c.alias.length) subParts.push(c.name);
-      if (c.roleTag) subParts.push(c.roleTag);
-      b.appendChild(el('span', 'ri-sub', subParts.join(' · ')));
-      b.addEventListener('click', function () { selectChar(c.id, true); });
-      li.appendChild(b);
-      list.appendChild(li);
-    });
+    if (useGrouped && items.length) {
+      if (!state.openRosterGroups) state.openRosterGroups = { formal: true };
+      var buckets = {};
+      each(items, function (c) {
+        var g = c.group || 'guest';
+        if (!buckets[g]) buckets[g] = [];
+        buckets[g].push(c);
+      });
+      var orderedGroups = ROSTER_GROUP_ORDER.slice();
+      each(keys(buckets), function (gk) {
+        if (orderedGroups.indexOf(gk) === -1) orderedGroups.push(gk);
+      });
+
+      each(orderedGroups, function (gk) {
+        var grpItems = buckets[gk];
+        if (!grpItems || !grpItems.length) return;
+        var isOpen = !!state.openRosterGroups[gk];
+        var gLi = el('li', 'roster-group' + (isOpen ? ' is-open' : ''));
+        var gLabel = US[FILTER_KEYS[gk]] || (L.groupBadges && L.groupBadges[gk]) || gk;
+        var gBtn = el('button', 'roster-group-hdr');
+        gBtn.type = 'button';
+        gBtn.setAttribute('aria-expanded', String(isOpen));
+        gBtn.appendChild(el('span', 'rg-name', gLabel));
+        var gRight = el('span', 'rg-right');
+        gRight.appendChild(el('span', 'rg-count', String(grpItems.length)));
+        gRight.appendChild(el('span', 'rg-arrow', isOpen ? '▾' : '▸'));
+        gBtn.appendChild(gRight);
+        gBtn.addEventListener('click', function () {
+          state.openRosterGroups[gk] = !state.openRosterGroups[gk];
+          renderRoster();
+        });
+        gLi.appendChild(gBtn);
+
+        if (isOpen) {
+          var subUl = el('ul', 'roster-group-body');
+          each(grpItems, function (c) {
+            subUl.appendChild(makeRosterRow(c));
+          });
+          gLi.appendChild(subUl);
+        }
+        list.appendChild(gLi);
+      });
+    } else {
+      each(items, function (c) {
+        list.appendChild(makeRosterRow(c));
+      });
+    }
 
     var gNote = $('externalNote');
     var noteMap = {
@@ -105,21 +177,15 @@
   }
 
   function selectChar(id, scrollOnMobile) {
-    if (!byId(id)) return;
+    var picked = byId(id);
+    if (!picked) return;
     clearRedactTimers('redact');
     state.selectedId = id;
+    if (!state.openRosterGroups) state.openRosterGroups = { formal: true };
+    if (picked.group) state.openRosterGroups[picked.group] = true;
     renderRoster();
-    var picked = byId(id);
-    if (picked && picked.playable === true) {
-      state.trpgCharId = id;
-      state.trpgSkill = '';
-      if (picked.metrics && picked.metrics.length) {
-        state.trpgTarget = Number(picked.metrics[0][isDark() ? 'v3' : 'v1']) || 60;
-      }
-    }
     renderDossier();
     S.markRelSelection();
-    S.renderTrpgDesk();
     if (scrollOnMobile && window.innerWidth <= 900) {
       var dz = $('dossier');
       if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
@@ -422,20 +488,7 @@
       var trCard = el('section', 'trpg-char-card');
       var trHead = el('div', 'trpg-char-head');
       trHead.appendChild(el('h3', 'sec-title trpg-char-title', c.playable === true ? L.trpgCardTitle : L.trpgNpcCardTitle));
-      if (c.playable === true) {
-        var rBtn = el('button', 'btn-line trpg-jump-btn', L.trpgRollShortcut);
-        rBtn.type = 'button';
-        rBtn.addEventListener('click', function () {
-          state.trpgCharId = c.id;
-          state.trpgSkill = '';
-          if (c.metrics && c.metrics.length) state.trpgTarget = Number(c.metrics[0][isDark() ? 'v3' : 'v1']) || 60;
-          if (S.setAppMode) S.setAppMode('trpg');
-          else if (S.renderKpConsole) S.renderKpConsole();
-        });
-        trHead.appendChild(rBtn);
-      } else {
-        trHead.appendChild(el('span', 'tl-badge', L.npcBadge));
-      }
+      trHead.appendChild(el('span', 'tl-badge', c.playable === true ? (L.playableBadge || '常驻核心') : L.npcBadge));
       trCard.appendChild(trHead);
 
       var tdl = el('dl', 'def-dl trpg-dl');

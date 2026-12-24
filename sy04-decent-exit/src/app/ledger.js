@@ -365,11 +365,12 @@
   }
 
   /* ======================================================================
-     团建去向推演
+     常去地点与团建去向备忘录（只读记录）
      ====================================================================== */
   function renderOuting() {
     var sec = clear($('outing'));
     var venues = UO.venues || {};
+    var vKeys = keys(venues);
 
     var head = el('div', 'out-head');
     var hl = el('div');
@@ -380,53 +381,47 @@
     sec.appendChild(head);
     sec.appendChild(el('p', 'out-intro', UO.intro));
 
-    var vb = el('div', 'venues');
-    vb.setAttribute('role', 'group');
-    vb.setAttribute('aria-label', txt(UO.title));
-    each(keys(venues), function (k) {
-      var b = el('button', 'venue-btn', venues[k]);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(state.venue === k));
-      b.addEventListener('click', function () {
-        state.venue = k;
-        renderOuting();
-        var res = $('outing').querySelector('.out-result');
-        if (res && !reduced()) res.classList.add('is-in');
-      });
-      vb.appendChild(b);
-    });
-    sec.appendChild(vb);
+    var cd = hasEgg('caidao_alert');
+    var grid = el('div', 'outing-memo-grid');
+    each(vKeys, function (k) {
+      var preset = PRESETS[k];
+      if (!preset) return;
+      var comp = txt(preset.compatibility);
+      var tone = (comp.indexOf('极高') !== -1) ? ' is-safe' : ((comp.indexOf('高危') !== -1 || comp.indexOf('极低') !== -1) ? ' is-warn' : '');
+      var card = el('article', 'outing-memo-card' + tone);
 
-    var res = el('div', 'out-result');
-    res.setAttribute('aria-live', 'polite');
-    var preset = state.venue ? PRESETS[state.venue] : null;
-    if (!preset) {
-      res.appendChild(el('p', 'out-empty', UO.promptEmpty));
-    } else {
-      var dl = el('dl', 'out-dl');
-      dl.appendChild(el('dt', null, L.compatibility));
-      dl.appendChild(el('dd', null, preset.compatibility));
-      dl.appendChild(el('dt', null, UO.roomSplitLabel));
-      var dd = el('dd');
+      var ch = el('div', 'outing-memo-head');
+      ch.appendChild(el('h3', 'outing-memo-title', venues[k]));
+      ch.appendChild(el('span', 'outing-memo-compat', txt(L.compatibility) + '：' + comp));
+      card.appendChild(ch);
+
+      var dl = el('dl', 'outing-memo-dl');
+      var r1 = el('div', 'outing-memo-row');
+      r1.appendChild(el('dt', null, UO.roomSplitLabel));
+      var dd1 = el('dd');
       var sl = el('ul', 'split-list');
       each(txt(preset.split).split('|'), function (part) {
         part = part.replace(/^\s+|\s+$/g, '');
         if (part) sl.appendChild(el('li', null, part));
       });
-      dd.appendChild(sl);
-      dl.appendChild(dd);
-      dl.appendChild(el('dt', null, UO.triggerLabel));
-      dl.appendChild(el('dd', null, preset.events));
-      res.appendChild(dl);
+      dd1.appendChild(sl);
+      r1.appendChild(dd1);
+      dl.appendChild(r1);
 
-      var cd = hasEgg('caidao_alert');
-      if (cd && cd.easterEggData && cd.easterEggData.alertVenue === state.venue) {
+      var r2 = el('div', 'outing-memo-row');
+      r2.appendChild(el('dt', null, UO.triggerLabel));
+      r2.appendChild(el('dd', null, preset.events));
+      dl.appendChild(r2);
+      card.appendChild(dl);
+
+      if (cd && cd.easterEggData && cd.easterEggData.alertVenue === k) {
         var al = el('p', 'out-alert');
         al.appendChild(S.makePressure(true));
-        res.appendChild(al);
+        card.appendChild(al);
       }
-    }
-    sec.appendChild(res);
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
 
     sec.appendChild(el('p', 'out-foot', UO.disclaimer));
     if (isDark()) sec.appendChild(el('p', 'out-foot out-foot--lv3', UO.lv3Footnote));

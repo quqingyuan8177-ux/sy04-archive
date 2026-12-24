@@ -50,7 +50,7 @@
     <p class="gate-corner gate-corner--br" id="gateFootRight"></p>
   </div>
 
-  <!-- ===== 主界面（四模式：档案总览 / 汐川地图 / 跑团台 / 剧本杀） ===== -->
+  <!-- ===== 主界面（三模式：档案总览 / 汐川地图 / 剧本杀） ===== -->
   <div id="app" class="app" data-mode="archive" hidden>
     <header class="topbar">
       <div class="brand">
@@ -61,7 +61,6 @@
         <div class="mode-switch" id="modeSwitch" role="group" aria-label="工作模式切换">
           <button id="archiveNavBtn" class="mode-btn" type="button" data-mode="archive" aria-pressed="true">档案总览</button>
           <button id="mapNavBtn" class="mode-btn" type="button" data-mode="map" aria-pressed="false">汐川地图</button>
-          <button id="kpNavBtn" class="mode-btn" type="button" data-mode="trpg" aria-pressed="false">跑团台</button>
           <button id="larpNavBtn" class="mode-btn" type="button" data-mode="larp" aria-pressed="false">剧本杀</button>
         </div>
         <div class="clearance" id="clearanceSwitch" role="group"></div>
@@ -74,17 +73,25 @@
     <!-- 模式一：档案总览 -->
     <main class="layout archive-only">
       <aside class="side-col">
-        <section class="panel roster">
-          <p class="kicker" id="rosterKicker"></p>
-          <h2 class="panel-title" id="rosterTitle"></h2>
-          <div class="search">
-            <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false">
-            <button id="searchClear" class="search-clear" type="button" hidden></button>
+        <section class="panel roster" id="rosterPanel">
+          <div class="roster-head">
+            <div>
+              <p class="kicker" id="rosterKicker"></p>
+              <h2 class="panel-title" id="rosterTitle"></h2>
+            </div>
+            <button id="rosterToggleBtn" class="btn-line roster-tog-btn" type="button" aria-expanded="true"></button>
           </div>
-          <div class="tabs" id="rosterFilters" role="group"></div>
-          <p class="external-note" id="externalNote" hidden></p>
-          <ul class="roster-list" id="rosterList"></ul>
-          <div class="empty-state" id="rosterEmpty" hidden></div>
+          <p class="roster-collapsed-bar" id="rosterCollapsedBar" hidden></p>
+          <div class="roster-body" id="rosterBody">
+            <div class="search">
+              <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false">
+              <button id="searchClear" class="search-clear" type="button" hidden></button>
+            </div>
+            <div class="tabs" id="rosterFilters" role="group"></div>
+            <p class="external-note" id="externalNote" hidden></p>
+            <ul class="roster-list" id="rosterList"></ul>
+            <div class="empty-state" id="rosterEmpty" hidden></div>
+          </div>
         </section>
         <section class="panel dept" id="dept"></section>
       </aside>
@@ -100,10 +107,7 @@
     <!-- 模式二：汐川市测绘与态势地图 -->
     <section class="panel wide city-map" id="cityMap" hidden></section>
 
-    <!-- 模式三：精简一体化跑团台（KP 主持幕布 + 4-PL 检定骰盘 + 桌边梗库） -->
-    <section class="panel wide kp-console" id="kpConsole" hidden></section>
-
-    <!-- 模式四：剧本杀分幕防剧透工作台 -->
+    <!-- 模式三：剧本杀分幕防剧透工作台 -->
     <section class="panel wide larp-stage" id="larpStage" hidden></section>
 
     <footer class="site-footer">
@@ -126,18 +130,13 @@
   <script src="../data/characters.js"></script>
   <script src="../data/relationships.js"></script>
   <script src="../data/incidents.js"></script>
-  <script src="../data/kp_rules.js"></script>
   <script src="../data/city_map.js"></script>
-  <script src="../modules/G-01.js"></script>
-  <script src="../modules/R-01.js"></script>
   <script src="../modules/larp_R04.js"></script>
   <script src="app/main.js"></script>
   <script src="app/gate.js"></script>
   <script src="app/dossier.js"></script>
   <script src="app/relations.js"></script>
   <script src="app/org.js"></script>
-  <script src="app/trpg.js"></script>
-  <script src="app/kp_console.js"></script>
   <script src="app/ledger.js"></script>
   <script src="app/handbook.js"></script>
   <script src="app/larp_stage.js"></script>

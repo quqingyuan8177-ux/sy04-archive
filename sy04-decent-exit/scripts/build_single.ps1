@@ -9,7 +9,6 @@ $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $SrcHtml = Join-Path $Root "src\index.html"
 $RootHtml = Join-Path $Root "index.html"
 $DistHtml = Join-Path $Root "dist\index.html"
-$RulesMd = Join-Path $Root "rules\trpg_rules.md"
 
 $CssOrder = @(
   "src\styles\base.css",
@@ -27,7 +26,6 @@ $DataOrder = @(
   "data\characters.js",
   "data\relationships.js",
   "data\incidents.js",
-  "data\kp_rules.js",
   "data\city_map.js"
 )
 
@@ -43,8 +41,6 @@ $AppOrder = @(
   "src\app\dossier.js",
   "src\app\relations.js",
   "src\app\org.js",
-  "src\app\trpg.js",
-  "src\app\kp_console.js",
   "src\app\ledger.js",
   "src\app\handbook.js",
   "src\app\larp_stage.js",
@@ -53,10 +49,10 @@ $AppOrder = @(
 
 $RequiredDomIds = @(
   "gate", "gateTitle", "gateBtn", "app", "brandTitle", "modeSwitch",
-  "archiveNavBtn", "mapNavBtn", "kpNavBtn", "larpNavBtn", "clearanceSwitch",
+  "archiveNavBtn", "mapNavBtn", "larpNavBtn", "clearanceSwitch",
   "handbookBtn", "backGateBtn", "rosterList", "searchInput", "dept",
   "dossier", "orgMap", "relations", "timeline", "outing",
-  "cityMap", "kpConsole", "larpStage", "handbook", "hbBody"
+  "cityMap", "larpStage", "handbook", "hbBody"
 )
 
 function Read-Utf8($path) {
@@ -102,7 +98,6 @@ foreach ($lit in @("安序综合托管服务有限公司", "AXCS", "AnXu Custody
 foreach ($domId in $RequiredDomIds) {
   if ($out -notmatch "id=[`"']$domId[`"']") { $errors.Add("缺少 DOM ID: #$domId") }
 }
-if (-not (Test-Path $RulesMd)) { $errors.Add("缺少 rules/trpg_rules.md") }
 
 if ($errors.Count -gt 0) {
   Write-Host "[FAIL] 校验未通过:" -ForegroundColor Red

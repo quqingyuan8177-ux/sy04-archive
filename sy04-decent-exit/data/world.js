@@ -147,7 +147,7 @@ window.WORLD_DATA = {
       hoverHint: "确认本人非无辜访客",
       verifySequence: ["正在核对工牌与对外马甲……", "跨区协作状态：正常", "准予通行"],
       footerLeft: "AXCS 内部留档 · 差旅与打火机报销请附原始票据提交 SY-03 内审",
-      footerRight: "AXCS ·《体面收尾指南》· 跑团与剧本杀档案"
+      footerRight: "AXCS ·《体面收尾指南》· 内部档案与剧本杀"
     },
     lv3: {
       topLeft: "SY-04 // 越界档案入口",
@@ -185,7 +185,6 @@ window.WORLD_DATA = {
       backToGateBtn: "退回消防门外",
       orgNavBtn: "四司架构",
       mapNavBtn: "汐川地图",
-      trpgNavBtn: "跑团台",
       timelineNavBtn: "事件台账",
       handbookBtn: "员工须知"
     },
@@ -201,12 +200,12 @@ window.WORLD_DATA = {
       filterLiaison: "CIV 对接普通人",
       filterGuest: "GUEST 共友 / 旧识",
       filterCaseLinked: "CASE 涉案 / 旧缘",
-      formalNote: "本组 4 名同事为跑团唯一可选 PL 角色；每人均配有对外普通职场马甲。",
+      formalNote: "本组 4 名同事为常驻核心成员及剧本杀固定 4 席；每人均配有对外普通职场马甲。",
       anchorNote: "4F 靠门第五张桌（方案 B 一桌双层锚点，不入 4 PL 可选池）：公开面为鱼哥（EXT-02）赴澳留守工位，暗层抽屉与旧缓存渗出前任陈延半年前的封存残档。",
-      externalNote: "编外人员不参与跑团 PL 代入，仅作场外顾问 / 远程 NPC 轻量建档。",
+      externalNote: "编外人员不占核心 4 席，仅作场外顾问 / 远程 NPC 轻量建档。",
       otherDeptNote: "含 SY-04 上司俞sir 以及 SY-01（磐固）/ SY-02（灰镜）/ SY-03（衡度）开放人设槽位，后续可直接替换为现实朋友人设。",
       liaisonNote: "与四家壳公司日常对接的普通社会人员（物业、律所、公证、殡仪、旧货贩等），默认不知晓里层异常，可随时替换。",
-      guestNote: "外围共友与旧识好友独立建档，不隶属四司也不一定知情，随时可往任意独立跑团/剧本杀里插。",
+      guestNote: "外围共友与旧识好友独立建档，不隶属四司也不一定知情，随时可往档案事件或剧本杀里挂载。",
       caseLinkedNote: "委托人、前任、第三方组织成员等涉案 / 旧缘人物独立归档，按事件编号挂接即可。"
     },
     emptyState: {
@@ -297,7 +296,7 @@ window.WORLD_DATA = {
     charts: {
       metricsTitleLv1: "常规评估维度",
       metricsTitleLv3: "非战力收束评估（表层 / 里层对照）",
-      metricsDisclaimer: "注：可直接作为跑团 D100 检定参考阈值；「跑团台」仅开放 4 名正式同事 PL 一键带入。",
+      metricsDisclaimer: "注：反映各成员在表层日常与里层收束现场的特质对照，仅供档案查阅与剧本杀代入参考。",
       relationsTitle: "核心人员交叉连线图",
       relationsSubtitle: "同一组人换个场景便会重新洗牌。点选下列维度以高亮对应关系：",
       relationsDimensions: {
@@ -310,7 +309,10 @@ window.WORLD_DATA = {
       },
       relationsHintLv1: "部分灰色虚线需提高权限后显示。",
       relationsHintLv3: "虚线所标关系请勿在办公室公开场合提及。",
-      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 PL、第五张桌（鱼哥留守位 / 暗层前任残档锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友及涉案人物不占主图。"
+      relationsCoreOnlyNote: "主拓扑图仅展示 SY-04 核心 4 人、第五张桌（鱼哥留守位 / 暗层前任残档锚点）及 EXT 长期编外；兄弟部门、对接普通人、共友（如大倪）及涉案人物通过档案关联词条与事件台账挂接。",
+      relationsExpandBtn: "展开关系图",
+      relationsCollapseBtn: "收起关系图",
+      relationsCollapsedHint: "默认折叠以保持档案页简洁；点右侧按钮可展开查看核心成员与编外的多维连线。"
     },
     org: {
       kicker: "FOUR SHELL COMPANIES // XICHUAN DISTRICTS",
@@ -336,18 +338,19 @@ window.WORLD_DATA = {
       deptPhoneTag: "专线："
     },
     outingSimulator: {
-      title: "团建与外勤后去向推演",
-      subtitle: "人员兼容性测算（非强制，但建议出勤前看一眼）",
-      intro: "本组正式员工在烟瘾、酒量、体能与噪音耐受上几乎不存在交集。点选拟前往的场地，可预演分房方案、潜在吐槽点及触发事件。",
-      promptEmpty: "请点选上方任意场地以查看推演结果。",
-      disclaimer: "注：清吧与 KTV 系目前实测唯一兼容全部正式成员的场地。若强行安排其他去向，由此产生的打火机损耗、低气压抱怨及合照纠纷，SY-03 衡度内审概不报销。",
+      title: "常去地点与团建去向备忘录",
+      subtitle: "内部只读备忘（出勤收尾 / 聚餐选址速查，无互动推演）",
+      intro: "本组在烟瘾、酒量、体能与噪音耐受上几乎不存在交集，外加共友聚餐偶发酒后事故，现将大家常去或可能前往的去向汇总为只读备忘录供日常查阅。",
+      promptEmpty: "暂无备忘条目。",
+      disclaimer: "注：清吧与 KTV 系目前实测唯一 100% 兼容全部正式成员的安全去向；若约上共友大倪（GUEST-01）吃宵夜，切记严格控酒。",
       lv3Footnote: "补充备注：聚餐并非浪费经费。只要这几个人还在抱怨啤酒太贵、走路太累或别人太吵，通常说明他们暂时还没滑向另一边。",
-      triggerLabel: "预计触发事项",
+      triggerLabel: "常见状况 / 注意事项",
       roomSplitLabel: "人员分流",
       venues: {
-        netcafe: "网吧",
         clearbar: "清吧",
         ktv: "KTV",
+        nightstall: "大排档 / 夜间宵夜摊",
+        netcafe: "网吧",
         club: "夜店",
         akiba: "动漫街 / 秋叶原"
       }
@@ -540,15 +543,15 @@ window.WORLD_DATA = {
       clausesTitle: "附录 · 补充条款",
       caidaoStateTitle: "体力状态监测",
       relationsKicker: "CROSS-REFERENCE",
-      outingKicker: "OUTING FORECAST",
+      outingKicker: "VENUE MEMO // READ-ONLY",
       timelineKicker: "INCIDENT LEDGER // G / D / R",
       trpgKicker: "4-PL TERMINAL // D100",
-      trpgCardTitle: "跑团角色卡（PL 专用）",
+      trpgCardTitle: "剧本杀 / 角色参考卡（4 人常驻）",
       trpgNpcCardTitle: "NPC / 场外功能定位",
       trpgPosition: "职能位",
       trpgPassive: "固有被动",
       trpgFlaw: "减值 / 雷区",
-      trpgSecretTask: "私密任务（KP / 本人）",
+      trpgSecretTask: "私密底牌 / 暗线参考（DM / Lv.3）",
       trpgHandoutTitle: "线索卡 / 现场残档（Handout）",
       trpgHandoutLocked: "线索卡封存中（需 Lv.{lv} 解锁）",
       trpgRollShortcut: "带入该 PL 数值检定",
@@ -663,6 +666,11 @@ window.WORLD_DATA = {
   },
 
   outingPresets: {
+    nightstall: {
+      compatibility: "中高（需严格控酒）",
+      split: "全员可凑一桌；偶尔会顺手摇上外围共友大倪（GUEST-01）一块吃烤串，狼与青椒顺路在桌边分红利群",
+      events: "无酒或少酒时氛围极佳，顺带能向大倪打听后半夜风俗街与灰区动静；一旦喝超三瓶啤酒且大倪低头摸手机，青椒与航航立即触发 G-24 一级工伤预警。"
+    },
     netcafe: {
       compatibility: "中等（需分房）",
       split: "狼 + 青椒：单独开双人抽烟包间（否则狼会频繁推门进出） | 菜刀 + 航哥：禁烟大厅连坐",

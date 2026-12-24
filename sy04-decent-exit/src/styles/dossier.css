@@ -955,3 +955,155 @@
   color: var(--ink);
 }
 
+/* ==========================================================================
+   折叠式核心关系图 & 只读常去地点备忘录
+   ========================================================================== */
+.rel-toggle-btn {
+  margin-top: 0;
+  padding: 6px 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.rel-collapsed-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.outing-memo-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.outing-memo-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-2);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.outing-memo-card.is-safe { border-left-color: var(--brass); }
+.outing-memo-card.is-warn { border-left-color: var(--accent); }
+.outing-memo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.outing-memo-title {
+  font-family: var(--f-serif);
+  font-size: 16px;
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.outing-memo-compat {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--brass);
+}
+.outing-memo-card.is-warn .outing-memo-compat { color: var(--accent); }
+.outing-memo-dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.outing-memo-row dt {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+  margin-bottom: 2px;
+}
+.outing-memo-row dd {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .outing-memo-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   左侧人员名册折叠与分组手风琴
+   ========================================================================== */
+.roster-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.roster-tog-btn {
+  margin-top: 2px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  flex: none;
+}
+.roster-collapsed-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.roster-group {
+  border-bottom: 1px solid var(--line);
+}
+.roster-group-hdr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 6px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.roster-group-hdr:hover, .roster-group-hdr:focus-visible {
+  color: var(--ink);
+  background: rgba(127, 120, 108, .06);
+}
+.roster-group.is-open > .roster-group-hdr {
+  color: var(--ink);
+  border-bottom: 1px dashed var(--line);
+}
+.rg-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.rg-count {
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+.rg-arrow {
+  color: var(--accent);
+  font-size: 11px;
+}
+.roster-group-body .roster-item:last-child {
+  border-bottom: 0;
+}

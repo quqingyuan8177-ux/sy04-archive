@@ -399,24 +399,25 @@
       var lmG = sv('g', { 'class': 'cm-layer-landmarks' });
       each(asList(data.landmarks), function (lm) {
         var isSel = sel.type === 'landmark' && sel.id === lm.id;
-        var showDeep = dark || (lm.clearance || 1) <= lv;
+        var showDeep = dark || !!lm.hideLinksLv1 || (lm.clearance || 1) <= lv;
+        var lmKind = (dark && lm.kindLv3) ? lm.kindLv3 : (lm.kind || 'life');
         var labelText = dark ? lm.nameLv3 : lm.nameLv1;
         var g = sv('g', {
-          'class': 'cm-clickable cm-lm kind-' + (lm.kind || 'life') + (isSel ? ' is-selected' : ''),
+          'class': 'cm-clickable cm-lm kind-' + lmKind + (isSel ? ' is-selected' : ''),
           transform: 'translate(' + lm.x + ' ' + lm.y + ')',
           tabindex: '0',
           role: 'button',
           'aria-label': labelText
         });
-        if (lm.kind === 'intel') {
+        if (lmKind === 'intel') {
           g.appendChild(sv('polygon', { points: '0,-9 8,0 0,9 -8,0', 'class': 'cm-lm-shape kind-intel' }));
           g.appendChild(sv('circle', { cx: 0, cy: 0, r: 2.5, 'class': 'cm-lm-core-intel' }));
-        } else if (lm.kind === 'case') {
+        } else if (lmKind === 'case') {
           g.appendChild(sv('polygon', { points: '0,-8 7,5 -7,5', 'class': 'cm-lm-shape kind-case' }));
-        } else if (lm.kind === 'liaison') {
+        } else if (lmKind === 'liaison') {
           g.appendChild(sv('rect', { x: -5.5, y: -5.5, width: 11, height: 11, 'class': 'cm-lm-shape kind-liaison' }));
         } else {
-          g.appendChild(sv('circle', { cx: 0, cy: 0, r: 5.5, 'class': 'cm-lm-shape kind-' + (lm.kind || 'life') }));
+          g.appendChild(sv('circle', { cx: 0, cy: 0, r: 5.5, 'class': 'cm-lm-shape kind-' + lmKind }));
         }
         g.appendChild(sv('text', {
           x: lm.labelDx || 12,
@@ -567,7 +568,7 @@
       row('业务职能', dark ? item.roleLv3 : item.roleLv1);
       if (dark || item.deptCode !== 'SY-04') row('跨区关系', item.rivalryNote);
     } else if (sel.type === 'landmark') {
-      row('所在位置', item.address);
+      row('所在位置', (!dark && item.addressLv1) ? item.addressLv1 : item.address);
       row('地点概况', dark ? item.descLv3 : item.descLv1);
     } else if (sel.type === 'rivalry') {
       row('关系性质', item.shortLabel);
@@ -580,9 +581,10 @@
     }
     box.appendChild(dl);
 
-    /* 关联跳转按钮（直达人员槽位或事件台账） */
+    /* 关联跳转按钮（直达人员槽位或事件台账；Lv.1 伪装地标不提前泄露里层关联） */
+    var hideLinks = !!(item.hideLinksLv1 && !dark);
     var acts = el('div', 'cm-ins-acts');
-    if (item.charId && S.byId && S.byId(item.charId)) {
+    if (!hideLinks && item.charId && S.byId && S.byId(item.charId)) {
       var ch = S.byId(item.charId);
       var bCh = el('button', 'btn-line cm-ins-btn', '查看关联人物 / 槽位：' + S.displayName(ch));
       bCh.type = 'button';
@@ -594,12 +596,21 @@
       });
       acts.appendChild(bCh);
     }
-    if (item.cases && item.cases.length) {
+    if (!hideLinks && item.cases && item.cases.length) {
+      var tlCases = asList(S.TL && S.TL.cases);
       each(item.cases, function (cid) {
+        var cObj = null;
+        for (var ci = 0; ci < tlCases.length; ci++) {
+          if (tlCases[ci].id === cid) { cObj = tlCases[ci]; break; }
+        }
+        if (cObj && (cObj.clearance || 1) > state.clearance) return;
         var bCase = el('button', 'btn-line cm-ins-btn', '关联案件 ' + cid);
         bCase.type = 'button';
         bCase.addEventListener('click', function () {
           state.tlFilter = 'all';
+          if (!state.openTiers) state.openTiers = {};
+          var tCode = (cObj && (cObj.tier || cObj.tierActual)) || cid.charAt(0) || 'G';
+          state.openTiers[tCode] = true;
           state.openCases[cid] = true;
           if (S.setAppMode) S.setAppMode('archive', { noScroll: true });
           if (S.renderTimeline) S.renderTimeline();

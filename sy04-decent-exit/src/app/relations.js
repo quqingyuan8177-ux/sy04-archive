@@ -48,13 +48,28 @@
     var dims = UCH.relationsDimensions || {};
     if (state.dim !== 'all' && !dims[state.dim]) state.dim = 'all';
 
+    var isOpen = !!state.relOpen;
     var head = el('div', 'rel-head');
     var hl = el('div');
     hl.appendChild(el('p', 'kicker', L.relationsKicker));
     hl.appendChild(el('h2', 'panel-title', UCH.relationsTitle));
-    hl.appendChild(el('p', 'panel-sub', UCH.relationsSubtitle));
+    hl.appendChild(el('p', 'panel-sub', isOpen ? UCH.relationsSubtitle : (UCH.relationsCollapsedHint || UCH.relationsSubtitle)));
     head.appendChild(hl);
+
+    var togBtn = el('button', 'btn-line rel-toggle-btn', isOpen ? (UCH.relationsCollapseBtn || '收起关系图') : (UCH.relationsExpandBtn || '展开关系图'));
+    togBtn.type = 'button';
+    togBtn.setAttribute('aria-expanded', String(isOpen));
+    togBtn.addEventListener('click', function () {
+      state.relOpen = !state.relOpen;
+      renderRelations();
+    });
+    head.appendChild(togBtn);
     sec.appendChild(head);
+
+    if (!isOpen) {
+      sec.appendChild(el('p', 'rel-collapsed-note', UCH.relationsCoreOnlyNote || UCH.relationsCollapsedHint));
+      return;
+    }
 
     var filters = el('div', 'dim-filters');
     filters.setAttribute('role', 'group');
