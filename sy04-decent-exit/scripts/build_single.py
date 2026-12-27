@@ -105,6 +105,8 @@ def check_js_balance(code: str, label: str):
                     i += 1
                     break
                 if code[i] == "\n":
+                    if q in ('"', "'"):
+                        return f"字符串语法错误 ({label}:{line}): {q}...{q} 内出现未转义换行符"
                     line += 1
                 i += 1
             continue

@@ -465,8 +465,8 @@ window.CITY_MAP_DATA = {
       nameLv1: "汐川空港 T2 国际到达厅", nameLv3: "空港 T2 · R-10 / 离岸挂账总阀",
       address: "汐川市 西海空港区 · 二号国际航站楼到达厅与快件清关口", clearance: 1, charId: "EXT-02",
       descLv1: "汐川国际航班进港大厅与跨境快件清关窗口，全天人流繁忙。",
-      descLv3: "【离岸挂账核心接口】R-10《空港 T2 离岸挂账包裹》爆发点：连接澳洲鱼哥（EXT-02）、西海雾港旧线与汐川 4F 第五张桌的跨海总阀。",
-      cases: ["R-10"]
+      descLv3: "【离岸挂账核心接口】R-10《空港 T2 离岸挂账包裹》爆发点：连接澳洲鱼哥（EXT-02）、西海雾港旧线与汐川 4F 第五张桌的跨海总阀；亦是 SY-04 四人往返东埠出差旅游（G-27）的起降口。",
+      cases: ["R-10", "G-27"]
     },
     {
       id: "LM-BRIDGE", kind: "case", lodTier: 2, x: 206, y: 585, labelDx: 12, labelDy: -10, godotSceneTag: "scene_sea_bridge",
