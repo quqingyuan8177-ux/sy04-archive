@@ -168,6 +168,10 @@
     }
   }
 
+  function plLabel(pl) {
+    return pl && pl.name ? (txt(pl.alias) + '（' + txt(pl.name) + '）') : txt(pl ? pl.alias : '');
+  }
+
   function findPlayer(script, seatId) {
     var pls = asList(script && script.seats && script.seats.players);
     for (var i = 0; i < pls.length; i++) {
@@ -180,7 +184,7 @@
     var lines = [];
     lines.push('========================================');
     lines.push('【剧本杀个人本】' + txt(script.id) + '《' + txt(script.title) + '》');
-    lines.push('席位：' + txt(pl.id) + '｜' + txt(pl.alias) + '（' + txt(pl.name) + '）');
+    lines.push('席位：' + txt(pl.id) + '｜' + plLabel(pl));
     lines.push('职能定位：' + txt(pl.roleTitle));
     lines.push('对外马甲：' + txt(pl.coverRole));
     lines.push('席位进入口令：' + txt(pl.passcode));
@@ -326,7 +330,7 @@
 
     grid.appendChild(makeSeatCard('dm', dmInfo.tag || 'DM // HOST', dmInfo.label || 'DM 主持总控', dmInfo.hint || '分幕放行、线索投放、纯文本导出与复盘真相', true));
     each(asList(script.seats && script.seats.players), function (pl) {
-      grid.appendChild(makeSeatCard(pl.id, pl.id + ' // PL', pl.alias + '（' + pl.name + '）', pl.roleTitle || pl.coverRole || '', false));
+      grid.appendChild(makeSeatCard(pl.id, pl.id + ' // PL', plLabel(pl), pl.roleTitle || pl.coverRole || '', false));
     });
     wrap.appendChild(grid);
 
@@ -339,7 +343,7 @@
       } else {
         var targetPl = findPlayer(script, state.larpPendingSeat);
         if (targetPl) {
-          targetLabel = targetPl.alias + '（' + targetPl.name + '）';
+          targetLabel = plLabel(targetPl);
           expectedPin = txt(targetPl.passcode);
         }
       }
@@ -408,7 +412,7 @@
     var sBar = el('div', 'larp-session-bar');
     var sId = el('div', 'larp-session-id');
     sId.appendChild(el('span', 'tl-badge tl-badge--module', pl.id));
-    sId.appendChild(el('strong', 'larp-session-name', '当前席位：' + pl.alias + '（' + pl.name + '）'));
+    sId.appendChild(el('strong', 'larp-session-name', '当前席位：' + plLabel(pl)));
     sId.appendChild(el('span', 'tl-badge', pl.coverRole || pl.roleTitle));
     sBar.appendChild(sId);
 

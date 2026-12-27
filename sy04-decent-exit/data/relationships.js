@@ -11,7 +11,7 @@ window.RELATIONSHIPS = [
 
   /* ---- 抽烟与禁烟 ---- */
   { source: "SY04-01", target: "SY04-03", dimension: "smoking", label: "门口冒烟联盟 / 网吧单开包间", minClearance: 1, dashed: false },
-  { source: "SY04-02", target: "SY04-04", dimension: "smoking", label: "禁烟连坐（菜刀嫌呛常喷除味剂）", minClearance: 1, dashed: false },
+  { source: "SY04-02", target: "SY04-04", dimension: "smoking", label: "禁烟连坐（溜冰嫌呛常喷除味剂）", minClearance: 1, dashed: false },
 
   /* ---- 前锋高速 / 残血掉队 ---- */
   { source: "SY04-03", target: "SY04-04", dimension: "stamina", label: "高速前锋 / 爱拍照", minClearance: 1, dashed: false },
@@ -24,7 +24,7 @@ window.RELATIONSHIPS = [
   { source: "SY04-03", target: "SY04-01", dimension: "acg", label: "“认罪选手”与“冷面拍板人”（滑跪 ↔ 兜底）", minClearance: 1, dashed: false },
 
   /* ---- 旧交与未披露暗线 ---- */
-  { source: "SY04-01", target: "EXT-01", dimension: "secrets", label: "发小（知狼旧态）· 极简 ok / okok 同频", minClearance: 2, dashed: true },
+  { source: "SY04-01", target: "EXT-01", dimension: "secrets", label: "发小（知犬旧态）· 极简 ok / okok 同频", minClearance: 2, dashed: true },
   { source: "SY04-02", target: "EXT-02", dimension: "secrets", label: "跨半球护短铁哥们", minClearance: 2, dashed: true },
   { source: "SY04-01", target: "SY04-03", dimension: "secrets", label: "缓步台实为私密复盘据点", minClearance: 2, dashed: true },
   { source: "SY04-01", target: "SY04-04", dimension: "secrets", label: "隐形总管与活跃粘合剂（拉局算差价 ↔ 兜底时差插头）", minClearance: 1, dashed: false, curve: -70 },

@@ -60,7 +60,7 @@
     top.appendChild(el('span', 'ri-id', c.id));
     b.appendChild(top);
     var subParts = [];
-    if (c.alias && c.alias.length) subParts.push(c.name);
+    if (c.alias && c.alias.length && c.name) subParts.push(c.name);
     if (c.roleTag) subParts.push(c.roleTag);
     b.appendChild(el('span', 'ri-sub', subParts.join(' · ')));
     b.addEventListener('click', function () { selectChar(c.id, true); });
@@ -299,7 +299,7 @@
   }
 
   /* ======================================================================
-     航哥彩蛋：词条微颤
+     凡凡（SY04-04）彩蛋：词条微颤
      ====================================================================== */
   function appendWithTerm(parent, text, c) {
     text = txt(text);
@@ -353,10 +353,12 @@
     main.appendChild(h);
 
     var meta = el('dl', 'd-meta');
-    var nameNode = document.createDocumentFragment();
-    nameNode.appendChild(document.createTextNode(txt(c.name)));
-    if (c.tentative) nameNode.appendChild(el('span', 'tag-tentative', L.tentative));
-    defRow(meta, F.name, nameNode);
+    if (c.name) {
+      var nameNode = document.createDocumentFragment();
+      nameNode.appendChild(document.createTextNode(txt(c.name)));
+      if (c.tentative) nameNode.appendChild(el('span', 'tag-tentative', L.tentative));
+      defRow(meta, F.name, nameNode);
+    }
     defRow(meta, F.nameNote, c.nameNote);
     defRow(meta, F.alias, (c.alias && c.alias.length) ? c.alias.join(' / ') : txt(L.noAlias));
     defRow(meta, F.roleTag, c.roleTag);
@@ -733,7 +735,7 @@
   }
   function stopLost() { clearTimeout(timers.lost); }
 
-  /* 菜刀：低体力掉电 / 圣地领域 → 黄铜色气压预警 */
+  /* 溜冰（SY04-02）：低体力掉电 / 圣地领域 → 黄铜色气压预警 */
   function makePressure(on) {
     var p = el('span', 'pressure' + (on ? ' is-on' : ''));
     p.appendChild(el('span', 'pressure-dot'));

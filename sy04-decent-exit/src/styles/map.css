@@ -385,3 +385,75 @@
   .org-dept-grid--four, .org-rivalry-grid { grid-template-columns: minmax(0, 1fr); }
   .cm-stage { max-height: 62vh; }
 }
+
+
+/* ---------- v16 扩容地图增补样式（严格沿用原版纸感/暗房配色变量） ---------- */
+:root,
+[data-clearance="1"] {
+  --cm-zone-north: rgba(90, 118, 76, .06);
+  --cm-zone-west: rgba(156, 86, 78, .055);
+}
+[data-clearance="2"],
+[data-clearance="3"] {
+  --cm-zone-north: rgba(134, 168, 122, .07);
+  --cm-zone-west: rgba(186, 98, 92, .07);
+}
+
+.cm-dist.tone-north { fill: var(--cm-zone-north); }
+.cm-dist.tone-west { fill: var(--cm-zone-west); }
+.cm-arrow-dark { fill: var(--cm-rail); }
+.cm-riv-path.is-darkline { stroke: var(--cm-rail); stroke-dasharray: 8 4; opacity: .86; }
+.cm-riv-pill.is-darkline { stroke: var(--cm-rail); }
+.cm-riv-text.is-darkline { fill: var(--cm-rail); }
+
+.cm-preset-bar {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.cm-preset-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  letter-spacing: .08em;
+}
+.cm-preset-btn {
+  margin-top: 0;
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.cm-stage--panzoom {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cm-stage--panzoom.is-dragging { cursor: grabbing; }
+.cm-canvas--panzoom {
+  width: 100%;
+  min-width: 0;
+}
+.cm-hud {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  opacity: .92;
+  pointer-events: none;
+}
+
+.org-proto-tier {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
