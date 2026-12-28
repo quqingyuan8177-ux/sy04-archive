@@ -334,7 +334,7 @@ window.CITY_MAP_DATA = {
       address: "汐川市 城西立交桥下 三号桥洞（每晚 20:00 后出摊）", clearance: 1, charId: "DEPT-00",
       descLv1: "桥洞底下亮着暖黄露营灯的算命摊，摊主神神叨叨，收费不收满减红包。",
       descLv3: "俞sir（大仙）夜间副业兼 SY-04 野生情报监听站——撞邪又不敢报警的市民先来求卦，顺手变作四组工单。",
-      cases: ["G-01", "G-02", "R-01", "R-04"]
+      cases: ["G-01", "G-02", "D-08", "R-01", "R-04"]
     },
     {
       id: "LM-KANGJU", kind: "case", lodTier: 2, x: 698, y: 554, labelDx: -12, labelDy: -6, align: "end", godotSceneTag: "scene_kangju_apt",
@@ -361,7 +361,7 @@ window.CITY_MAP_DATA = {
       cases: ["G-01", "G-22"]
     },
     {
-      id: "LM-CHENGNAN", kind: "case", lodTier: 2, x: 828, y: 814, labelDx: 12, labelDy: 4, godotSceneTag: "scene_pawn_b107",
+      id: "LM-CHENGNAN", kind: "case", hideLinksLv1: true, lodTier: 2, x: 828, y: 814, labelDx: 12, labelDy: 4, godotSceneTag: "scene_pawn_b107",
       nameLv1: "城南旧货街 B1-07", nameLv3: "城南 B1-07 · R-04 清档铺",
       address: "汐川市 城南旧货市场 地下一层 B1-07", clearance: 2, charId: "SY04-03",
       descLv1: "长期欠租清退的地下旧货与光盘铺，入口潮湿且手机信号极差。",
@@ -381,8 +381,8 @@ window.CITY_MAP_DATA = {
       nameLv1: "市体育馆南门驿站", nameLv3: "市体育馆 & 南门驿站",
       address: "汐川市 城南文体路 12 号 足球场南门", clearance: 1, charId: "SY04-04",
       descLv1: "青椒与凡凡下班踢球、释放前锋高体能的常去球场。",
-      descLv3: "R-04 物流锁点之一（青椒寄出「无糖去冰」包裹）；外操场亦是 G-03《半场失踪秽物联合排查》事发地。",
-      cases: ["G-03", "R-04"]
+      descLv3: "R-04 物流锁点之一（青椒寄出「无糖去冰」包裹）；外操场为 G-03 事发地；外街老合租片区亦是 D-08《“第一、第二、第三”与高敏共振屋》（CASE-04 语姐）所在地，与 4F 办公区无日常交集。",
+      cases: ["G-03", "D-08", "R-04"]
     },
     {
       id: "LM-BLF", kind: "case", lodTier: 3, x: 598, y: 654, labelDx: -12, labelDy: 4, align: "end", godotSceneTag: "scene_nightbee_store",
@@ -603,12 +603,12 @@ window.CITY_MAP_DATA = {
       descLv3: "外部势力预留位 A：R-07《五分钟体面清算》废弃样衣直播间所在；亦是前 SY-01 除名游民张哥（CASE-01）流窜区与 D-07 水货红封烟暗线交汇带。"
     },
     {
-      id: "GZ-TECH", x: 390, y: 418, r: 28, name: "纬七外包与暗网灰区", code: "EXT-ZONE // B", charId: "CASE-02", cases: ["D-04"],
+      id: "GZ-TECH", x: 390, y: 418, r: 28, name: "纬七外包与暗网灰区", code: "EXT-ZONE // B", hideLinksLv1: true, charId: "CASE-02", cases: ["D-04"],
       descLv1: "园区边缘密集的小型外包公司与共享机房楼。",
       descLv3: "外部势力灰区 B：已锚定第三方高匿黑客芊爷（CASE-02）与极简像素弹窗 AI「小豆子（Bean-Proxy）」，D-04《纬七机房 28 度》与暗线 F-13 源发前线。"
     },
     {
-      id: "GZ-CBD", x: 1228, y: 442, r: 32, name: "滨江竞品与资本暗线灰区", code: "EXT-ZONE // C", charId: "CASE-03", cases: ["R-10"],
+      id: "GZ-CBD", x: 1228, y: 442, r: 32, name: "滨江竞品与资本暗线灰区", code: "EXT-ZONE // C", hideLinksLv1: true, charId: "CASE-03", cases: ["R-10"],
       descLv1: "外埠咨询机构、私人会所与高端律所云集地带。",
       descLv3: "外部势力灰区 C：已入驻许明远（CASE-03）执掌的私营善后竞品「明序咨询（MXC）」，与 SY-03 周航（航队）在商事善后与资本暗线上正面交锋。"
     },
@@ -618,7 +618,7 @@ window.CITY_MAP_DATA = {
       descLv3: "外部势力预留位 D：由于四司不再独栋绑定，安序旧厦楼上楼下随时可搬进陌生神人邻居、第三方中立据点或暗中观察者。"
     },
     {
-      id: "GZ-AIRPORT", x: 145, y: 472, r: 30, name: "空港离岸中转灰区", code: "EXT-ZONE // E", charId: "CASE-03", cases: ["R-10"],
+      id: "GZ-AIRPORT", x: 145, y: 472, r: 30, name: "空港离岸中转灰区", code: "EXT-ZONE // E", hideLinksLv1: true, charId: "CASE-03", cases: ["R-10"],
       descLv1: "空港货运保税仓与跨境私营物流中转园。",
       descLv3: "【v16 新增外部灰区 E】明序咨询（许明远 CASE-03）保税转运线与海外/外埠第三方组织渗入汐川的核心灰色清关带，直接牵连 R-10 与 F-14 暗线。"
     },

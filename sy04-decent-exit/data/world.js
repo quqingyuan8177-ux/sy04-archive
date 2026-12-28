@@ -12,7 +12,7 @@ window.WORLD_DATA = {
     companyEnglishFake: "AnXu Custody & Services Co., Ltd.",
     departmentFake: "安序综合托管服务有限公司（AXCS · AnXu Custody & Services）· 第四外勤收尾科",
     departmentTrue: "沉余处理处 · 第四外勤收束组（SY-04）",
-    boss: "俞科长（俞sir / 外号大仙）",
+    boss: "俞知微（俞科长 / 俞sir / 外号大仙）",
     officeSite: "汐川市 静港区 东纬旧街 404 号 安序旧厦 4F 东侧（4F-E 常闭消防门内）",
     postalCode: "904044",
     officePhone: "0904-5550-0414",
@@ -41,7 +41,7 @@ window.WORLD_DATA = {
         postal: "904108",
         phone: "0904-5550-0108",
         duty: "负责实体大件硬封存、危房查封、异常旧物铅封入库与物理清运；全处最糙、也最讲江湖义气。",
-        slotHint: "临港一部：已入驻 SY01-01 马哥（跨部串门红脸）与 SY01-02 梁昂（外号「狼」· 硬核重物封存执行手）；原外包「张哥」（CASE-01）已除名切割。"
+        slotHint: "临港一部：已入驻 SY01-01 马驰（马哥 · 跨部串门红脸）与 SY01-02 梁昂（狼 · 硬核重物封存执行手）；原外包张坤（张哥 · CASE-01）已除名切割。"
       },
       {
         code: "SY-02",

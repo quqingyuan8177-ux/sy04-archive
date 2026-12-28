@@ -485,7 +485,7 @@
     grid.appendChild(colB);
     box.appendChild(grid);
 
-    /* ---- 跑团 / 剧本杀角色卡 ---- */
+    /* ---- 剧本杀 / 游戏角色机制卡 ---- */
     if (c.trpg) {
       var trCard = el('section', 'trpg-char-card');
       var trHead = el('div', 'trpg-char-head');

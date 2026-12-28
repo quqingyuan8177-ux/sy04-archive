@@ -5,7 +5,6 @@ svg { background:#F4F0E6; font-family:"PingFang SC","Microsoft YaHei",sans-serif
 .cm-frame-bg { fill:#FAF8F2; }
 .cm-frame-outer { fill:none; stroke:#1E2022; stroke-width:1.6; }
 .cm-frame-inner { fill:none; stroke:#CFC7B8; stroke-width:0.9; }
-.cm-border-block { fill:#666158; opacity:0.28; }
 .cm-grid-line { stroke:#CFC7B8; stroke-width:0.65; stroke-opacity:0.5; }
 .cm-grid-tick { fill:#666158; font-family:ui-monospace,Consolas,monospace; font-size:9.5px; letter-spacing:1.4px; }
 .cm-contour { fill:none; stroke:#CFC7B8; stroke-width:0.9; stroke-dasharray:3 3; opacity:0.85; }

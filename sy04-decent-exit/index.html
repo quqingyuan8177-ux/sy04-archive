@@ -2065,7 +2065,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 /* ==========================================================================
    单人档案机制卡与卷宗线索卡
    ========================================================================== */
-/* 单人档案内的跑团角色卡与黑幽默块 */
+/* 单人档案内的剧本杀角色卡与黑幽默块 */
 .dark-quote-list li::before { background: var(--brass); opacity: .75; }
 .trpg-char-card {
   margin-top: 30px;
@@ -2292,6 +2292,35 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+
+/* ---------- 事件台账轻量搜索框（v16.4） ---------- */
+.tl-search-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.tl-search-box {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+.tl-search-input {
+  width: 100%;
+  padding: 6px 46px 6px 2px;
+  font-size: 13px;
+}
+.tl-search-meta {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .tl-search-box { max-width: 100%; }
+  .tl-search-input { font-size: 16px; }
 }
 
 /* ==========================================================================
@@ -3564,10 +3593,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
   padding: 4px 10px;
   font-size: 11.5px;
 }
+.cm-preset-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(162, 59, 50, .08);
+}
 
 .cm-stage--panzoom {
   position: relative;
   overflow: hidden;
+  touch-action: none;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -3893,7 +3928,7 @@ window.WORLD_DATA = {
     companyEnglishFake: "AnXu Custody & Services Co., Ltd.",
     departmentFake: "安序综合托管服务有限公司（AXCS · AnXu Custody & Services）· 第四外勤收尾科",
     departmentTrue: "沉余处理处 · 第四外勤收束组（SY-04）",
-    boss: "俞科长（俞sir / 外号大仙）",
+    boss: "俞知微（俞科长 / 俞sir / 外号大仙）",
     officeSite: "汐川市 静港区 东纬旧街 404 号 安序旧厦 4F 东侧（4F-E 常闭消防门内）",
     postalCode: "904044",
     officePhone: "0904-5550-0414",
@@ -3922,7 +3957,7 @@ window.WORLD_DATA = {
         postal: "904108",
         phone: "0904-5550-0108",
         duty: "负责实体大件硬封存、危房查封、异常旧物铅封入库与物理清运；全处最糙、也最讲江湖义气。",
-        slotHint: "临港一部：已入驻 SY01-01 马哥（跨部串门红脸）与 SY01-02 梁昂（外号「狼」· 硬核重物封存执行手）；原外包「张哥」（CASE-01）已除名切割。"
+        slotHint: "临港一部：已入驻 SY01-01 马驰（马哥 · 跨部串门红脸）与 SY01-02 梁昂（狼 · 硬核重物封存执行手）；原外包张坤（张哥 · CASE-01）已除名切割。"
       },
       {
         code: "SY-02",
@@ -4564,7 +4599,7 @@ window.WORLD_DATA = {
  * 字段约定：
  *   group        "formal" (4名可选PL) | "anchor_slot" (可删/可调主角位) | "external" (编外NPC)
  *                | "other_dept" (兄弟部门) | "liaison" (对接普通人) | "guest" (共友/旧识) | "case_linked" (涉案/前任)
- *   playable     true 才会进入「跑团检定」栏的 4 人可选 PL 池。
+ *   playable     true 才会进入核心 4 PL 席位池（剧本杀与游戏主角池）。
  *   coverIdentity { deptFake, titleFake, cardLine, pitch } —— 对外正常社会的马甲工作身份。
  *   adjustable   true 表示本席位可在开团前直接删除或改为 NPC 空工位。
  */
@@ -4627,7 +4662,7 @@ window.CHARACTERS = [
       position: "PL 调查员 / 数字遗骸主力（隐形总管位）",
       passive: "【低能耗防空洞】将诡异现场翻译成烂网文套话，抵御恐慌类检定享高抗性；【隐形兜底】每单默认已核好车程、时差或备选充电头。",
       flaw: "【两口断片】酒量 D，沾酒两口即倒进入“半休眠网文证道模式”，本场景行动力归零。",
-      secretTask: "KP 暗线目标：你隐约知道「借名夜班案」与鱼哥赴澳前坐这张桌的前任有关；若队友执意深挖，决定是继续拿懒散搪塞还是交出当年那份自责。"
+      secretTask: "DM 暗线目标：你隐约知道「借名夜班案」与鱼哥赴澳前坐这张桌的前任有关；若队友执意深挖，决定是继续拿懒散搪塞还是交出当年那份自责。"
     },
     tiers: {
       lv1: {
@@ -4721,7 +4756,7 @@ window.CHARACTERS = [
       position: "PL 调查员 / 规则拆解主手（审核嘴硬位）",
       passive: "【死轴拆条】阅读合同、怪谈规则或伪造遗嘱时自动拆出至少一条文字漏洞；【千杯不倒】拼酒检定自动成功。",
       flaw: "【低体力掉压】无电梯爬楼或连续赶路后，社交圆场检定大减值并高概率开喷；【安抚禁区】严禁单独去安慰家属。",
-      secretTask: "KP 暗线目标：锁好抽屉里那半页涂黑签字的旧单据，并查清当年是谁把诱导性的“体面协议”塞进安序体系的。"
+      secretTask: "DM 暗线目标：锁好抽屉里那半页涂黑签字的旧单据，并查清当年是谁把诱导性的“体面协议”塞进安序体系的。"
     },
     tiers: {
       lv1: {
@@ -4826,7 +4861,7 @@ window.CHARACTERS = [
       position: "PL 调查员 / 外勤交涉（证物黑洞位）",
       passive: "【错位吞噬】把危险小物件塞进多口袋工装裤有概率直接丢入夹缝消除威胁；【滑跪脱身】社死或口误时一秒认罪止损，NPC 敌意大幅下降。",
       flaw: "【三分钟魔咒】持有唯一钥匙/原件超 3 分钟必触发丢失暗骰（实测可能藏在自己随身袋内信封里）。",
-      secretTask: "KP 暗线目标：弄清为什么有些不该留下的东西经过自己手就会蒸发，而某些前任/故人留下的旧物却偏偏怎么也丢不干净。"
+      secretTask: "DM 暗线目标：弄清为什么有些不该留下的东西经过自己手就会蒸发，而某些前任/故人留下的旧物却偏偏怎么也丢不干净。"
     },
     tiers: {
       lv1: {
@@ -4912,7 +4947,7 @@ window.CHARACTERS = [
       position: "PL 调查员 / 机动护卫（气氛发动机位）",
       passive: "【高能粘合】团建/拉局、算差价与普通市民交涉获加成；可快速探听夜场线与街头情报。",
       flaw: "【破功临界】庄重场合憋笑需戴口罩并过情绪稳定检定；出勤前一小时若听到球赛比分或抽卡结果，直接进入上头状态。",
-      secretTask: "KP 暗线目标：你是全组唯一 0% 知情者——若本场模组里突然撕开“部门其实不正常”的底牌，决定是发火翻脸还是护短装傻到底。"
+      secretTask: "DM 暗线目标：你是全组唯一 0% 知情者——若本场模组里突然撕开“部门其实不正常”的底牌，决定是发火翻脸还是护短装傻到底。"
     },
     tiers: {
       lv1: {
@@ -4988,7 +5023,7 @@ window.CHARACTERS = [
       position: "背景悬念锚点（方案 B 一桌双层 · 非可选 PL / 非活人 DMPC）",
       passive: "【日常熟人掩护】平时全员可拿鱼哥留守桌打趣、代收跨国包裹；【暗层线索源】一旦切入 D / R 级或翻检最底层卡死抽屉，可触发前任反光笔记、旧帆布包与半年前签字暗线。",
       flaw: "【归属错位】没人说得清桌角那只帆布包究竟什么时候出现的；跨时差连麦问起鱼哥时，他多半会慢半拍否认。",
-      secretTask: "KP / 剧本杀专用底牌：跑 D-09《三声盲音与未签署残页》时触发高能反差——鱼哥连麦一句「看错了，那帆布包不是我的啊，我还以为是溜冰落我桌上的」，瞬间把喜剧桌掀成怪谈核弹。"
+      secretTask: "DM / 剧本杀专用底牌：跑 D-09《三声盲音与未签署残页》时触发高能反差——鱼哥连麦一句「看错了，那帆布包不是我的啊，我还以为是溜冰落我桌上的」，瞬间把喜剧桌掀成怪谈核弹。"
     },
     tiers: {
       lv1: {
@@ -5012,7 +5047,7 @@ window.CHARACTERS = [
       lv3: {
         redacted: true,
         trueRole: "一桌双层样本 / 4 人 2+2 不对称暗线的共同原点（前任陈延残留）。",
-        trueReason: "鱼哥赴澳前坐过这张桌子的前任实习生「陈延」[暂定]，曾在半年前深度卷入未结 R 级旧案「借名夜班案」，被迫签下“封存清档协议”抹去半年记忆后离场。俞sir 顺势把这张空桌拨给了远在澳洲的鱼哥挂名留守——用最轻松的熟人日常盖住底下还没散干净的余波。",
+        trueReason: "鱼哥赴澳前坐过这张桌子的前任实习生「陈延」，曾在半年前深度卷入未结 R 级旧案「借名夜班案」，被迫签下“封存清档协议”抹去半年记忆后离场。俞sir 顺势把这张空桌拨给了远在澳洲的鱼哥挂名留守——用最轻松的熟人日常盖住底下还没散干净的余波。",
         asymmetry: [
           "凡凡：0% 不知情（纯粹当成鱼哥的留守桌，最温暖的日常锚点）。",
           "青椒：不知情但带既视感（旧案混乱中经他手蒸发进夹缝的证物，正属于这张桌的前任）。",
@@ -5025,7 +5060,7 @@ window.CHARACTERS = [
     easterEgg: "chenyan_ghost",
     easterEggData: null
   },
-  /* ==================== 编外外援 NPC（不参与跑团 PL） ==================== */
+  /* ==================== 编外外援 NPC（不入核心 4 PL） ==================== */
   {
     id: "EXT-01",
     group: "external",
@@ -5107,8 +5142,9 @@ window.CHARACTERS = [
     id: "EXT-02",
     group: "external",
     playable: false,
-    name: "本名未定",
+    name: "顾远",
     tentative: false,
+    nameNote: "全名顾远，熟人通叫「鱼哥」（非姓鱼，源自「章鱼哥」的厌世松弛梗）；目前常驻澳洲远程挂靠",
     alias: ["鱼哥"],
     roleTag: "海外远程挂靠（澳洲 · SY-04 第五张桌名义现主 / NPC）",
     coverIdentity: {
@@ -5141,7 +5177,7 @@ window.CHARACTERS = [
       position: "EXT 编外 NPC（不参与 PL 检定）",
       passive: "【跨半球救场】气氛发僵时突然线上冒头一句慢半拍吐槽，降低全桌紧张值。",
       flaw: "【显眼背锅】线上突袭点名时永远第一个遭殃。",
-      secretTask: "溜冰陷入自我怀疑时，KP 可借他的连麦把溜冰拽回来。"
+      secretTask: "溜冰陷入自我怀疑时，DM 可借他的连麦把溜冰拽回来。"
     },
     tiers: {
       lv1: {
@@ -5169,9 +5205,9 @@ window.CHARACTERS = [
     id: "DEPT-00",
     group: "other_dept",
     playable: false,
-    name: "俞科长",
-    tentative: true,
-    nameNote: "姓俞，全名未定；组内通叫「俞sir」，夜班桥洞江湖尊称「大仙」",
+    name: "俞知微",
+    tentative: false,
+    nameNote: "全名俞知微，组内通叫「俞sir」或「俞科长」，夜班桥洞江湖尊称「大仙」",
     alias: ["俞sir", "大仙", "俞科长"],
     roleTag: "SY-04 顶头上司 / 派单与盖章人（副业：桥洞算命先生）",
     coverIdentity: {
@@ -5210,10 +5246,10 @@ window.CHARACTERS = [
       "别问我这卦准不准，准是我从小练出来的，不准是你今天八字跟甲方犯冲。"
     ],
     trpg: {
-      position: "KP 核心派单 NPC / 桥洞情报枢纽（高智商神棍位）",
+      position: "DM 核心派单 NPC / 桥洞情报枢纽（高智商神棍位）",
       passive: "【起卦冷读】智商极高，能借极少线索精准推导出案情走向或押中关键节点，但绝不承认是逻辑推理，一律宣称「铜钱摇出来的」；【盖章权限】掌握 G/D/R 印章。",
       flaw: "【玄学甩锅】遇上棘手虚标单绝不亲自下场，只会发语音称「今日我方位相克，你们四个八字硬，去吧」；且坚决拒绝收凡凡为徒。",
-      secretTask: "KP 暗线：城西立交桥洞的算命摊其实兼作 SY-04 的野生「情报前哨」——许多撞了邪却不敢报警的普通人先找大仙求卦，俞sir 顺手把真异常打包成工单派给手下四个倒霉蛋。"
+      secretTask: "DM 暗线：城西立交桥洞的算命摊其实兼作 SY-04 的野生「情报前哨」——许多撞了邪却不敢报警的普通人先找大仙求卦，俞sir 顺手把真异常打包成工单派给手下四个倒霉蛋。"
     },
     tiers: {
       lv1: {
@@ -5351,9 +5387,9 @@ window.CHARACTERS = [
     id: "SY01-01",
     group: "other_dept",
     playable: false,
-    name: "本名未定 [代称建档]",
-    tentative: true,
-    nameNote: "姓马，暂按代称建档；编制挂于 SY-01（临港一部 / 磐固三号库），其余外貌与口癖待后续补填。",
+    name: "马驰",
+    tentative: false,
+    nameNote: "全名马驰，熟人通叫「马哥」；编制挂于 SY-01（临港一部 / 磐固三号库），因常驻 4F 串门被封为「荣誉四组人」。",
     alias: ["马哥", "荣誉四组人", "常驻串门户"],
     roleTag: "SY-01 临港一部成员 / 跨区串门常客（荣誉四组人）",
     coverIdentity: {
@@ -5401,7 +5437,7 @@ window.CHARACTERS = [
         summary: [
           "编制属临港 SY-01（磐固三号库），却天天卡着歇口往东纬旧街 4F（静港四部 / SY-04）溜达，久而久之被组里封了个非官方头衔：「荣誉四组人」。",
           "常与科长俞sir 霸占 4F 备用旧电脑双人对搓《双影格斗》，甚至联手攒出过一场令人费解的「第一届体面互抽耐受大赛」（G-08）。",
-          "本档先按代称建档，外貌、身高、习惯与黑历史全部留白待补。"
+          "本名马驰已定档；其余外貌、身高与更多日常细节保留弹性扩展位。"
         ],
         hrNote: [
           "行政归属：SY-01；实际出现频率：SY-04 更高。",
@@ -5615,8 +5651,8 @@ window.CHARACTERS = [
     id: "CIV-01",
     group: "liaison",
     playable: false,
-    name: "王建国 [可替换普通人槽位]",
-    tentative: true,
+    name: "王建国",
+    tentative: false,
     alias: ["王主管"],
     roleTag: "城西老小区物业主管（外界普通人）",
     coverIdentity: {
@@ -5652,8 +5688,8 @@ window.CHARACTERS = [
     id: "CIV-02",
     group: "liaison",
     playable: false,
-    name: "许静 [可替换普通人槽位]",
-    tentative: true,
+    name: "许静",
+    tentative: false,
     alias: ["许律师"],
     roleTag: "合作律所 / 公证协办人（外界普通人）",
     coverIdentity: {
@@ -5690,9 +5726,9 @@ window.CHARACTERS = [
     id: "CASE-01",
     group: "case_linked",
     playable: false,
-    name: "本名未定 [代称建档]",
-    tentative: true,
-    nameNote: "姓张，暂按代称建档；原挂名 SY-01（临港一部 / 磐固三号库）临时外包，因两起惊动真实警力（「天兵」）的严重越界事件已被火速除名切割。其余细节留白待补。",
+    name: "张坤",
+    tentative: false,
+    nameNote: "全名张坤，早年圈内通叫「张哥」；原挂名 SY-01（临港一部 / 磐固三号库）临时外包，因两起惊动真实警力（「天兵」）的严重越界事件已被火速除名切割。",
     alias: ["张哥", "怪盗", "除名游民"],
     roleTag: "前 SY-01（磐固三号库）除名外包 · 临港灰区高危游民（NPC）",
     coverIdentity: {
@@ -5954,6 +5990,93 @@ window.CHARACTERS = [
     easterEggData: null
   }
 
+  ,{
+    id: "CASE-04",
+    group: "case_linked",
+    playable: false,
+    name: "宋语宁",
+    tentative: false,
+    nameNote: "全名宋语宁，圈内通叫「语姐」；仅与 SY04-03 青椒存在短暂旧缘（青椒已极速分手断联），与 SY-04 其余三人（犬 / 溜冰 / 凡凡）素不相识，不归属任何公司编制。",
+    alias: ["语姐"],
+    roleTag: "非在编普通市民 / 免费考培资料群常客 & 高敏共振屋涉案锚点（青椒前任 · NPC）",
+    coverIdentity: {
+      deptFake: "无固定挂靠（各类线上免费考培群、学历提升班与平价周边拼团群常驻学员）",
+      titleFake: "普通社会市民（非 AXCS 体系，完全不知晓沉余处理处存在）",
+      cardLine: "“您方便把这个免费资料包再发我一份吗？第一……第二……第三……ok我先存了。”",
+      pitch: "日常做着普通文职或自由兼职，核心精力全扑在攒学历“证明材料”、蹲无代价羊毛和能力以内的平价追星上；外人眼里的毒舌概括是「家教有限、内心贪婪的焦虑散播者」。"
+    },
+    personalStance: {
+      neutralityTag: "极端利己 · 零阵营普通人",
+      alignment: "绝对个人本位 · 只认无代价便宜、证明材料与情感控制权（完全不知晓里层组织）",
+      neutrality: "彻底置身四司之外的普通市民，绝非反派也无超能力；但在封闭合租环境里极具破坏性，是典型的「无意型沉余放大器」。",
+      coreValues: "学历（用以证明自己的“硬材料”）、可被掌控的伴侣关系、无代价占据他人的利己资源",
+      interestHook: "看似完全无代价的小便宜（免费整理的资料、免违约金补偿、顺手赠券）、能证明自身眼光或能力的机会、能力以内的平价追星机会",
+      boundary: "极度抗拒被抛弃、被出轨或被外人揭发私人背景与家庭隐痛（档案严守边界：严禁讨论其追星对象与具体家庭关系，强行踩雷将直接引爆极端情绪反扑）",
+      reaction: "嘴硬但不改：哪怕事实摆在眼前也绝不认错，第一时间以「您xx」起手、用「第一第二第三」把问题反扣给对面，再甩一句「ok我xxx」单方面结束对话。",
+      routingNote: "按「个人本位 · 非公司核心」归入 CASE 涉案 / 旧缘分组（playable: false），严格隔离社交边界——仅与青椒（SY04-03）存在旧缘，其余三人与其素昧平生。"
+    },
+    heightBody: "小只微胖体型",
+    appearance: "小只微胖，日常辨识度极高的细节是死活不穿袜子，常光脚套鞋出门；聊天打字与当面沟通都带着一股不容置疑的居高临下焦虑压迫感。",
+    outfit: "极爱光脚穿洞洞鞋或白色三道杠板鞋（从不穿袜子）；手机常年挂着十几个免费考培资料群与平价演出拼团群。",
+    stamp: { lv1: "准予结案", lv2: "待核实", lv3: "未核销" },
+    lifeTags: {
+      smoking: "无",
+      drinking: "酒品较差（极易情绪失控，严禁纳入任何酒局交涉场景）",
+      stamina: "一般",
+      nightlife: "偶去场馆看能力以内的平价演出；其余时间常半夜在合租群与资料群刷屏立规矩",
+      obsession: "收集学历证明材料、蹲零成本羊毛、能力以内的追星、不喜欢穿袜子"
+    },
+    metrics: null,
+    speech: {
+      style: "标志性三段式施压腔：礼貌空壳「您xx」起手 → 条目化「第一……第二……第三……」灌输焦虑与道德绑架 → 「ok我xxx」强行结案；嘴硬且绝不改正。",
+      catchphrases: ["您xx", "第一、第二、第三", "ok我xxx"],
+      sampleLines: [
+        "您方便现在把整理好的免费真题打包发我一下吗？",
+        "第一，这不是我占便宜；第二，您本来就要发群里的；第三，拖到明天影响我进度。",
+        "ok我收下了，后面有更新您记得顺手发我。",
+        "ok我先睡了，水电费的事明早您再按我说的重算一遍。"
+      ]
+    },
+    darkQuotes: [],
+    trpg: {
+      position: "CASE 非敌对棘手市民 NPC / 无意型沉余放大器（仅单点关联青椒 · 非 PL）",
+      passive: "【第一第二第三 · 焦虑压制】每轮交涉固定输出带「您」字的三段式施压，会持续拉高同行者内耗值并触发高敏人群剧烈共振；【零成本便宜雷达】一切讲道理与道德劝说均被「嘴硬但不改」弹回。",
+      flaw: "【无代价诱饵破防】只要递出一份看似“零成本占到便宜、又能体面拿到证明材料”的替代方案（如规范真题包 + 免违约金退租条款），便极易诱使其主动敲出「ok我签了」完成程序核销；切忌在酒局或触碰其底线时强硬硬怼。",
+      secretTask: "DM / 游戏化机制参考：若未能及时将其与全员高敏室友物理隔离（或违反手册第 51 条强行硬怼），焦虑回响将按 72 小时 → 7 天 → 14 天三阶段外溢失控（详载 D-08 推演）。"
+    },
+    tiers: {
+      lv1: {
+        summary: [
+          "青椒（SY04-03）的一段极速止损旧缘：曾短暂交往，青椒在察觉其高密度焦虑输出、控制欲与无代价索取倾向后当机立断选择极速分手并彻底断联。",
+          "与 SY-04 其余三人（泉时安、刘道明、郑一凡）素不相识、毫无私交，平时活跃于市体育馆外街合租片区及各类线上免费考培资料群。",
+          "日常习惯光脚套洞洞鞋或白色三道杠板鞋（不穿袜子），酒品较差，热衷在不超出预算的前提下追星；说话永远绕不开「您xx」「第一第二第三」「ok我xxx」，遇事核心铁律是嘴硬但不改。"
+        ],
+        hrNote: [
+          "档案合规红线：严禁在工单与日常交涉中议论其追星对象，严禁向无关人员扩散或调侃其私人家庭隐私。",
+          "仅青椒认识此人；犬、溜冰、凡凡出勤接触时一律按素昧平生的普通市民公事公办处理。"
+        ]
+      },
+      lv2: {
+        redacted: true,
+        anomaly: [
+          "【沉余共振源 · D-08】其合租屋内其余室友恰巧全员为高敏感属性人群（HSP），如同超高增益的情绪接收器——语姐每次以「您xx / 第一第二第三」单方面施压，都会在室友间发酵出成倍的失眠、委屈与内耗，最终在封闭合租屋的网络与群聊缓存中超载析出 D 级「焦虑回响」。",
+          "【行为溯源（仅作异常评估，严禁外传）】经背景侧写，其极度渴求可控伴侣、疯狂攒取学历材料与贪占无代价资源的防御外壳，深层源于早年父母离异造成的安全感缺失，以及成年后接连被前任出轨背叛两次的创伤记忆。"
+        ],
+        note: "正因为上述创伤底色，任何带有「被抛弃」「被指责」「揭发隐私」意味的硬怼都会瞬间击穿其防线，导致情绪坏账剧烈外溢；最稳妥的平账方式是先体面撤离高敏室友，再由陌生外勤递出“看似占到便宜”的合规台阶。",
+        connections: [
+          "青椒（SY04-03）：唯一熟识人员（短暂前任；青椒极速分手跑路后彻底断联，D-08 外勤期间青椒全程躲在楼下车内抽烟避见，仅远程向队友递出行为雷区提示）。"
+        ]
+      },
+      lv3: {
+        redacted: true,
+        trueRole: "非超自然普通市民 / 教科书级「无意型现实坏账共振锚点」。",
+        trueReason: "语姐本人对沉余一无所知，却完美印证了沉余定律的残酷之处——当一段未被治愈的防御性控制欲被关进全员高敏感人群的封闭房间，不需要任何鬼神作祟，光是人类日常的焦虑传导就足以撑爆局部账面承载力，甚至在失控十四天后将整栋楼拖入 R 级规则域《免责体面公约》（详载 D-08 三阶段推演）。"
+      }
+    },
+    easterEgg: null,
+    easterEggData: null
+  }
+
   /* ==================== 共友 / 旧识（GUEST · 非四司正编） ==================== */
   ,{
     id: "GUEST-01",
@@ -6152,7 +6275,7 @@ window.RELATIONSHIP_LAYOUT = {
 window.TIMELINE = {
   idSpec: [
     { prefix: "G-01 ~ G-99", label: "纯现实（灰档）", desc: "家庭谎言、奇葩遗产、财务扯皮、旧友聚会等零超自然短本。已用：G-01 / G-02 / G-03 / G-06 / G-08 / G-14 / G-19 / G-22 / G-24 / G-26 / G-27 / G-28 / G-31（共 13 档）。" },
-    { prefix: "D-01 ~ D-99", label: "数字遗骸（灰黑档）", desc: "异常缓存、删不掉的照片与模仿死者的旧账号。已用：D-01 / D-03 / D-04 / D-05 / D-06 / D-07 / D-09 / D-11（共 8 档）。" },
+    { prefix: "D-01 ~ D-99", label: "数字遗骸（灰黑档）", desc: "异常缓存、删不掉的照片与模仿死者的旧账号。已用：D-01 / D-03 / D-04 / D-05 / D-06 / D-07 / D-08 / D-09 / D-11（共 9 档）。" },
     { prefix: "R-01 ~ R-99", label: "规则怪谈（黑档）", desc: "扭曲社交契约与死规则，必须借助马甲与角色缺陷破局。已用：R-01 / R-04 / R-05 / R-07 / R-09 / R-10（共 6 档）。" }
   ],
 
@@ -6204,7 +6327,7 @@ window.TIMELINE = {
       stampLv1: "准予结案",
       stamp: "准予结案",
       clearance: 1,
-      coverPlan: "涉事时期：俞sir 少年求学期间（早年私档补录，非 AXCS 正式工单；纯档案归档，暂不接跑团模组）。",
+      coverPlan: "涉事时期：俞sir 少年求学期间（早年私档补录，非 AXCS 正式工单；纯档案归档，暂未开发剧本模组）。",
       chapters: "领导陈年黑历史短档（Lv.1 江湖自吹版 / Lv.2 档案真相版）",
       cast: ["DEPT-00", "SY04-04"],
       goal: "归档俞sir 每次拒收凡凡为徒时顺嘴吹嘘的「年少借丙丁火势起阵化煞、摇来天兵」壮举，并留存其对明火报销与社会静默率极度神经质的心理源头。",
@@ -6240,7 +6363,7 @@ window.TIMELINE = {
       stamp: "准予结案",
       clearance: 1,
       coverPlan: "马甲：AXCS 跨部门联合体能/外勤演练（地点：市体育馆外草坪演练场）。",
-      chapters: "黑历史短档（仅档案归档 · 暂不接跑团模组）",
+      chapters: "黑历史短档（仅档案归档 · 暂未开发剧本模组）",
       cast: ["DEPT-00", "SY04-04"],
       goal: "原本半小时走完过场即可原地解散的日常体能/外勤演练，被俞sir 强行改为地毯式搜寻一坨失踪狗屎。",
       resistance: "俞sir 在草皮边缘扫见疑似狗屎后坚称「方位极凶，不找出来影响本月社会静默率」，面不改色牵制带队安保教练陪其低头排查了整整半场，其余人原地懵逼。",
@@ -6304,7 +6427,7 @@ window.TIMELINE = {
       stamp: "准予结案",
       clearance: 1,
       coverPlan: "马甲：临港一部（SY-01）与静港四部（SY-04）跨区「设备联调与团队解压」。",
-      chapters: "跨部日常短档（仅档案归档 · 暂不接跑团模组）",
+      chapters: "跨部日常短档（仅档案归档 · 暂未开发剧本模组）",
       cast: ["SY01-01", "DEPT-00", "SY04-04", "SY04-01"],
       goal: "记录临港一部「荣誉四组人」马哥（SY01-01）常驻 4F 串门期间，与俞sir 在备用旧电脑上举办《双影格斗》双人联赛及「第一届体面互抽耐受大赛」的闹剧实况。",
       resistance: "俞sir 一边起卦预测连招一边连吃满屏大招；随后两人嫌坐着不过瘾，改在 4F 缓步台攒起互相扇巴掌憋笑赛——围观的凡凡当场触发《员工手册》第 27 条破功危机。",
@@ -6775,6 +6898,41 @@ window.TIMELINE = {
       redactDetails: true
     },
     {
+      id: "D-08",
+      tier: "D",
+      kind: "expanded",
+      order: 150,
+      title: "“第一、第二、第三”与高敏共振屋",
+      tierShown: "G-16",
+      tierActual: "D（失控可跃迁 R 级）",
+      mislabeled: true,
+      stampLv1: "准予结案",
+      stamp: "待核实",
+      clearance: 2,
+      coverPlan: "马甲：AXCS「社区租赁托管与网格调解员」（由市体育馆外街合租片区高敏室友赴城西桥洞求卦牵出；犬、溜冰、凡凡与其素不相识，全程公事公办）。",
+      chapters: "灰黑档虚标共振卷宗 · ~2.5 小时（引入 CASE-04 语姐 · 含未阻断三阶段失控推演）",
+      cast: ["CASE-04", "SY04-03", "SY04-01", "SY04-02", "SY04-04", "SY02-01", "DEPT-00"],
+      goal: "收束市体育馆外街一间合租屋内发酵的 D 级「焦虑回响」——高敏室友手机开启飞行模式后，耳边与锁屏仍反复弹出「您xx / 第一、第二、第三 / ok我xxx」施压待办，防止事态恶化引来「天兵」或跨区传染。",
+      resistance: "4F 拆看截图时，犬、溜冰、凡凡压根不认识发件人；唯独青椒一眼认出是自己极速分手断联的前任「语姐」（CASE-04），当场拒绝上楼露面，只缩在楼下车里抽烟当远程行为顾问。屋主语姐因早年父母离异与两次遭前任出轨创伤形成极端防御壳，偏偏同屋室友全员为高敏感属性人群（HSP），构成超高增益共振腔；任何讲道理或强硬反驳只会被其「嘴硬但不改」反弹，一旦踩中家庭或被抛弃雷区更会当场引爆坏账跃迁。",
+      infoGain: "严格按「平账三板斧」拆解：① 犬、溜冰、凡凡以陌生调解员身份先将濒临崩溃的高敏室友体面撤离，物理切断共振放大器；② 高新二部蔡刀（SY02-01）后台一刀切断合租群与外传免费资料包的异常回响缓存；③ 溜冰用同样礼貌冷硬的「您xx / 第一第二第三」魔法对轰，递出“免违约金退租补偿 + 正规整理版免费考培真题包”，哄语姐在觉得“占到无代价便宜又拿到证明材料”的心态下主动敲出「ok我签了」，程序自认结清完成销户。",
+      softHook: "虽然现场成功压盖，但 SY-02 监测发现少量带「1/2/3 自我检讨清单」特征的残余文本，早先已随某份免费考培 PDF 漂进北电考研群与东湾加班群（触发软暗线 F-15）。",
+      handouts: [
+        {
+          id: "H-D08-A",
+          title: "高敏室友飞行模式异常弹窗截屏（焦虑回响样本）",
+          clearance: 2,
+          body: "【02:47 · 飞行模式已开启 · 离线通知】\n发送人：合租群（语姐）\n「您方便现在醒一下把公共电费重算一遍吗？第一，空调主要是您屋在开；第二，您白天在家用网多；第三，别装睡逃避问题。ok我先睡了，明早您把差价转我。」\n备注：经高新二部蔡刀抓包，当日凌晨语姐本人已熟睡，该消息系封闭合租屋高敏共振腔自发生成的 D 级数字回响。"
+        },
+        {
+          id: "H-D08-B",
+          title: "未阻断失控三阶段外溢推演（SY-04 坏账风险评估 · 绝密）",
+          clearance: 3,
+          body: "【若本案未在窗口期内及时阻断，现实坏账将按三阶段失控外溢】\n一阶段（72 小时内 · 共振腔宕机）：高敏室友出现重度躯体化失眠与听觉残留，将外卖员与同事一切正常回复均曲解为带刺指责，最终崩溃报警引动「天兵」击穿静默率，合租屋沦为「空置内耗坏账屋」。\n二阶段（7 天内 · 网线跨区传染）：焦虑回响附着于语姐转发的免费学历/考培资料 PDF 与拼团链接向全城扩散，寄生于备考大学生与通宵社畜设备中定时推送「1/2/3 焦虑清单」，撞穿 SY-02 灰镜机房热搜压盖阈值。\n三阶段（14 天+ 或遭暴力硬怼违反手册第 51 条 · 规则固化跃迁）：整栋楼跃迁为 R 级规则域《免责体面公约》，语姐本人亦被卷入成为活体锚点——踏入者发言必须严格符合「您xx + 第一/二/三 + ok我xxx」格式；凡服软道歉者被判定承认全责、持续被抽取精力与随身物直至沦为顺从空壳；凡直接怒骂反驳者则遭高敏共振腔反弹双倍愧疚与自我怀疑。届时 SY-04 无力单挑，须由滨江 SY-03 周航（航队）带队封楼强行清场。"
+        }
+      ],
+      redactDetails: true
+    },
+    {
       id: "D-09",
       tier: "D",
       kind: "core",
@@ -6908,7 +7066,7 @@ window.TIMELINE = {
       stampLv1: "准予结案",
       stamp: "未核销",
       clearance: 3,
-      coverPlan: "马甲：AXCS「高校周边出租单间遗留物品清点与消毒移交组」（线索源起编外顾问老林 EXT-01 提及的北电「自我放逐事件」；仅档案立项，暂不接跑团模组）。",
+      coverPlan: "马甲：AXCS「高校周边出租单间遗留物品清点与消毒移交组」（线索源起编外顾问老林 EXT-01 提及的北电「自我放逐事件」；仅档案立项，暂未开发剧本模组）。",
       chapters: "黑档规则怪谈归档（由现实偏执硬扛滋生的 R 级孤立域 · 零血腥侧写）",
       cast: ["EXT-01", "SY04-01", "SY04-02", "SY04-03", "SY04-04"],
       goal: "核查并收束北原电力大学周边一间长期招不到租客的出租单间——房东每次请人清屋，进门者都会莫名飙起高烧体感并反锁房门，死活不肯开门求助。",
@@ -6943,7 +7101,7 @@ window.TIMELINE = {
       stampLv1: "准予结案",
       stamp: "未核销",
       clearance: 3,
-      coverPlan: "马甲：AXCS「临港尾货清仓与样衣盘点组」（事发地位于 EXT-ZONE A 临港旧货黑市外缘废弃样衣直播间；仅档案立项，暂不接跑团模组）。",
+      coverPlan: "马甲：AXCS「临港尾货清仓与样衣盘点组」（事发地位于 EXT-ZONE A 临港旧货黑市外缘废弃样衣直播间；仅档案立项，暂未开发剧本模组）。",
       chapters: "黑档归档条目（暂未开发模组 · 预留中立裁判 / 倒爷槽位）",
       cast: ["SY04-01", "SY04-02", "SY04-03", "SY04-04"],
       goal: "核查一间即将清退的废弃尾货样衣直播间，收回混入堆衣区的异常留存物，并在 5 分钟倒计时清算规则结束前完整脱身。",
@@ -7052,7 +7210,8 @@ window.TIMELINE = {
     { id: "F-11", kind: "soft", label: "大倪（GUEST-01）西海雾港走私烟渠道与临港灰区回流红封烟暗线", plantedIn: "G-24", payOffPhase: "D-07", minClearance: 2 },
     { id: "F-12", kind: "soft", label: "老林（EXT-01）北电自控所高校圈三档吹哨线（G-28 闹剧 / D-06 死亡预告 / R-05 自我放逐）", plantedIn: "G-28", payOffPhase: "D-06 / R-05", minClearance: 2 },
     { id: "F-13", kind: "hard", label: "高匿黑客「芊爷」（CASE-02）代理 AI「小豆子」在 D-04 交易中无意漏出半行早于半年前的校验时间戳，与 4F 第五张桌（SY04-00）暗层旧缓存严丝合缝（由老林与 SY02-01 蔡刀秘密比对）", plantedIn: "D-04", payOffPhase: "D-09 / D-11 / R-10", minClearance: 2 },
-    { id: "F-14", kind: "hard", label: "离岸挂账回流网：澳洲空工位（鱼哥）× 空港 T2 滞留箱 × 滨江私营竞品许明远（CASE-03 / 明序咨询）离岸清关线 × 南岸潮汐驳岸无主冻柜（SY01-02 狼 & SY03-01 航队暗中交锋）", plantedIn: "G-31", payOffPhase: "R-10", minClearance: 2 }
+    { id: "F-14", kind: "hard", label: "离岸挂账回流网：澳洲空工位（鱼哥）× 空港 T2 滞留箱 × 滨江私营竞品许明远（CASE-03 / 明序咨询）离岸清关线 × 南岸潮汐驳岸无主冻柜（SY01-02 狼 & SY03-01 航队暗中交锋）", plantedIn: "G-31", payOffPhase: "R-10", minClearance: 2 },
+    { id: "F-15", kind: "soft", label: "免费考培资料包的焦虑模板外溢：D-08 高敏共振屋残留的「1/2/3 自我检讨清单」经免费 PDF 零星漂入北电考研群与东湾加班群，由 SY02-01 蔡刀与老林持续后台拦截", plantedIn: "D-08", payOffPhase: "D-11 / 北电考研圈", minClearance: 2 }
   ]
 };
   </script>
@@ -7393,7 +7552,7 @@ window.CITY_MAP_DATA = {
       address: "汐川市 城西立交桥下 三号桥洞（每晚 20:00 后出摊）", clearance: 1, charId: "DEPT-00",
       descLv1: "桥洞底下亮着暖黄露营灯的算命摊，摊主神神叨叨，收费不收满减红包。",
       descLv3: "俞sir（大仙）夜间副业兼 SY-04 野生情报监听站——撞邪又不敢报警的市民先来求卦，顺手变作四组工单。",
-      cases: ["G-01", "G-02", "R-01", "R-04"]
+      cases: ["G-01", "G-02", "D-08", "R-01", "R-04"]
     },
     {
       id: "LM-KANGJU", kind: "case", lodTier: 2, x: 698, y: 554, labelDx: -12, labelDy: -6, align: "end", godotSceneTag: "scene_kangju_apt",
@@ -7420,7 +7579,7 @@ window.CITY_MAP_DATA = {
       cases: ["G-01", "G-22"]
     },
     {
-      id: "LM-CHENGNAN", kind: "case", lodTier: 2, x: 828, y: 814, labelDx: 12, labelDy: 4, godotSceneTag: "scene_pawn_b107",
+      id: "LM-CHENGNAN", kind: "case", hideLinksLv1: true, lodTier: 2, x: 828, y: 814, labelDx: 12, labelDy: 4, godotSceneTag: "scene_pawn_b107",
       nameLv1: "城南旧货街 B1-07", nameLv3: "城南 B1-07 · R-04 清档铺",
       address: "汐川市 城南旧货市场 地下一层 B1-07", clearance: 2, charId: "SY04-03",
       descLv1: "长期欠租清退的地下旧货与光盘铺，入口潮湿且手机信号极差。",
@@ -7440,8 +7599,8 @@ window.CITY_MAP_DATA = {
       nameLv1: "市体育馆南门驿站", nameLv3: "市体育馆 & 南门驿站",
       address: "汐川市 城南文体路 12 号 足球场南门", clearance: 1, charId: "SY04-04",
       descLv1: "青椒与凡凡下班踢球、释放前锋高体能的常去球场。",
-      descLv3: "R-04 物流锁点之一（青椒寄出「无糖去冰」包裹）；外操场亦是 G-03《半场失踪秽物联合排查》事发地。",
-      cases: ["G-03", "R-04"]
+      descLv3: "R-04 物流锁点之一（青椒寄出「无糖去冰」包裹）；外操场为 G-03 事发地；外街老合租片区亦是 D-08《“第一、第二、第三”与高敏共振屋》（CASE-04 语姐）所在地，与 4F 办公区无日常交集。",
+      cases: ["G-03", "D-08", "R-04"]
     },
     {
       id: "LM-BLF", kind: "case", lodTier: 3, x: 598, y: 654, labelDx: -12, labelDy: 4, align: "end", godotSceneTag: "scene_nightbee_store",
@@ -7662,12 +7821,12 @@ window.CITY_MAP_DATA = {
       descLv3: "外部势力预留位 A：R-07《五分钟体面清算》废弃样衣直播间所在；亦是前 SY-01 除名游民张哥（CASE-01）流窜区与 D-07 水货红封烟暗线交汇带。"
     },
     {
-      id: "GZ-TECH", x: 390, y: 418, r: 28, name: "纬七外包与暗网灰区", code: "EXT-ZONE // B", charId: "CASE-02", cases: ["D-04"],
+      id: "GZ-TECH", x: 390, y: 418, r: 28, name: "纬七外包与暗网灰区", code: "EXT-ZONE // B", hideLinksLv1: true, charId: "CASE-02", cases: ["D-04"],
       descLv1: "园区边缘密集的小型外包公司与共享机房楼。",
       descLv3: "外部势力灰区 B：已锚定第三方高匿黑客芊爷（CASE-02）与极简像素弹窗 AI「小豆子（Bean-Proxy）」，D-04《纬七机房 28 度》与暗线 F-13 源发前线。"
     },
     {
-      id: "GZ-CBD", x: 1228, y: 442, r: 32, name: "滨江竞品与资本暗线灰区", code: "EXT-ZONE // C", charId: "CASE-03", cases: ["R-10"],
+      id: "GZ-CBD", x: 1228, y: 442, r: 32, name: "滨江竞品与资本暗线灰区", code: "EXT-ZONE // C", hideLinksLv1: true, charId: "CASE-03", cases: ["R-10"],
       descLv1: "外埠咨询机构、私人会所与高端律所云集地带。",
       descLv3: "外部势力灰区 C：已入驻许明远（CASE-03）执掌的私营善后竞品「明序咨询（MXC）」，与 SY-03 周航（航队）在商事善后与资本暗线上正面交锋。"
     },
@@ -7677,7 +7836,7 @@ window.CITY_MAP_DATA = {
       descLv3: "外部势力预留位 D：由于四司不再独栋绑定，安序旧厦楼上楼下随时可搬进陌生神人邻居、第三方中立据点或暗中观察者。"
     },
     {
-      id: "GZ-AIRPORT", x: 145, y: 472, r: 30, name: "空港离岸中转灰区", code: "EXT-ZONE // E", charId: "CASE-03", cases: ["R-10"],
+      id: "GZ-AIRPORT", x: 145, y: 472, r: 30, name: "空港离岸中转灰区", code: "EXT-ZONE // E", hideLinksLv1: true, charId: "CASE-03", cases: ["R-10"],
       descLv1: "空港货运保税仓与跨境私营物流中转园。",
       descLv3: "【v16 新增外部灰区 E】明序咨询（许明远 CASE-03）保税转运线与海外/外埠第三方组织渗入汐川的核心灰色清关带，直接牵连 R-10 与 F-14 暗线。"
     },
@@ -7742,7 +7901,9 @@ window.GLOSSARY_DATA = {
         { term: "市井泄压阀", desc: "高层默许暗门风俗街与东纬夜市大排档存在，靠高浓度烟火气与欲望自然稀释低级沉余。", real: "解释灰区情报黑市为何能长期合法共存的世界观补丁" },
         { term: "离岸挂账", desc: "随跨海航运、国际航班与海外往返漂移的异地坏账，经汐川空港 T2 与南岸码头回流。", real: "串联鱼哥（澳洲）与大倪（西海雾港）海外线的世界观总接口" },
         { term: "小豆子（Bean-Proxy）", desc: "高匿黑客芊爷（CASE-02）自研 AI 代理，以不可左滑的极简像素圆豆弹窗现身，客服腔谈判并锁 SY-02 机房 28℃ 空调。", real: "原创低魔极简 UI 风格 AI 代理（契合《都市传说解体中心》质感）" },
-        { term: "明序咨询（MXC）", desc: "许明远（CASE-03）执掌的滨江私营高端商事善后竞品，专接权贵与跨境离岸清关单，名称刻意碰瓷安序托管。", real: "原创第三方商业竞品壳公司（EXT-ZONE C × E 锚点）" }
+        { term: "明序咨询（MXC）", desc: "许明远（CASE-03）执掌的滨江私营高端商事善后竞品，专接权贵与跨境离岸清关单，名称刻意碰瓷安序托管。", real: "原创第三方商业竞品壳公司（EXT-ZONE C × E 锚点）" },
+        { term: "高敏共振腔", desc: "当防御性控制欲与焦虑输出被关进全员高敏感人群（HSP）的封闭合租屋时，情绪内耗成倍放大并触发沉余析出的物理温床。", real: "D-08 核心世界观机制：解释无异能普通人如何无意间撑爆局部坏账承载力" },
+        { term: "焦虑回响", desc: "D-08 析出的数字/声学沉余，在手机开启飞行模式后仍弹出「您xx / 第一第二第三 / ok我xxx」施压待办，失控 14 天将跃迁为 R 级规则域《免责体面公约》。", real: "现实日常焦虑传导的怪谈化外溢模型" }
       ]
     },
     {
@@ -7777,7 +7938,8 @@ window.GLOSSARY_DATA = {
         { term: "外埠交通储值卡", desc: "东埠城轨与便利店通用的电子储值卡。", real: "Suica（日本西瓜卡）" },
         { term: "顶级雪花炭烤 / 内城老巷炭火烤串", desc: "大倪出差与回埠最看重的硬菜享乐局。", real: "日式和牛烤肉 / 北京烧烤" },
         { term: "胜博亭", desc: "汐川本土常见连锁炸猪排店；溜冰在东埠驳回凡凡炸猪排提案时的指定回城替代店。", real: "胜博殿（日本连锁炸猪排专门店）" },
-        { term: "萨莉雅", desc: "平价西式连锁餐厅；东埠旅行中溜冰在台阶处完成第二记滑铲并扫中犬小腿的事发地。", real: "萨莉亚（平价意式连锁餐厅）" }
+        { term: "萨莉雅", desc: "平价西式连锁餐厅；东埠旅行中溜冰在台阶处完成第二记滑铲并扫中犬小腿的事发地。", real: "萨莉亚（平价意式连锁餐厅）" },
+        { term: "三道杠板鞋", desc: "CASE-04 语姐除洞洞鞋外最常光脚穿着的白色休闲板鞋（绝不穿袜子）。", real: "阿迪达斯（Adidas）板鞋" }
       ]
     },
     {
@@ -7823,7 +7985,12 @@ window.GLOSSARY_DATA = {
         { term: "青椒（SY04-03 · 无本名记录）", desc: "SY-04 外勤交涉与证物黑洞主力，档案中仅留「青椒」外号，不显示本名。", real: "SY-04 核心 4 PL 之一，保留纯外号设定" },
         { term: "周航（外号：航队 / SY03-01）", desc: "SY-03 衡度风控滨江三部 R 级商事善后队长兼内审执委，29 岁精英笑面虎，专卡报销红线。", real: "保留「航」字并改姓周以区分郑一凡，重塑为 CBD 精英秩序派队长" },
         { term: "芊爷（CASE-02 / ████）", desc: "锚定 EXT-ZONE B 高新纬七暗网灰区的高度匿名男黑客，借极简像素圆豆弹窗 AI「小豆子」谈判并反追踪。", real: "个人本位第三方神秘人物（不归 SY-02 编制）" },
-        { term: "许明远（CASE-03 / 明远哥）", desc: "锚定 EXT-ZONE C × E 的滨江私营善后竞品「明序咨询」合伙人兼跨境清关白手套，27 岁商事中立精英。", real: "保留原名彻底重塑为滨江私营竞品与离岸清关第三方角色（与青椒无关联）" }
+        { term: "许明远（CASE-03 / 明远哥）", desc: "锚定 EXT-ZONE C × E 的滨江私营善后竞品「明序咨询」合伙人兼跨境清关白手套，27 岁商事中立精英。", real: "保留原名彻底重塑为滨江私营竞品与离岸清关第三方角色（与青椒无关联）" },
+        { term: "俞知微（俞sir / 大仙 / DEPT-00）", desc: "SY-04 顶头上司，白天行政经理、晚上城西桥洞算命先生，高智商冷读与民间平账关键枢纽。", real: "v16.4 全名定稿（俞姓，原代称俞科长）" },
+        { term: "顾远（鱼哥 / EXT-02）", desc: "SY-04 海外澳洲远程挂靠成员，第五张桌（SY04-00）表层留守位名义现主，章鱼哥式厌世松弛。", real: "v16.4 全名定稿（顾姓）" },
+        { term: "马驰（马哥 / SY01-01）", desc: "临港一部（SY-01）现场调度，社交中立乐子人，常驻 4F 串门被封为「荣誉四组人」。", real: "v16.4 全名定稿（马姓）" },
+        { term: "张坤（张哥 / CASE-01）", desc: "前临港一部外包，因夜蜂便利零元购与隐私越界两度惊动「天兵」被火速除名，现流窜临港灰区。", real: "v16.4 全名定稿（张姓）" },
+        { term: "宋语宁（语姐 / CASE-04）", desc: "仅与青椒存在极速分手旧缘的非在编普通市民（与犬/溜冰/凡凡素不相识），D-08 高敏共振屋无意型锚点。", real: "v16.4 全名定稿，严守家庭与追星禁忌" }
       ]
     }
   ]
@@ -9372,7 +9539,7 @@ window.SY04 = window.SY04 || {};
     grid.appendChild(colB);
     box.appendChild(grid);
 
-    /* ---- 跑团 / 剧本杀角色卡 ---- */
+    /* ---- 剧本杀 / 游戏角色机制卡 ---- */
     if (c.trpg) {
       var trCard = el('section', 'trpg-char-card');
       var trHead = el('div', 'trpg-char-head');
@@ -10136,17 +10303,49 @@ window.SY04 = window.SY04 || {};
     }
     return 'G';
   }
+  function tlFindCase(caseId) {
+    var list = asList(TL.cases);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === caseId) return list[i];
+    }
+    return null;
+  }
   function tlScrollToCase(caseId) {
+    var cs = tlFindCase(caseId);
     var tCode = tlFindCaseTier(caseId);
     state.tlFilter = 'all';
+    state.tlQuery = '';
     if (!state.openTiers) state.openTiers = {};
     state.openTiers[tCode] = true;
     state.openCases[caseId] = true;
     renderTimeline();
+    if (cs && (cs.clearance || 1) > state.clearance && S.showSwitchHint) {
+      S.showSwitchHint('卷宗 ' + caseId + ' 需切换至 Lv.' + cs.clearance + ' 及以上权限后拆封查阅。');
+    }
     later(function () {
       var node = document.getElementById('tl-case-' + caseId);
       if (node && node.scrollIntoView) node.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     }, 30);
+  }
+  function caseMatchesQuery(cs, q, lv) {
+    if (!q) return true;
+    var parts = [cs.id, cs.tierShown, cs.chapters];
+    var unlocked = (cs.clearance || 1) <= lv;
+    if (unlocked) {
+      parts.push(cs.title, cs.tierActual, cs.coverPlan, cs.goal, cs.resistance, cs.infoGain, cs.softHook);
+      each(asList(cs.cast), function (cid) {
+        parts.push(cid);
+        var ch = byId(cid);
+        if (ch) {
+          parts.push(displayName(ch), ch.name);
+          if (ch.alias) parts.push(ch.alias.join(' '));
+        }
+      });
+      each(asList(cs.handouts), function (ho) {
+        if ((ho.clearance || 1) <= lv) parts.push(ho.id, ho.title, ho.body);
+      });
+    }
+    return parts.join(' ').toLowerCase().indexOf(q) !== -1;
   }
   function makeCaseField(label, text, useRedact) {
     if (!text) return null;
@@ -10246,8 +10445,36 @@ window.SY04 = window.SY04 || {};
     bar.appendChild(actions);
     sec.appendChild(bar);
 
+    if (typeof state.tlQuery !== 'string') state.tlQuery = '';
+    var sWrap = el('div', 'tl-search-wrap');
+    var sBox = el('div', 'tl-search-box');
+    var sInput = el('input', 'search-input tl-search-input');
+    sInput.type = 'search';
+    sInput.autocomplete = 'off';
+    sInput.spellcheck = false;
+    sInput.placeholder = isDark() ? '检索编号、标题、涉及人员或已解锁线索词……' : '检索事件编号、标题、人物或关键词……';
+    sInput.value = state.tlQuery;
+    var sClr = el('button', 'search-clear', '清空');
+    sClr.type = 'button';
+    sClr.hidden = !state.tlQuery;
+    sBox.appendChild(sInput);
+    sBox.appendChild(sClr);
+    sWrap.appendChild(sBox);
+    var sMeta = el('span', 'tl-search-meta', '');
+    sWrap.appendChild(sMeta);
+    sec.appendChild(sWrap);
+
+    var flowWrap = el('div', 'tl-flow-wrap');
+    sec.appendChild(flowWrap);
+
     var sorted = cases.slice().sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
-    var flow = el('div', 'tl-flow');
+
+    function renderFlowOnly() {
+      clear(flowWrap);
+      var qRaw = (state.tlQuery || '').replace(/^\s+|\s+$/g, '');
+      var q = qRaw.toLowerCase();
+      sClr.hidden = !qRaw;
+      var flow = el('div', 'tl-flow');
 
     if (state.tlFilter === 'open') {
       each(specs, function (sp) {
@@ -10257,7 +10484,8 @@ window.SY04 = window.SY04 || {};
         sl.appendChild(el('p', 'tl-slot-note', sp.desc));
         flow.appendChild(sl);
       });
-      sec.appendChild(flow);
+      sMeta.textContent = '';
+      flowWrap.appendChild(flow);
     } else {
       if (!state.openTiers) state.openTiers = {};
       var tierOrder = ['G', 'D', 'R'];
@@ -10271,6 +10499,7 @@ window.SY04 = window.SY04 || {};
         var tCode = cs.tier || cs.tierActual || 'G';
         if (tCode !== 'G' && tCode !== 'D' && tCode !== 'R') tCode = 'G';
         if (state.tlFilter !== 'all' && state.tlFilter !== tCode) return;
+        if (q && !caseMatchesQuery(cs, q, lv)) return;
         groups[tCode].push(cs);
         shownTotal++;
       });
@@ -10395,7 +10624,7 @@ window.SY04 = window.SY04 || {};
         var list = groups[tCode];
         if (!list || !list.length) return;
         var tm = tierMetaMap[tCode] || { code: tCode, label: tCode, clearance: 1 };
-        var isTierOpen = !!state.openTiers[tCode];
+        var isTierOpen = !!state.openTiers[tCode] || !!q;
         var lockedCnt = 0;
         each(list, function (cs) { if ((cs.clearance || 1) > lv) lockedCnt++; });
 
@@ -10440,8 +10669,23 @@ window.SY04 = window.SY04 || {};
         }
         flow.appendChild(grp);
       });
-      sec.appendChild(flow);
+      sMeta.textContent = qRaw ? ('匹配 ' + shownTotal + ' / ' + cases.length + ' 档（按当前 Lv.' + lv + ' 权限检索）') : ('当前台账共 ' + cases.length + ' 档');
+      flowWrap.appendChild(flow);
     }
+    }
+
+    sInput.addEventListener('input', function () {
+      state.tlQuery = sInput.value;
+      if (state.tlFilter === 'open' && state.tlQuery) state.tlFilter = 'all';
+      renderFlowOnly();
+    });
+    sClr.addEventListener('click', function () {
+      state.tlQuery = '';
+      sInput.value = '';
+      renderFlowOnly();
+      sInput.focus();
+    });
+    renderFlowOnly();
 
     if (fList.length) {
       var caseIdMap = {};
@@ -12093,6 +12337,20 @@ window.SY04 = window.SY04 || {};
   var state = S.state;
 
   var dragMoved = false;
+  var mapDragCleanup = null;
+
+  function bindSvgActivate(node, fn) {
+    node.addEventListener('click', function () {
+      if (dragMoved) return;
+      fn();
+    });
+    node.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fn();
+      }
+    });
+  }
 
   function getMapData() {
     return window.CITY_MAP_DATA || {};
@@ -12112,6 +12370,7 @@ window.SY04 = window.SY04 || {};
     if (typeof state.mapCamY !== 'number') state.mapCamY = vb.h / 2;
     if (typeof state.mapShowAllLod !== 'boolean') state.mapShowAllLod = false;
     if (!state.mapSelected) state.mapSelected = { type: 'hq', id: 'HQ-SY04' };
+    if (typeof state.mapPreset !== 'string') state.mapPreset = 'all';
   }
 
   function getLodTier(zoom) {
@@ -12426,8 +12685,7 @@ window.SY04 = window.SY04 || {};
         g.appendChild(sv('text', { x: dist.labelPos.x, y: dist.labelPos.y, 'text-anchor': 'middle', 'class': 'cm-dist-label' }, dist.shortName || dist.name));
         g.appendChild(sv('text', { x: dist.labelPos.x, y: dist.labelPos.y + 13, 'text-anchor': 'middle', 'class': 'cm-dist-code' }, dist.code));
       }
-      g.addEventListener('click', function () {
-        if (dragMoved) return;
+      bindSvgActivate(g, function () {
         state.mapSelected = { type: 'district', id: dist.id };
         renderCityMap();
       });
@@ -12470,8 +12728,7 @@ window.SY04 = window.SY04 || {};
         g.appendChild(sv('circle', { cx: gz.x, cy: gz.y, r: gz.r, 'class': 'cm-gray-ring' }));
         g.appendChild(sv('text', { x: gz.x, y: gz.y - 2, 'text-anchor': 'middle', 'class': 'cm-gray-label' }, gz.code));
         g.appendChild(sv('text', { x: gz.x, y: gz.y + 11, 'text-anchor': 'middle', 'class': 'cm-gray-sub' }, gz.name));
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'grayZone', id: gz.id };
           renderCityMap();
         });
@@ -12523,8 +12780,7 @@ window.SY04 = window.SY04 || {};
             'class': 'cm-riv-text' + modCls
           }, rv.shortLabel));
         }
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'rivalry', id: rv.id };
           renderCityMap();
         });
@@ -12565,8 +12821,7 @@ window.SY04 = window.SY04 || {};
           'text-anchor': lm.align || 'start',
           'class': 'cm-lm-label' + (showDeep ? '' : ' is-muted')
         }, labelText));
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'landmark', id: lm.id };
           renderCityMap();
         });
@@ -12608,8 +12863,7 @@ window.SY04 = window.SY04 || {};
         g.appendChild(sv('text', { x: tx + 8, y: ty - 3, 'class': 'cm-hq-code' }, codeLine));
         g.appendChild(sv('text', { x: tx + 8, y: ty + 11, 'class': 'cm-hq-sub' }, subLine));
 
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'hq', id: hq.id };
           renderCityMap();
         });
@@ -12784,20 +13038,40 @@ window.SY04 = window.SY04 || {};
     parent.appendChild(box);
   }
 
+  function syncPresetBtns() {
+    var sec = $('cityMap');
+    if (!sec) return;
+    var btns = sec.querySelectorAll('.cm-preset-btn');
+    each(btns, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-preset') === (state.mapPreset || '')));
+    });
+  }
+
   function bindPanZoom(stage, svgNode, data) {
+    if (mapDragCleanup) {
+      mapDragCleanup();
+      mapDragCleanup = null;
+    }
+
     var vb = data.viewBox || { w: 1680, h: 1080, pad: 34 };
     var dragging = false;
     var startX = 0, startY = 0, origCamX = 0, origCamY = 0;
+    var pinching = false;
+    var pinchStartDist = 0, pinchStartZoom = 1;
 
-    stage.addEventListener('wheel', function (e) {
-      e.preventDefault();
+    function touchDist(t1, t2) {
+      var dx = t2.clientX - t1.clientX;
+      var dy = t2.clientY - t1.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    function zoomAtPoint(clientX, clientY, nextZoom) {
       var rect = svgNode.getBoundingClientRect();
-      var factor = e.deltaY < 0 ? 1.16 : 0.86;
       var prevZoom = state.mapZoom;
-      var nextZoom = Math.max(0.95, Math.min(2.6, prevZoom * factor));
+      nextZoom = Math.max(0.95, Math.min(2.6, nextZoom));
       if (rect.width > 0 && rect.height > 0) {
-        var relX = (e.clientX - rect.left) / rect.width - 0.5;
-        var relY = (e.clientY - rect.top) / rect.height - 0.5;
+        var relX = (clientX - rect.left) / rect.width - 0.5;
+        var relY = (clientY - rect.top) / rect.height - 0.5;
         var worldOffsetX = relX * (vb.w / prevZoom);
         var worldOffsetY = relY * (vb.h / prevZoom);
         var nextOffsetX = relX * (vb.w / nextZoom);
@@ -12806,7 +13080,15 @@ window.SY04 = window.SY04 || {};
         state.mapCamY += (worldOffsetY - nextOffsetY);
       }
       state.mapZoom = nextZoom;
+      state.mapPreset = '';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
+    }
+
+    stage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.16 : 0.86;
+      zoomAtPoint(e.clientX, e.clientY, state.mapZoom * factor);
     }, { passive: false });
 
     stage.addEventListener('mousedown', function (e) {
@@ -12831,6 +13113,8 @@ window.SY04 = window.SY04 || {};
         var scaleY = (vb.h / state.mapZoom) / rect.height;
         state.mapCamX = origCamX - dx * scaleX;
         state.mapCamY = origCamY - dy * scaleY;
+        state.mapPreset = '';
+        syncPresetBtns();
         applyCameraToSvg(svgNode, data);
       }
     }
@@ -12842,8 +13126,72 @@ window.SY04 = window.SY04 || {};
       window.setTimeout(function () { dragMoved = false; }, 30);
     }
 
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) {
+        pinching = false;
+        dragging = true;
+        dragMoved = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        origCamX = state.mapCamX;
+        origCamY = state.mapCamY;
+      } else if (e.touches.length === 2) {
+        dragging = false;
+        pinching = true;
+        dragMoved = true;
+        pinchStartDist = touchDist(e.touches[0], e.touches[1]) || 1;
+        pinchStartZoom = state.mapZoom;
+      }
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', function (e) {
+      if (pinching && e.touches.length === 2) {
+        e.preventDefault();
+        var dist = touchDist(e.touches[0], e.touches[1]);
+        var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        zoomAtPoint(midX, midY, pinchStartZoom * (dist / pinchStartDist));
+      } else if (dragging && e.touches.length === 1) {
+        var dx = e.touches[0].clientX - startX;
+        var dy = e.touches[0].clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+          dragMoved = true;
+          e.preventDefault();
+          var rect = svgNode.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            var scaleX = (vb.w / state.mapZoom) / rect.width;
+            var scaleY = (vb.h / state.mapZoom) / rect.height;
+            state.mapCamX = origCamX - dx * scaleX;
+            state.mapCamY = origCamY - dy * scaleY;
+            state.mapPreset = '';
+            syncPresetBtns();
+            applyCameraToSvg(svgNode, data);
+          }
+        }
+      }
+    }, { passive: false });
+
+    stage.addEventListener('touchend', function (e) {
+      if (e.touches.length === 0) {
+        dragging = false;
+        pinching = false;
+        window.setTimeout(function () { dragMoved = false; }, 40);
+      } else if (e.touches.length === 1 && pinching) {
+        pinching = false;
+        dragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        origCamX = state.mapCamX;
+        origCamY = state.mapCamY;
+      }
+    }, { passive: true });
+
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
+    mapDragCleanup = function () {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
   }
 
   function renderCityMap() {
@@ -12872,6 +13220,8 @@ window.SY04 = window.SY04 || {};
     zOut.title = '缩小视野';
     zOut.addEventListener('click', function () {
       state.mapZoom = Math.max(0.95, state.mapZoom * 0.8);
+      state.mapPreset = '';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
     });
     zGrp.appendChild(zOut);
@@ -12881,6 +13231,8 @@ window.SY04 = window.SY04 || {};
     zIn.title = '放大视野';
     zIn.addEventListener('click', function () {
       state.mapZoom = Math.min(2.6, state.mapZoom * 1.25);
+      state.mapPreset = '';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
     });
     zGrp.appendChild(zIn);
@@ -12891,6 +13243,8 @@ window.SY04 = window.SY04 || {};
       state.mapZoom = 1.0;
       state.mapCamX = vb.w / 2;
       state.mapCamY = vb.h / 2;
+      state.mapPreset = 'all';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
     });
     zGrp.appendChild(zRst);
@@ -12926,10 +13280,14 @@ window.SY04 = window.SY04 || {};
       each(presets, function (pr) {
         var pb = el('button', 'btn-line cm-preset-btn', pr.label);
         pb.type = 'button';
+        pb.setAttribute('data-preset', pr.id);
+        pb.setAttribute('aria-pressed', String(state.mapPreset === pr.id));
         pb.addEventListener('click', function () {
           state.mapCamX = pr.x;
           state.mapCamY = pr.y;
           state.mapZoom = pr.zoom;
+          state.mapPreset = pr.id;
+          syncPresetBtns();
           applyCameraToSvg(svgNode, data);
         });
         pBar.appendChild(pb);

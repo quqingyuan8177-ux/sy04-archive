@@ -26,7 +26,8 @@ $DataOrder = @(
   "data\characters.js",
   "data\relationships.js",
   "data\incidents.js",
-  "data\city_map.js"
+  "data\city_map.js",
+  "data\glossary.js"
 )
 
 $ModDir = Join-Path $Root "modules"
@@ -98,6 +99,31 @@ foreach ($lit in @("安序综合托管服务有限公司", "AXCS", "AnXu Custody
 }
 foreach ($domId in $RequiredDomIds) {
   if ($out -notmatch "id=[`"']$domId[`"']") { $errors.Add("缺少 DOM ID: #$domId") }
+}
+
+
+foreach ($rel in ($DataOrder + $ModuleOrder + $AppOrder)) {
+  $jsTxt = Read-Utf8 (Join-Path $Root $rel)
+  $inStr = $null; $inLC = $false; $inBC = $false; $lnNo = 1
+  for ($i = 0; $i -lt $jsTxt.Length; $i++) {
+    $c = $jsTxt[$i]
+    $nx = if ($i + 1 -lt $jsTxt.Length) { $jsTxt[$i + 1] } else { [char]0 }
+    if ($inLC) { if ($c -eq "`n") { $inLC = $false; $lnNo++ }; continue }
+    if ($inBC) {
+      if ($c -eq '*' -and $nx -eq '/') { $inBC = $false; $i++; continue }
+      if ($c -eq "`n") { $lnNo++ }; continue
+    }
+    if ($null -ne $inStr) {
+      if ($c -eq '\') { $i++; continue }
+      if ($c -eq "`n") { $errors.Add("字符串语法错误 ($rel`:$lnNo): 字符串内出现未转义换行符"); $inStr = $null; $lnNo++; continue }
+      if ($c -eq $inStr) { $inStr = $null }
+      continue
+    }
+    if ($c -eq '/' -and $nx -eq '/') { $inLC = $true; $i++; continue }
+    if ($c -eq '/' -and $nx -eq '*') { $inBC = $true; $i++; continue }
+    if ($c -eq '"' -or $c -eq "'") { $inStr = $c; continue }
+    if ($c -eq "`n") { $lnNo++ }
+  }
 }
 
 if ($errors.Count -gt 0) {

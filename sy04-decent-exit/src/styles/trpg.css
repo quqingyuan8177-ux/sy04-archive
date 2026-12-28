@@ -444,7 +444,7 @@
 /* ==========================================================================
    单人档案机制卡与卷宗线索卡
    ========================================================================== */
-/* 单人档案内的跑团角色卡与黑幽默块 */
+/* 单人档案内的剧本杀角色卡与黑幽默块 */
 .dark-quote-list li::before { background: var(--brass); opacity: .75; }
 .trpg-char-card {
   margin-top: 30px;
@@ -671,4 +671,33 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+
+/* ---------- 事件台账轻量搜索框（v16.4） ---------- */
+.tl-search-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.tl-search-box {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+.tl-search-input {
+  width: 100%;
+  padding: 6px 46px 6px 2px;
+  font-size: 13px;
+}
+.tl-search-meta {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .tl-search-box { max-width: 100%; }
+  .tl-search-input { font-size: 16px; }
 }

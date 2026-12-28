@@ -12,6 +12,20 @@
   var state = S.state;
 
   var dragMoved = false;
+  var mapDragCleanup = null;
+
+  function bindSvgActivate(node, fn) {
+    node.addEventListener('click', function () {
+      if (dragMoved) return;
+      fn();
+    });
+    node.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fn();
+      }
+    });
+  }
 
   function getMapData() {
     return window.CITY_MAP_DATA || {};
@@ -31,6 +45,7 @@
     if (typeof state.mapCamY !== 'number') state.mapCamY = vb.h / 2;
     if (typeof state.mapShowAllLod !== 'boolean') state.mapShowAllLod = false;
     if (!state.mapSelected) state.mapSelected = { type: 'hq', id: 'HQ-SY04' };
+    if (typeof state.mapPreset !== 'string') state.mapPreset = 'all';
   }
 
   function getLodTier(zoom) {
@@ -345,8 +360,7 @@
         g.appendChild(sv('text', { x: dist.labelPos.x, y: dist.labelPos.y, 'text-anchor': 'middle', 'class': 'cm-dist-label' }, dist.shortName || dist.name));
         g.appendChild(sv('text', { x: dist.labelPos.x, y: dist.labelPos.y + 13, 'text-anchor': 'middle', 'class': 'cm-dist-code' }, dist.code));
       }
-      g.addEventListener('click', function () {
-        if (dragMoved) return;
+      bindSvgActivate(g, function () {
         state.mapSelected = { type: 'district', id: dist.id };
         renderCityMap();
       });
@@ -389,8 +403,7 @@
         g.appendChild(sv('circle', { cx: gz.x, cy: gz.y, r: gz.r, 'class': 'cm-gray-ring' }));
         g.appendChild(sv('text', { x: gz.x, y: gz.y - 2, 'text-anchor': 'middle', 'class': 'cm-gray-label' }, gz.code));
         g.appendChild(sv('text', { x: gz.x, y: gz.y + 11, 'text-anchor': 'middle', 'class': 'cm-gray-sub' }, gz.name));
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'grayZone', id: gz.id };
           renderCityMap();
         });
@@ -442,8 +455,7 @@
             'class': 'cm-riv-text' + modCls
           }, rv.shortLabel));
         }
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'rivalry', id: rv.id };
           renderCityMap();
         });
@@ -484,8 +496,7 @@
           'text-anchor': lm.align || 'start',
           'class': 'cm-lm-label' + (showDeep ? '' : ' is-muted')
         }, labelText));
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'landmark', id: lm.id };
           renderCityMap();
         });
@@ -527,8 +538,7 @@
         g.appendChild(sv('text', { x: tx + 8, y: ty - 3, 'class': 'cm-hq-code' }, codeLine));
         g.appendChild(sv('text', { x: tx + 8, y: ty + 11, 'class': 'cm-hq-sub' }, subLine));
 
-        g.addEventListener('click', function () {
-          if (dragMoved) return;
+        bindSvgActivate(g, function () {
           state.mapSelected = { type: 'hq', id: hq.id };
           renderCityMap();
         });
@@ -703,20 +713,40 @@
     parent.appendChild(box);
   }
 
+  function syncPresetBtns() {
+    var sec = $('cityMap');
+    if (!sec) return;
+    var btns = sec.querySelectorAll('.cm-preset-btn');
+    each(btns, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-preset') === (state.mapPreset || '')));
+    });
+  }
+
   function bindPanZoom(stage, svgNode, data) {
+    if (mapDragCleanup) {
+      mapDragCleanup();
+      mapDragCleanup = null;
+    }
+
     var vb = data.viewBox || { w: 1680, h: 1080, pad: 34 };
     var dragging = false;
     var startX = 0, startY = 0, origCamX = 0, origCamY = 0;
+    var pinching = false;
+    var pinchStartDist = 0, pinchStartZoom = 1;
 
-    stage.addEventListener('wheel', function (e) {
-      e.preventDefault();
+    function touchDist(t1, t2) {
+      var dx = t2.clientX - t1.clientX;
+      var dy = t2.clientY - t1.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    function zoomAtPoint(clientX, clientY, nextZoom) {
       var rect = svgNode.getBoundingClientRect();
-      var factor = e.deltaY < 0 ? 1.16 : 0.86;
       var prevZoom = state.mapZoom;
-      var nextZoom = Math.max(0.95, Math.min(2.6, prevZoom * factor));
+      nextZoom = Math.max(0.95, Math.min(2.6, nextZoom));
       if (rect.width > 0 && rect.height > 0) {
-        var relX = (e.clientX - rect.left) / rect.width - 0.5;
-        var relY = (e.clientY - rect.top) / rect.height - 0.5;
+        var relX = (clientX - rect.left) / rect.width - 0.5;
+        var relY = (clientY - rect.top) / rect.height - 0.5;
         var worldOffsetX = relX * (vb.w / prevZoom);
         var worldOffsetY = relY * (vb.h / prevZoom);
         var nextOffsetX = relX * (vb.w / nextZoom);
@@ -725,7 +755,15 @@
         state.mapCamY += (worldOffsetY - nextOffsetY);
       }
       state.mapZoom = nextZoom;
+      state.mapPreset = '';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
+    }
+
+    stage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.16 : 0.86;
+      zoomAtPoint(e.clientX, e.clientY, state.mapZoom * factor);
     }, { passive: false });
 
     stage.addEventListener('mousedown', function (e) {
@@ -750,6 +788,8 @@
         var scaleY = (vb.h / state.mapZoom) / rect.height;
         state.mapCamX = origCamX - dx * scaleX;
         state.mapCamY = origCamY - dy * scaleY;
+        state.mapPreset = '';
+        syncPresetBtns();
         applyCameraToSvg(svgNode, data);
       }
     }
@@ -761,8 +801,72 @@
       window.setTimeout(function () { dragMoved = false; }, 30);
     }
 
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) {
+        pinching = false;
+        dragging = true;
+        dragMoved = false;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        origCamX = state.mapCamX;
+        origCamY = state.mapCamY;
+      } else if (e.touches.length === 2) {
+        dragging = false;
+        pinching = true;
+        dragMoved = true;
+        pinchStartDist = touchDist(e.touches[0], e.touches[1]) || 1;
+        pinchStartZoom = state.mapZoom;
+      }
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', function (e) {
+      if (pinching && e.touches.length === 2) {
+        e.preventDefault();
+        var dist = touchDist(e.touches[0], e.touches[1]);
+        var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        zoomAtPoint(midX, midY, pinchStartZoom * (dist / pinchStartDist));
+      } else if (dragging && e.touches.length === 1) {
+        var dx = e.touches[0].clientX - startX;
+        var dy = e.touches[0].clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+          dragMoved = true;
+          e.preventDefault();
+          var rect = svgNode.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            var scaleX = (vb.w / state.mapZoom) / rect.width;
+            var scaleY = (vb.h / state.mapZoom) / rect.height;
+            state.mapCamX = origCamX - dx * scaleX;
+            state.mapCamY = origCamY - dy * scaleY;
+            state.mapPreset = '';
+            syncPresetBtns();
+            applyCameraToSvg(svgNode, data);
+          }
+        }
+      }
+    }, { passive: false });
+
+    stage.addEventListener('touchend', function (e) {
+      if (e.touches.length === 0) {
+        dragging = false;
+        pinching = false;
+        window.setTimeout(function () { dragMoved = false; }, 40);
+      } else if (e.touches.length === 1 && pinching) {
+        pinching = false;
+        dragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        origCamX = state.mapCamX;
+        origCamY = state.mapCamY;
+      }
+    }, { passive: true });
+
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
+    mapDragCleanup = function () {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
   }
 
   function renderCityMap() {
@@ -791,6 +895,8 @@
     zOut.title = '缩小视野';
     zOut.addEventListener('click', function () {
       state.mapZoom = Math.max(0.95, state.mapZoom * 0.8);
+      state.mapPreset = '';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
     });
     zGrp.appendChild(zOut);
@@ -800,6 +906,8 @@
     zIn.title = '放大视野';
     zIn.addEventListener('click', function () {
       state.mapZoom = Math.min(2.6, state.mapZoom * 1.25);
+      state.mapPreset = '';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
     });
     zGrp.appendChild(zIn);
@@ -810,6 +918,8 @@
       state.mapZoom = 1.0;
       state.mapCamX = vb.w / 2;
       state.mapCamY = vb.h / 2;
+      state.mapPreset = 'all';
+      syncPresetBtns();
       applyCameraToSvg(svgNode, data);
     });
     zGrp.appendChild(zRst);
@@ -845,10 +955,14 @@
       each(presets, function (pr) {
         var pb = el('button', 'btn-line cm-preset-btn', pr.label);
         pb.type = 'button';
+        pb.setAttribute('data-preset', pr.id);
+        pb.setAttribute('aria-pressed', String(state.mapPreset === pr.id));
         pb.addEventListener('click', function () {
           state.mapCamX = pr.x;
           state.mapCamY = pr.y;
           state.mapZoom = pr.zoom;
+          state.mapPreset = pr.id;
+          syncPresetBtns();
           applyCameraToSvg(svgNode, data);
         });
         pBar.appendChild(pb);

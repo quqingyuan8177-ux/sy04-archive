@@ -31,17 +31,49 @@
     }
     return 'G';
   }
+  function tlFindCase(caseId) {
+    var list = asList(TL.cases);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === caseId) return list[i];
+    }
+    return null;
+  }
   function tlScrollToCase(caseId) {
+    var cs = tlFindCase(caseId);
     var tCode = tlFindCaseTier(caseId);
     state.tlFilter = 'all';
+    state.tlQuery = '';
     if (!state.openTiers) state.openTiers = {};
     state.openTiers[tCode] = true;
     state.openCases[caseId] = true;
     renderTimeline();
+    if (cs && (cs.clearance || 1) > state.clearance && S.showSwitchHint) {
+      S.showSwitchHint('卷宗 ' + caseId + ' 需切换至 Lv.' + cs.clearance + ' 及以上权限后拆封查阅。');
+    }
     later(function () {
       var node = document.getElementById('tl-case-' + caseId);
       if (node && node.scrollIntoView) node.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     }, 30);
+  }
+  function caseMatchesQuery(cs, q, lv) {
+    if (!q) return true;
+    var parts = [cs.id, cs.tierShown, cs.chapters];
+    var unlocked = (cs.clearance || 1) <= lv;
+    if (unlocked) {
+      parts.push(cs.title, cs.tierActual, cs.coverPlan, cs.goal, cs.resistance, cs.infoGain, cs.softHook);
+      each(asList(cs.cast), function (cid) {
+        parts.push(cid);
+        var ch = byId(cid);
+        if (ch) {
+          parts.push(displayName(ch), ch.name);
+          if (ch.alias) parts.push(ch.alias.join(' '));
+        }
+      });
+      each(asList(cs.handouts), function (ho) {
+        if ((ho.clearance || 1) <= lv) parts.push(ho.id, ho.title, ho.body);
+      });
+    }
+    return parts.join(' ').toLowerCase().indexOf(q) !== -1;
   }
   function makeCaseField(label, text, useRedact) {
     if (!text) return null;
@@ -141,8 +173,36 @@
     bar.appendChild(actions);
     sec.appendChild(bar);
 
+    if (typeof state.tlQuery !== 'string') state.tlQuery = '';
+    var sWrap = el('div', 'tl-search-wrap');
+    var sBox = el('div', 'tl-search-box');
+    var sInput = el('input', 'search-input tl-search-input');
+    sInput.type = 'search';
+    sInput.autocomplete = 'off';
+    sInput.spellcheck = false;
+    sInput.placeholder = isDark() ? '检索编号、标题、涉及人员或已解锁线索词……' : '检索事件编号、标题、人物或关键词……';
+    sInput.value = state.tlQuery;
+    var sClr = el('button', 'search-clear', '清空');
+    sClr.type = 'button';
+    sClr.hidden = !state.tlQuery;
+    sBox.appendChild(sInput);
+    sBox.appendChild(sClr);
+    sWrap.appendChild(sBox);
+    var sMeta = el('span', 'tl-search-meta', '');
+    sWrap.appendChild(sMeta);
+    sec.appendChild(sWrap);
+
+    var flowWrap = el('div', 'tl-flow-wrap');
+    sec.appendChild(flowWrap);
+
     var sorted = cases.slice().sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
-    var flow = el('div', 'tl-flow');
+
+    function renderFlowOnly() {
+      clear(flowWrap);
+      var qRaw = (state.tlQuery || '').replace(/^\s+|\s+$/g, '');
+      var q = qRaw.toLowerCase();
+      sClr.hidden = !qRaw;
+      var flow = el('div', 'tl-flow');
 
     if (state.tlFilter === 'open') {
       each(specs, function (sp) {
@@ -152,7 +212,8 @@
         sl.appendChild(el('p', 'tl-slot-note', sp.desc));
         flow.appendChild(sl);
       });
-      sec.appendChild(flow);
+      sMeta.textContent = '';
+      flowWrap.appendChild(flow);
     } else {
       if (!state.openTiers) state.openTiers = {};
       var tierOrder = ['G', 'D', 'R'];
@@ -166,6 +227,7 @@
         var tCode = cs.tier || cs.tierActual || 'G';
         if (tCode !== 'G' && tCode !== 'D' && tCode !== 'R') tCode = 'G';
         if (state.tlFilter !== 'all' && state.tlFilter !== tCode) return;
+        if (q && !caseMatchesQuery(cs, q, lv)) return;
         groups[tCode].push(cs);
         shownTotal++;
       });
@@ -290,7 +352,7 @@
         var list = groups[tCode];
         if (!list || !list.length) return;
         var tm = tierMetaMap[tCode] || { code: tCode, label: tCode, clearance: 1 };
-        var isTierOpen = !!state.openTiers[tCode];
+        var isTierOpen = !!state.openTiers[tCode] || !!q;
         var lockedCnt = 0;
         each(list, function (cs) { if ((cs.clearance || 1) > lv) lockedCnt++; });
 
@@ -335,8 +397,23 @@
         }
         flow.appendChild(grp);
       });
-      sec.appendChild(flow);
+      sMeta.textContent = qRaw ? ('匹配 ' + shownTotal + ' / ' + cases.length + ' 档（按当前 Lv.' + lv + ' 权限检索）') : ('当前台账共 ' + cases.length + ' 档');
+      flowWrap.appendChild(flow);
     }
+    }
+
+    sInput.addEventListener('input', function () {
+      state.tlQuery = sInput.value;
+      if (state.tlFilter === 'open' && state.tlQuery) state.tlFilter = 'all';
+      renderFlowOnly();
+    });
+    sClr.addEventListener('click', function () {
+      state.tlQuery = '';
+      sInput.value = '';
+      renderFlowOnly();
+      sInput.focus();
+    });
+    renderFlowOnly();
 
     if (fList.length) {
       var caseIdMap = {};
